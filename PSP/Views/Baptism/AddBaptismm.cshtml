@@ -1,0 +1,304 @@
+
+@model List<PSP.Models.Chruch.Baptism.AddBaptismfamilyNumberModel>
+
+@{
+    ViewBag.Title = "AddBaptism";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .text-danger {
+        color: red;
+    }
+
+    .error {
+        color: red;
+        font-size: small;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+        
+</style>
+<script src="~/js/jquery.min.js"></script>
+
+
+<link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Add New Baptism Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-3 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPBaptism/ViewDetails">View Baptism Details</a></button>
+        </div>
+    </div>
+    <div class="row row_bac">
+        <!--content row started-->
+        <div class="col-lg-12">
+            <!--content col12 started-->
+            <form id="baptismForm">
+                <div class="col-lg-6">
+                    <!--content col6 started--> 
+                    <div class="form-group">
+                        <label class="control-label">Name of Church: <samp class="text-danger">*</samp></label>
+                        <select class="form-control" id="ddChruchName">
+                            <option>St.JOHN THE EVANLIST CHURCH </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Are you an Adult? <samp class="text-danger">*</samp></label>
+                        <select class="form-control" id="isAdult" name="isAdult">
+                            <option value="">Select</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="familyNumberContainer" style="display: none;">
+                        <label class="control-label">Family Number:</label>
+                        <select class="form-control" id="familyNumber" name="familyNumber">
+                            <option value="">Select Family Number</option>
+                            @foreach (var item in Model)
+                            {
+                                <option value="@item.FamilyNumber">@item.FamilyNumber</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Ref.No: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="number" id="txtNo" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Child's Name: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Sex: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <select class="form-control" id="txtSex">
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth: <samp class="text-danger">*</samp></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control datepicker" id="txtDOB" required>
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Baptism: <samp class="text-danger">*</samp></label>
+                        <div class="input-group date">
+                            <input type="text" class="form-control datepicker" data-date-format="mm/dd/yyyy" id="txtDOBaptism" required>
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Father's Name:<samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtFatherName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Mother's Name: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtMotherName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Parent's Residence: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtOccupation" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Mother Tongue: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtSurname" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Age: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="number" id="txtAge" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Place of Birth/Domicile: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtPlaceOfBirth" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Zone Name :<samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtZoneName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Zone Code:<samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtZoneCode" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Zone Patron:<samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtZonePatron" required>
+                        </div>
+                    </div>
+
+                    @*<div class="form-group">
+            <label>Marriage on:</label>
+            <div class="input-group">
+                <input type="text" class="form-control datepicker" id="txtMOD">
+                <span class="input-group-addon">
+                    <span class="fa fa-calendar"></span>
+                </span>
+            </div>
+        </div>*@
+                    <div class="form-group">
+                        <label>Date of Marriage:</label>
+                        <div class="input-group date">
+                            <input type="text" class="form-control datepicker" data-date-format="mm/dd/yyyy" id="txtMOD">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Place of Marriage :</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtPlaceMarriage">
+                        </div>
+                    </div>
+
+                </div><!--content col6 closed-->
+                <div class="col-lg-6">
+                    <!--content col6 started-->
+                    <div class="form-group">
+                        <label class="control-label">God Father: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtGodFather" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">God Mother: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtGodMother" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Minister's: <samp class="text-danger">*</samp></label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtMinister" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Sakrament: </label>
+                        <div class="controls">
+                            <select class="form-control" id="txtFatherSurName" required>
+                                <option>Marriage</option>
+                                <option>Vows</option>
+                                <option>Oridination</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Spouse:</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtMotherSurName">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Father's Nationality: </label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtNationality">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Parent’s Domicile:</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtDomicile">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Place of Baptism:</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtPlaceofBaptism">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Baptimal Name :</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtBaptim">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">God Mother Parish :</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtGMP">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">God Father Parish :</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtGFP">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Name Of The Parish Prisest :</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtNameOfPrisest">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Sign Of Parish Prisest :</label>
+                        <div class="controls">
+                            <input class="form-control" type="text" id="txtSignOfPrisest">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Remark 1:</label>
+                        <div class="controls">
+                            <textarea class="form-control" id="txtRemark" rows="4" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">Remark 2:</label>
+                        <div class="controls">
+                            <textarea class="form-control" id="txtRemark1" rows="4" required></textarea>
+                        </div>
+                    </div>
+
+
+
+                </div><!--content col6 closed-->
+                <button class="btn btn-success pull-right" id="btnSubmit">Submit</button>
+            </form>  <!--<button class="btn btn-success pull-right" id="btnSubmit"><a data-toggle="tab" href="#add1"--> @*onclick="OnAddNewBaptism()"*@ <!--class="button_a outsidelink">Submit</a></button>-->
+        </div><!--content col12 closed-->
+    </div>
+</section>
+
+<script src="~/js/BaptismJS.js"></script>
+    

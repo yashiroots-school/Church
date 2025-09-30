@@ -1,0 +1,86 @@
+﻿@model IEnumerable<PSP.Models.RoleModulePermission>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Role Permissions</h2>
+
+<!-- Save Permissions Button -->
+<button id="savePermissions" class="btn btn-primary">Save Permissions</button>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.RoleName)</th>
+            <th>@Html.DisplayNameFor(model => model.ModuleName)</th>
+            <th>View</th>
+            <th>Add</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.RoleName)</td>
+                <td>@Html.DisplayFor(modelItem => item.ModuleName)</td>
+
+                <!-- Checkboxes for each permission -->
+                <td><input type="checkbox" class="view-permission" data-role-id="@item.RoleId" data-module-id="@item.ModuleId" @(item.View ? "checked" : "") /></td>
+                <td><input type="checkbox" class="add-permission" data-role-id="@item.RoleId" data-module-id="@item.ModuleId" @(item.Add ? "checked" : "") /></td>
+                <td><input type="checkbox" class="edit-permission" data-role-id="@item.RoleId" data-module-id="@item.ModuleId" @(item.Edit ? "checked" : "") /></td>
+                <td><input type="checkbox" class="delete-permission" data-role-id="@item.RoleId" data-module-id="@item.ModuleId" @(item.Delete ? "checked" : "") /></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+        $(document).ready(function() {
+            // Handle the Save Permissions button click
+            $('#savePermissions').click(function() {
+                // Collect data from each row
+                var permissions = [];
+
+                $('table tbody tr').each(function() {
+                    var row = $(this);
+                    var roleId = row.find('.view-permission').data('role-id');
+                    var moduleId = row.find('.view-permission').data('module-id');
+
+                    // Create permission object for each row
+                    var permission = {
+                        RoleId: roleId,
+                        ModuleId: moduleId,
+                        View: row.find('.view-permission').is(':checked'),
+                        Add: row.find('.add-permission').is(':checked'),
+                        Edit: row.find('.edit-permission').is(':checked'),
+                        Delete: row.find('.delete-permission').is(':checked')
+                    };
+
+                    permissions.push(permission);
+                });
+
+                // Send data to the controller via AJAX
+                $.ajax({
+                    url: '@Url.Action("SavePermissions", "RolePermissions")',
+                    type: 'POST',
+                    data: JSON.stringify(permissions),
+                    contentType: 'application/json; charset=utf-8',
+                    success: function(response) {
+                        if (response.success) {
+                            alert("Permissions saved successfully!");
+                        } else {
+                            alert("Failed to save permissions.");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        alert("An error occurred: " + error);
+                    }
+                });
+            });
+        });
+</script>

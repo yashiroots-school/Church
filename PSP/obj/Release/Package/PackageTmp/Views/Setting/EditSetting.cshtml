@@ -1,0 +1,56 @@
+﻿
+@{
+    ViewBag.Title = "EditSetting";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/js/EditSetting.js"></script>
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-asterisk"></i>  Add Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-3 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/Setting/ViewSetting">View Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <!--content row started-->
+        <div class="col-lg-12">
+            <!--content col12 started-->
+            <div class="col-lg-6 col-sm-offset-3">
+                <!--content col6 started-->
+
+                <div class="form-group">
+                    <label class="control-label">User Role:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="UserR">
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="control-label">Status:</label>
+                    <div class="controls form-inline">
+                        <select class="form-control " id="UStatus">
+                            <option>Select</option>
+                            <option>Active</option>
+                            <option>InActive</option>
+
+                        </select>
+
+                    </div>
+                </div>
+                <button class="btn btn-success pull-left" id="btnSubmit"><a data-toggle="tab" href="#add1" onclick="OnUpdateSetting()" class="button_a outsidelink">Submit</a></button>
+            </div><!--content col6 closed-->
+        </div><!--content col12 closed-->
+    </div><!--content row closed-->
+    <!-- page end-->
+</section>
+
+
+
+

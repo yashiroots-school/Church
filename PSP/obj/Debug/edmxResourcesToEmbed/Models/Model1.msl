@@ -1,0 +1,2426 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DbModelStoreContainer" CdmEntityContainer="connPSP_CHRUCH1">
+    <EntitySetMapping Name="Baptism">
+      <EntityTypeMapping TypeName="DbModel.Baptism">
+        <MappingFragment StoreEntitySet="Baptism">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="DOBaptism" ColumnName="DOBaptism" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="Sakrament" ColumnName="Sakrament" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="MotherSurName" ColumnName="MotherSurName" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="BaptimalName" ColumnName="BaptimalName" />
+          <ScalarProperty Name="GodMotherParish" ColumnName="GodMotherParish" />
+          <ScalarProperty Name="GodFatherParish" ColumnName="GodFatherParish" />
+          <ScalarProperty Name="NameOfParishPrisest" ColumnName="NameOfParishPrisest" />
+          <ScalarProperty Name="SignOfPrisest" ColumnName="SignOfPrisest" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+          <ScalarProperty Name="Remark2" ColumnName="Remark2" />
+          <ScalarProperty Name="MOD" ColumnName="MOD" />
+          <ScalarProperty Name="PlaceMarriage" ColumnName="PlaceMarriage" />
+          <ScalarProperty Name="ConfirmPlace" ColumnName="ConfirmPlace" />
+          <ScalarProperty Name="ConfirmDate" ColumnName="ConfirmDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BaptismRecords">
+      <EntityTypeMapping TypeName="DbModel.BaptismRecord">
+        <MappingFragment StoreEntitySet="BaptismRecords">
+          <ScalarProperty Name="RegBaptismNo" ColumnName="RegBaptismNo" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="BaptismCountry" ColumnName="BaptismCountry" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="FReligion" ColumnName="FReligion" />
+          <ScalarProperty Name="MReligion" ColumnName="MReligion" />
+          <ScalarProperty Name="FDomicile" ColumnName="FDomicile" />
+          <ScalarProperty Name="MDomicile" ColumnName="MDomicile" />
+          <ScalarProperty Name="FOccupation" ColumnName="FOccupation" />
+          <ScalarProperty Name="MOccupation" ColumnName="MOccupation" />
+          <ScalarProperty Name="GodParent1" ColumnName="GodParent1" />
+          <ScalarProperty Name="GodParent2" ColumnName="GodParent2" />
+          <ScalarProperty Name="GodParentplace1" ColumnName="GodParentplace1" />
+          <ScalarProperty Name="GodParentplace2" ColumnName="GodParentplace2" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ConfirmationDate" ColumnName="ConfirmationDate" />
+          <ScalarProperty Name="ConfirmationRegister" ColumnName="ConfirmationRegister" />
+          <ScalarProperty Name="ConfirmationPlace" ColumnName="ConfirmationPlace" />
+          <ScalarProperty Name="FhcDate" ColumnName="FhcDate" />
+          <ScalarProperty Name="FhcRegister" ColumnName="FhcRegister" />
+          <ScalarProperty Name="FhcPlace" ColumnName="FhcPlace" />
+          <ScalarProperty Name="MarriageDate" ColumnName="MarriageDate" />
+          <ScalarProperty Name="MarriedInParish" ColumnName="MarriedInParish" />
+          <ScalarProperty Name="MarriedRegister" ColumnName="MarriedRegister" />
+          <ScalarProperty Name="MarriagePlace" ColumnName="MarriagePlace" />
+          <ScalarProperty Name="Spouse" ColumnName="Spouse" />
+          <ScalarProperty Name="DeathDate" ColumnName="DeathDate" />
+          <ScalarProperty Name="DeathRegister" ColumnName="DeathRegister" />
+          <ScalarProperty Name="DeathPlace" ColumnName="DeathPlace" />
+          <ScalarProperty Name="SocialOccupation" ColumnName="SocialOccupation" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="Remark1" ColumnName="Remark1" />
+          <ScalarProperty Name="Remark2" ColumnName="Remark2" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Betrothals">
+      <EntityTypeMapping TypeName="DbModel.Betrothal">
+        <MappingFragment StoreEntitySet="Betrothal">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DateOfBetrothal" ColumnName="DateOfBetrothal" />
+          <ScalarProperty Name="BGbaptismName" ColumnName="BGbaptismName" />
+          <ScalarProperty Name="BGSurname" ColumnName="BGSurname" />
+          <ScalarProperty Name="BGAddress" ColumnName="BGAddress" />
+          <ScalarProperty Name="BGParish" ColumnName="BGParish" />
+          <ScalarProperty Name="BGSuiChurch" ColumnName="BGSuiChurch" />
+          <ScalarProperty Name="BGFather" ColumnName="BGFather" />
+          <ScalarProperty Name="BGMother" ColumnName="BGMother" />
+          <ScalarProperty Name="BGParishDio" ColumnName="BGParishDio" />
+          <ScalarProperty Name="BGDOBirth" ColumnName="BGDOBirth" />
+          <ScalarProperty Name="BGDOBaptism" ColumnName="BGDOBaptism" />
+          <ScalarProperty Name="BGPlaceOfBaptism" ColumnName="BGPlaceOfBaptism" />
+          <ScalarProperty Name="BBaptismName" ColumnName="BBaptismName" />
+          <ScalarProperty Name="BSurname" ColumnName="BSurname" />
+          <ScalarProperty Name="BAddress" ColumnName="BAddress" />
+          <ScalarProperty Name="BParish" ColumnName="BParish" />
+          <ScalarProperty Name="BSuriChruch" ColumnName="BSuriChruch" />
+          <ScalarProperty Name="BFather" ColumnName="BFather" />
+          <ScalarProperty Name="BMother" ColumnName="BMother" />
+          <ScalarProperty Name="BParishDio" ColumnName="BParishDio" />
+          <ScalarProperty Name="BDOBrith" ColumnName="BDOBrith" />
+          <ScalarProperty Name="BDOBaptism" ColumnName="BDOBaptism" />
+          <ScalarProperty Name="BPlaceOfBaptism" ColumnName="BPlaceOfBaptism" />
+          <ScalarProperty Name="SignOfBrideGroom" ColumnName="SignOfBrideGroom" />
+          <ScalarProperty Name="SignOfBride" ColumnName="SignOfBride" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="W1Name" ColumnName="W1Name" />
+          <ScalarProperty Name="W1Parish" ColumnName="W1Parish" />
+          <ScalarProperty Name="W1Sign" ColumnName="W1Sign" />
+          <ScalarProperty Name="W2Name" ColumnName="W2Name" />
+          <ScalarProperty Name="W2Parish" ColumnName="W2Parish" />
+          <ScalarProperty Name="W2Sign" ColumnName="W2Sign" />
+          <ScalarProperty Name="DOBanns" ColumnName="DOBanns" />
+          <ScalarProperty Name="DOMarriage" ColumnName="DOMarriage" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="PermissionObtined" ColumnName="PermissionObtined" />
+          <ScalarProperty Name="NameAndSignOfPriest" ColumnName="NameAndSignOfPriest" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Billings">
+      <EntityTypeMapping TypeName="DbModel.Billing">
+        <MappingFragment StoreEntitySet="Billing">
+          <ScalarProperty Name="BillingId" ColumnName="BillingId" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="Heading" ColumnName="Heading" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BillingYears">
+      <EntityTypeMapping TypeName="DbModel.BillingYear">
+        <MappingFragment StoreEntitySet="BillingYear">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="BillingYear1" ColumnName="BillingYear" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Burials">
+      <EntityTypeMapping TypeName="DbModel.Burial">
+        <MappingFragment StoreEntitySet="Burial">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="PartnerName" ColumnName="PartnerName" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="DateOfDeath" ColumnName="DateOfDeath" />
+          <ScalarProperty Name="DateOfBurial" ColumnName="DateOfBurial" />
+          <ScalarProperty Name="Cemetery" ColumnName="Cemetery" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ParishPrist" ColumnName="ParishPrist" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBurial" ColumnName="PlaceOfBurial" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="FamilyNoInParishReg" ColumnName="FamilyNoInParishReg" />
+          <ScalarProperty Name="ParishDioOfOrigin" ColumnName="ParishDioOfOrigin" />
+          <ScalarProperty Name="Confession" ColumnName="Confession" />
+          <ScalarProperty Name="HolyCommunion" ColumnName="HolyCommunion" />
+          <ScalarProperty Name="AnointingOfSick" ColumnName="AnointingOfSick" />
+          <ScalarProperty Name="CauseOfDeath" ColumnName="CauseOfDeath" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="PlaceBurial" ColumnName="PlaceBurial" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Communities">
+      <EntityTypeMapping TypeName="DbModel.Community">
+        <MappingFragment StoreEntitySet="Community">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FromYear" ColumnName="FromYear" />
+          <ScalarProperty Name="ToYear" ColumnName="ToYear" />
+          <ScalarProperty Name="Phoneno" ColumnName="Phoneno" />
+          <ScalarProperty Name="Mailid" ColumnName="Mailid" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Confirmations">
+      <EntityTypeMapping TypeName="DbModel.Confirmation">
+        <MappingFragment StoreEntitySet="Confirmation">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PlaceofConfirmation" ColumnName="PlaceofConfirmation" />
+          <ScalarProperty Name="MinisterofConfirmation" ColumnName="MinisterofConfirmation" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Congregations">
+      <EntityTypeMapping TypeName="DbModel.Congregation">
+        <MappingFragment StoreEntitySet="Congregation">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DetailsBillings">
+      <EntityTypeMapping TypeName="DbModel.DetailsBilling">
+        <MappingFragment StoreEntitySet="DetailsBilling">
+          <ScalarProperty Name="PayId" ColumnName="PayId" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+          <ScalarProperty Name="ReceivedAmount" ColumnName="ReceivedAmount" />
+          <ScalarProperty Name="DueAmount" ColumnName="DueAmount" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Families">
+      <EntityTypeMapping TypeName="DbModel.Family">
+        <MappingFragment StoreEntitySet="Family">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="HOFID" ColumnName="HOFID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="DateofBirth" ColumnName="DateofBirth" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Place" ColumnName="Place" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PBChruchName" ColumnName="PBChruchName" />
+          <ScalarProperty Name="PBChruchPlace" ColumnName="PBChruchPlace" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PCChruchName" ColumnName="PCChruchName" />
+          <ScalarProperty Name="PCChruchPlace" ColumnName="PCChruchPlace" />
+          <ScalarProperty Name="PCChruchPristName" ColumnName="PCChruchPristName" />
+          <ScalarProperty Name="Dateoffirstcommunion" ColumnName="Dateoffirstcommunion" />
+          <ScalarProperty Name="PCOChruchName" ColumnName="PCOChruchName" />
+          <ScalarProperty Name="PCOChruchPlace" ColumnName="PCOChruchPlace" />
+          <ScalarProperty Name="Nameoftheschools" ColumnName="Nameoftheschools" />
+          <ScalarProperty Name="Placeoftheschools" ColumnName="Placeoftheschools" />
+          <ScalarProperty Name="Qualification" ColumnName="Qualification" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="DateofMarriage" ColumnName="DateofMarriage" />
+          <ScalarProperty Name="PMChruchName" ColumnName="PMChruchName" />
+          <ScalarProperty Name="PMChruchPlace" ColumnName="PMChruchPlace" />
+          <ScalarProperty Name="MassPreferance" ColumnName="MassPreferance" />
+          <ScalarProperty Name="ChurchActivities" ColumnName="ChurchActivities" />
+          <ScalarProperty Name="DateofAnointment" ColumnName="DateofAnointment" />
+          <ScalarProperty Name="PlaceofAnointment" ColumnName="PlaceofAnointment" />
+          <ScalarProperty Name="DateofDeath" ColumnName="DateofDeath" />
+          <ScalarProperty Name="Cemetary" ColumnName="Cemetary" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyMember" ColumnName="FamilyMember" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FamilyMembers">
+      <EntityTypeMapping TypeName="DbModel.FamilyMember">
+        <MappingFragment StoreEntitySet="FamilyMember">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="HeadFamilyId" ColumnName="HeadFamilyId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="Relationship" ColumnName="Relationship" />
+          <ScalarProperty Name="IsFamilyHead" ColumnName="IsFamilyHead" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeHeadings">
+      <EntityTypeMapping TypeName="DbModel.FeeHeading">
+        <MappingFragment StoreEntitySet="FeeHeading">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="FeeHeading1" ColumnName="FeeHeading" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Fees">
+      <EntityTypeMapping TypeName="DbModel.Fee">
+        <MappingFragment StoreEntitySet="Fees">
+          <ScalarProperty Name="FeeId" ColumnName="FeeId" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="FeeHeading" ColumnName="FeeHeading" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FHCs">
+      <EntityTypeMapping TypeName="DbModel.FHC">
+        <MappingFragment StoreEntitySet="FHC">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="Place" ColumnName="Place" />
+          <ScalarProperty Name="DateOfFHC" ColumnName="DateOfFHC" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Parish" ColumnName="Parish" />
+          <ScalarProperty Name="Church" ColumnName="Church" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Dob" ColumnName="Dob" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="ParishBaptism" ColumnName="ParishBaptism" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBaptism" ColumnName="PlaceOfBaptism" />
+          <ScalarProperty Name="DateOfBaptism" ColumnName="DateOfBaptism" />
+          <ScalarProperty Name="Father" ColumnName="Father" />
+          <ScalarProperty Name="Mother" ColumnName="Mother" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FHCReports">
+      <EntityTypeMapping TypeName="DbModel.FHCReport">
+        <MappingFragment StoreEntitySet="FHCReport">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="FHCId" ColumnName="FHCId" />
+          <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HeadFamilyDeatils">
+      <EntityTypeMapping TypeName="DbModel.HeadFamilyDeatil">
+        <MappingFragment StoreEntitySet="HeadFamilyDeatil">
+          <ScalarProperty Name="HeadFamilyId" ColumnName="HeadFamilyId" />
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="HeadName" ColumnName="HeadName" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DateOfRegistration" ColumnName="DateOfRegistration" />
+          <ScalarProperty Name="HeadNativeParish" ColumnName="HeadNativeParish" />
+          <ScalarProperty Name="PreviousParish" ColumnName="PreviousParish" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="LanguageCommunity" ColumnName="LanguageCommunity" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="Street" ColumnName="Street" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+          <ScalarProperty Name="ZoneBcc" ColumnName="ZoneBcc" />
+          <ScalarProperty Name="PermanentDoorNo" ColumnName="PermanentDoorNo" />
+          <ScalarProperty Name="PermanentStreet" ColumnName="PermanentStreet" />
+          <ScalarProperty Name="PermanentState" ColumnName="PermanentState" />
+          <ScalarProperty Name="PermanentPin" ColumnName="PermanentPin" />
+          <ScalarProperty Name="PermanentZoneBcc" ColumnName="PermanentZoneBcc" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HeadOfFamilies">
+      <EntityTypeMapping TypeName="DbModel.HeadOfFamily">
+        <MappingFragment StoreEntitySet="HeadOfFamily">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="OfficePhoneNo" ColumnName="OfficePhoneNo" />
+          <ScalarProperty Name="PersonalPhoneNo" ColumnName="PersonalPhoneNo" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="StreetNo" ColumnName="StreetNo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="OfficeEmail" ColumnName="OfficeEmail" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DocAttached" ColumnName="DocAttached" />
+          <ScalarProperty Name="AddtionalInfo" ColumnName="AddtionalInfo" />
+          <ScalarProperty Name="ExtraordinaryPersons" ColumnName="ExtraordinaryPersons" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="FormerParishBook" ColumnName="FormerParishBook" />
+          <ScalarProperty Name="YearofjoiningOLSHParish" ColumnName="YearofjoiningOLSHParish" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HolyCommunions">
+      <EntityTypeMapping TypeName="DbModel.HolyCommunion">
+        <MappingFragment StoreEntitySet="HolyCommunion">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SurName" ColumnName="SurName" />
+          <ScalarProperty Name="DateoffirstCommunion" ColumnName="DateoffirstCommunion" />
+          <ScalarProperty Name="PlaceoffirstCommunion" ColumnName="PlaceoffirstCommunion" />
+          <ScalarProperty Name="NameSurnameoffather" ColumnName="NameSurnameoffather" />
+          <ScalarProperty Name="NameSurnamofMother" ColumnName="NameSurnamofMother" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Logins">
+      <EntityTypeMapping TypeName="DbModel.Login">
+        <MappingFragment StoreEntitySet="Login">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoginCredentials">
+      <EntityTypeMapping TypeName="DbModel.LoginCredential">
+        <MappingFragment StoreEntitySet="LoginCredential">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="NameOfTheMember" ColumnName="NameOfTheMember" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Marriages">
+      <EntityTypeMapping TypeName="DbModel.Marriage">
+        <MappingFragment StoreEntitySet="Marriage">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Marriageheldattheparishof" ColumnName="Marriageheldattheparishof" />
+          <ScalarProperty Name="RegisterNo" ColumnName="RegisterNo" />
+          <ScalarProperty Name="Dateofmarriage" ColumnName="Dateofmarriage" />
+          <ScalarProperty Name="Placeofmarriage" ColumnName="Placeofmarriage" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BrideSurName" ColumnName="BrideSurName" />
+          <ScalarProperty Name="BridegroomFatherSurName" ColumnName="BridegroomFatherSurName" />
+          <ScalarProperty Name="BridegroomFatherName" ColumnName="BridegroomFatherName" />
+          <ScalarProperty Name="BridegroomMotherSurName" ColumnName="BridegroomMotherSurName" />
+          <ScalarProperty Name="BridegroomMotherName" ColumnName="BridegroomMotherName" />
+          <ScalarProperty Name="BrideFatherSurName" ColumnName="BrideFatherSurName" />
+          <ScalarProperty Name="BrideFatherName" ColumnName="BrideFatherName" />
+          <ScalarProperty Name="BrideMotherSurName" ColumnName="BrideMotherSurName" />
+          <ScalarProperty Name="BrideMotherName" ColumnName="BrideMotherName" />
+          <ScalarProperty Name="BridegroomDOBAge" ColumnName="BridegroomDOBAge" />
+          <ScalarProperty Name="BridegDOBAge" ColumnName="BridegDOBAge" />
+          <ScalarProperty Name="BridegroomReligion" ColumnName="BridegroomReligion" />
+          <ScalarProperty Name="BrideReligion" ColumnName="BrideReligion" />
+          <ScalarProperty Name="BridegroomNationality" ColumnName="BridegroomNationality" />
+          <ScalarProperty Name="BrideNationality" ColumnName="BrideNationality" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="WitnessName1" ColumnName="WitnessName1" />
+          <ScalarProperty Name="WitnessSurName1" ColumnName="WitnessSurName1" />
+          <ScalarProperty Name="WitnessDomicile1" ColumnName="WitnessDomicile1" />
+          <ScalarProperty Name="WitnessName2" ColumnName="WitnessName2" />
+          <ScalarProperty Name="WitnessSurName2" ColumnName="WitnessSurName2" />
+          <ScalarProperty Name="WitnessDomicile2" ColumnName="WitnessDomicile2" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="BridegroomFamilyNumber" ColumnName="BridegroomFamilyNumber" />
+          <ScalarProperty Name="BrideFamilyNumber" ColumnName="BrideFamilyNumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MarriageRecords">
+      <EntityTypeMapping TypeName="DbModel.MarriageRecord">
+        <MappingFragment StoreEntitySet="MarriageRecords">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="RegistrationNo" ColumnName="RegistrationNo" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="DateOfMarriage" ColumnName="DateOfMarriage" />
+          <ScalarProperty Name="MinisterOfMarriage" ColumnName="MinisterOfMarriage" />
+          <ScalarProperty Name="ChurchOfMarriage" ColumnName="ChurchOfMarriage" />
+          <ScalarProperty Name="IsReligionConversion" ColumnName="IsReligionConversion" />
+          <ScalarProperty Name="BridegroomBaptismParish" ColumnName="BridegroomBaptismParish" />
+          <ScalarProperty Name="BrideBaptismParish" ColumnName="BrideBaptismParish" />
+          <ScalarProperty Name="BridegroomParish" ColumnName="BridegroomParish" />
+          <ScalarProperty Name="BrideParish" ColumnName="BrideParish" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BridegroomSurname" ColumnName="BridegroomSurname" />
+          <ScalarProperty Name="BrideSurname" ColumnName="BrideSurname" />
+          <ScalarProperty Name="BridegroomDOB" ColumnName="BridegroomDOB" />
+          <ScalarProperty Name="BrideDOB" ColumnName="BrideDOB" />
+          <ScalarProperty Name="BridegroomAge" ColumnName="BridegroomAge" />
+          <ScalarProperty Name="BrideAge" ColumnName="BrideAge" />
+          <ScalarProperty Name="BridegroomPOB" ColumnName="BridegroomPOB" />
+          <ScalarProperty Name="BridePOB" ColumnName="BridePOB" />
+          <ScalarProperty Name="BridegroomStatus" ColumnName="BridegroomStatus" />
+          <ScalarProperty Name="BrideStatus" ColumnName="BrideStatus" />
+          <ScalarProperty Name="BridegroomDofBaptism" ColumnName="BridegroomDofBaptism" />
+          <ScalarProperty Name="BrideDofBaptism" ColumnName="BrideDofBaptism" />
+          <ScalarProperty Name="BridegroomCofBaptism" ColumnName="BridegroomCofBaptism" />
+          <ScalarProperty Name="BrideCofBaptism" ColumnName="BrideCofBaptism" />
+          <ScalarProperty Name="BridegroomDofConfirmation" ColumnName="BridegroomDofConfirmation" />
+          <ScalarProperty Name="BrideCofConfirmation" ColumnName="BrideCofConfirmation" />
+          <ScalarProperty Name="BridegroomPofConfirmation" ColumnName="BridegroomPofConfirmation" />
+          <ScalarProperty Name="BridePofConfirmation" ColumnName="BridePofConfirmation" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="BridegroomReAddress" ColumnName="BridegroomReAddress" />
+          <ScalarProperty Name="BrideReAddress" ColumnName="BrideReAddress" />
+          <ScalarProperty Name="BridegroomCountry" ColumnName="BridegroomCountry" />
+          <ScalarProperty Name="BrideCountry" ColumnName="BrideCountry" />
+          <ScalarProperty Name="BridegroomFName" ColumnName="BridegroomFName" />
+          <ScalarProperty Name="BrideFName" ColumnName="BrideFName" />
+          <ScalarProperty Name="BridegroomMName" ColumnName="BridegroomMName" />
+          <ScalarProperty Name="BrideMName" ColumnName="BrideMName" />
+          <ScalarProperty Name="AttendedCourse" ColumnName="AttendedCourse" />
+          <ScalarProperty Name="BridegroomWName" ColumnName="BridegroomWName" />
+          <ScalarProperty Name="BrideWName" ColumnName="BrideWName" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BannLicence" ColumnName="BannLicence" />
+          <ScalarProperty Name="Impediments" ColumnName="Impediments" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MarriageReports">
+      <EntityTypeMapping TypeName="DbModel.MarriageReport">
+        <MappingFragment StoreEntitySet="MarriageReport">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="MarriageRecordId" ColumnName="MarriageRecordId" />
+          <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Parishes">
+      <EntityTypeMapping TypeName="DbModel.Parish">
+        <MappingFragment StoreEntitySet="Parish">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Contact" ColumnName="Contact" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="Logo" ColumnName="Logo" />
+          <ScalarProperty Name="CopyRight" ColumnName="CopyRight" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Permissions">
+      <EntityTypeMapping TypeName="DbModel.Permission">
+        <MappingFragment StoreEntitySet="Permissions">
+          <ScalarProperty Name="PermissionId" ColumnName="PermissionId" />
+          <ScalarProperty Name="PermissionName" ColumnName="PermissionName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RolePermissions">
+      <EntityTypeMapping TypeName="DbModel.RolePermission">
+        <MappingFragment StoreEntitySet="RolePermission">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="NameOfTheUser" ColumnName="NameOfTheUser" />
+          <ScalarProperty Name="AvailableModules" ColumnName="AvailableModules" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RolePermissions1">
+      <EntityTypeMapping TypeName="DbModel.RolePermission1">
+        <MappingFragment StoreEntitySet="RolePermissions">
+          <ScalarProperty Name="RolePermissionId" ColumnName="RolePermissionId" />
+          <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+          <ScalarProperty Name="PermissionId" ColumnName="PermissionId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Roles">
+      <EntityTypeMapping TypeName="DbModel.Role">
+        <MappingFragment StoreEntitySet="Roles">
+          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="RolesName" ColumnName="RolesName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Settings">
+      <EntityTypeMapping TypeName="DbModel.Setting">
+        <MappingFragment StoreEntitySet="Setting">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserRole" ColumnName="UserRole" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Villages">
+      <EntityTypeMapping TypeName="DbModel.Village">
+        <MappingFragment StoreEntitySet="Village">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="Idno" ColumnName="Idno" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="CatGroup" ColumnName="CatGroup" />
+          <ScalarProperty Name="NoofMaleChildren" ColumnName="NoofMaleChildren" />
+          <ScalarProperty Name="Headoffamilyname" ColumnName="Headoffamilyname" />
+          <ScalarProperty Name="NoofFemaleChildren" ColumnName="NoofFemaleChildren" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="OtherMembers" ColumnName="OtherMembers" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VillageChapels">
+      <EntityTypeMapping TypeName="DbModel.VillageChapel">
+        <MappingFragment StoreEntitySet="VillageChapels">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="ChapelName" ColumnName="ChapelName" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Historyofthechapel" ColumnName="Historyofthechapel" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Vocations">
+      <EntityTypeMapping TypeName="DbModel.Vocation">
+        <MappingFragment StoreEntitySet="Vocation">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NameoftheDiocese" ColumnName="NameoftheDiocese" />
+          <ScalarProperty Name="NameoftheCongregation" ColumnName="NameoftheCongregation" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Novice" ColumnName="Novice" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="CheckFeeHeadingExists" FunctionName="DbModel.Store.CheckFeeHeadingExists" />
+    <FunctionImportMapping FunctionImportName="DeleteBaptismByID" FunctionName="DbModel.Store.DeleteBaptismByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteBaptismByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="DOBaptism" ColumnName="DOBaptism" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="Sakrament" ColumnName="Sakrament" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="MotherSurName" ColumnName="MotherSurName" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="BaptimalName" ColumnName="BaptimalName" />
+          <ScalarProperty Name="GodMotherParish" ColumnName="GodMotherParish" />
+          <ScalarProperty Name="GodFatherParish" ColumnName="GodFatherParish" />
+          <ScalarProperty Name="NameOfParishPrisest" ColumnName="NameOfParishPrisest" />
+          <ScalarProperty Name="SignOfPrisest" ColumnName="SignOfPrisest" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+          <ScalarProperty Name="Remark2" ColumnName="Remark2" />
+          <ScalarProperty Name="MOD" ColumnName="MOD" />
+          <ScalarProperty Name="PlaceMarriage" ColumnName="PlaceMarriage" />
+          <ScalarProperty Name="ConfirmPlace" ColumnName="ConfirmPlace" />
+          <ScalarProperty Name="ConfirmDate" ColumnName="ConfirmDate" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteBaptismByRegBaptismNo" FunctionName="DbModel.Store.DeleteBaptismByRegBaptismNo" />
+    <FunctionImportMapping FunctionImportName="DeleteBetrothalByID" FunctionName="DbModel.Store.DeleteBetrothalByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteBetrothalByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DateOfBetrothal" ColumnName="DateOfBetrothal" />
+          <ScalarProperty Name="BGbaptismName" ColumnName="BGbaptismName" />
+          <ScalarProperty Name="BGSurname" ColumnName="BGSurname" />
+          <ScalarProperty Name="BGAddress" ColumnName="BGAddress" />
+          <ScalarProperty Name="BGParish" ColumnName="BGParish" />
+          <ScalarProperty Name="BGSuiChurch" ColumnName="BGSuiChurch" />
+          <ScalarProperty Name="BGFather" ColumnName="BGFather" />
+          <ScalarProperty Name="BGMother" ColumnName="BGMother" />
+          <ScalarProperty Name="BGParishDio" ColumnName="BGParishDio" />
+          <ScalarProperty Name="BGDOBirth" ColumnName="BGDOBirth" />
+          <ScalarProperty Name="BGDOBaptism" ColumnName="BGDOBaptism" />
+          <ScalarProperty Name="BGPlaceOfBaptism" ColumnName="BGPlaceOfBaptism" />
+          <ScalarProperty Name="BBaptismName" ColumnName="BBaptismName" />
+          <ScalarProperty Name="BSurname" ColumnName="BSurname" />
+          <ScalarProperty Name="BAddress" ColumnName="BAddress" />
+          <ScalarProperty Name="BParish" ColumnName="BParish" />
+          <ScalarProperty Name="BSuriChruch" ColumnName="BSuriChruch" />
+          <ScalarProperty Name="BFather" ColumnName="BFather" />
+          <ScalarProperty Name="BMother" ColumnName="BMother" />
+          <ScalarProperty Name="BParishDio" ColumnName="BParishDio" />
+          <ScalarProperty Name="BDOBrith" ColumnName="BDOBrith" />
+          <ScalarProperty Name="BDOBaptism" ColumnName="BDOBaptism" />
+          <ScalarProperty Name="BPlaceOfBaptism" ColumnName="BPlaceOfBaptism" />
+          <ScalarProperty Name="SignOfBrideGroom" ColumnName="SignOfBrideGroom" />
+          <ScalarProperty Name="SignOfBride" ColumnName="SignOfBride" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="W1Name" ColumnName="W1Name" />
+          <ScalarProperty Name="W1Parish" ColumnName="W1Parish" />
+          <ScalarProperty Name="W1Sign" ColumnName="W1Sign" />
+          <ScalarProperty Name="W2Name" ColumnName="W2Name" />
+          <ScalarProperty Name="W2Parish" ColumnName="W2Parish" />
+          <ScalarProperty Name="W2Sign" ColumnName="W2Sign" />
+          <ScalarProperty Name="DOBanns" ColumnName="DOBanns" />
+          <ScalarProperty Name="DOMarriage" ColumnName="DOMarriage" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="PermissionObtined" ColumnName="PermissionObtined" />
+          <ScalarProperty Name="NameAndSignOfPriest" ColumnName="NameAndSignOfPriest" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteBurialByID" FunctionName="DbModel.Store.DeleteBurialByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteBurialByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="PartnerName" ColumnName="PartnerName" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="DateOfDeath" ColumnName="DateOfDeath" />
+          <ScalarProperty Name="DateOfBurial" ColumnName="DateOfBurial" />
+          <ScalarProperty Name="Cemetery" ColumnName="Cemetery" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ParishPrist" ColumnName="ParishPrist" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBurial" ColumnName="PlaceOfBurial" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="FamilyNoInParishReg" ColumnName="FamilyNoInParishReg" />
+          <ScalarProperty Name="ParishDioOfOrigin" ColumnName="ParishDioOfOrigin" />
+          <ScalarProperty Name="Confession" ColumnName="Confession" />
+          <ScalarProperty Name="HolyCommunion" ColumnName="HolyCommunion" />
+          <ScalarProperty Name="AnointingOfSick" ColumnName="AnointingOfSick" />
+          <ScalarProperty Name="CauseOfDeath" ColumnName="CauseOfDeath" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="PlaceBurial" ColumnName="PlaceBurial" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteCommunityByID" FunctionName="DbModel.Store.DeleteCommunityByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteCommunityByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FromYear" ColumnName="FromYear" />
+          <ScalarProperty Name="ToYear" ColumnName="ToYear" />
+          <ScalarProperty Name="Phoneno" ColumnName="Phoneno" />
+          <ScalarProperty Name="Mailid" ColumnName="Mailid" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteConfirmationByID" FunctionName="DbModel.Store.DeleteConfirmationByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteConfirmationByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PlaceofConfirmation" ColumnName="PlaceofConfirmation" />
+          <ScalarProperty Name="MinisterofConfirmation" ColumnName="MinisterofConfirmation" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteCongregationByID" FunctionName="DbModel.Store.DeleteCongregationByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteCongregationByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteCredentialById" FunctionName="DbModel.Store.DeleteCredentialById" />
+    <FunctionImportMapping FunctionImportName="DeleteFamilyByID" FunctionName="DbModel.Store.DeleteFamilyByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteFamilyByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="HOFID" ColumnName="HOFID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="DateofBirth" ColumnName="DateofBirth" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Place" ColumnName="Place" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PBChruchName" ColumnName="PBChruchName" />
+          <ScalarProperty Name="PBChruchPlace" ColumnName="PBChruchPlace" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PCChruchName" ColumnName="PCChruchName" />
+          <ScalarProperty Name="PCChruchPlace" ColumnName="PCChruchPlace" />
+          <ScalarProperty Name="PCChruchPristName" ColumnName="PCChruchPristName" />
+          <ScalarProperty Name="Dateoffirstcommunion" ColumnName="Dateoffirstcommunion" />
+          <ScalarProperty Name="PCOChruchName" ColumnName="PCOChruchName" />
+          <ScalarProperty Name="PCOChruchPlace" ColumnName="PCOChruchPlace" />
+          <ScalarProperty Name="Nameoftheschools" ColumnName="Nameoftheschools" />
+          <ScalarProperty Name="Placeoftheschools" ColumnName="Placeoftheschools" />
+          <ScalarProperty Name="Qualification" ColumnName="Qualification" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="DateofMarriage" ColumnName="DateofMarriage" />
+          <ScalarProperty Name="PMChruchName" ColumnName="PMChruchName" />
+          <ScalarProperty Name="PMChruchPlace" ColumnName="PMChruchPlace" />
+          <ScalarProperty Name="MassPreferance" ColumnName="MassPreferance" />
+          <ScalarProperty Name="ChurchActivities" ColumnName="ChurchActivities" />
+          <ScalarProperty Name="DateofAnointment" ColumnName="DateofAnointment" />
+          <ScalarProperty Name="PlaceofAnointment" ColumnName="PlaceofAnointment" />
+          <ScalarProperty Name="DateofDeath" ColumnName="DateofDeath" />
+          <ScalarProperty Name="Cemetary" ColumnName="Cemetary" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyMember" ColumnName="FamilyMember" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteHeadOfFamilyByID" FunctionName="DbModel.Store.DeleteHeadOfFamilyByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteHeadOfFamilyByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="OfficePhoneNo" ColumnName="OfficePhoneNo" />
+          <ScalarProperty Name="PersonalPhoneNo" ColumnName="PersonalPhoneNo" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="StreetNo" ColumnName="StreetNo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="OfficeEmail" ColumnName="OfficeEmail" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DocAttached" ColumnName="DocAttached" />
+          <ScalarProperty Name="AddtionalInfo" ColumnName="AddtionalInfo" />
+          <ScalarProperty Name="ExtraordinaryPersons" ColumnName="ExtraordinaryPersons" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="FormerParishBook" ColumnName="FormerParishBook" />
+          <ScalarProperty Name="YearofjoiningOLSHParish" ColumnName="YearofjoiningOLSHParish" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteHolyCommunionByID" FunctionName="DbModel.Store.DeleteHolyCommunionByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteHolyCommunionByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SurName" ColumnName="SurName" />
+          <ScalarProperty Name="DateoffirstCommunion" ColumnName="DateoffirstCommunion" />
+          <ScalarProperty Name="PlaceoffirstCommunion" ColumnName="PlaceoffirstCommunion" />
+          <ScalarProperty Name="NameSurnameoffather" ColumnName="NameSurnameoffather" />
+          <ScalarProperty Name="NameSurnamofMother" ColumnName="NameSurnamofMother" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteHolyCommunionByRegNumber" FunctionName="DbModel.Store.DeleteHolyCommunionByRegNumber" />
+    <FunctionImportMapping FunctionImportName="DeleteMarriageByID" FunctionName="DbModel.Store.DeleteMarriageByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteMarriageByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Marriageheldattheparishof" ColumnName="Marriageheldattheparishof" />
+          <ScalarProperty Name="RegisterNo" ColumnName="RegisterNo" />
+          <ScalarProperty Name="Dateofmarriage" ColumnName="Dateofmarriage" />
+          <ScalarProperty Name="Placeofmarriage" ColumnName="Placeofmarriage" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BrideSurName" ColumnName="BrideSurName" />
+          <ScalarProperty Name="BridegroomFatherSurName" ColumnName="BridegroomFatherSurName" />
+          <ScalarProperty Name="BridegroomFatherName" ColumnName="BridegroomFatherName" />
+          <ScalarProperty Name="BridegroomMotherSurName" ColumnName="BridegroomMotherSurName" />
+          <ScalarProperty Name="BridegroomMotherName" ColumnName="BridegroomMotherName" />
+          <ScalarProperty Name="BrideFatherSurName" ColumnName="BrideFatherSurName" />
+          <ScalarProperty Name="BrideFatherName" ColumnName="BrideFatherName" />
+          <ScalarProperty Name="BrideMotherSurName" ColumnName="BrideMotherSurName" />
+          <ScalarProperty Name="BrideMotherName" ColumnName="BrideMotherName" />
+          <ScalarProperty Name="BridegroomDOBAge" ColumnName="BridegroomDOBAge" />
+          <ScalarProperty Name="BridegDOBAge" ColumnName="BridegDOBAge" />
+          <ScalarProperty Name="BridegroomReligion" ColumnName="BridegroomReligion" />
+          <ScalarProperty Name="BrideReligion" ColumnName="BrideReligion" />
+          <ScalarProperty Name="BridegroomNationality" ColumnName="BridegroomNationality" />
+          <ScalarProperty Name="BrideNationality" ColumnName="BrideNationality" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="WitnessName1" ColumnName="WitnessName1" />
+          <ScalarProperty Name="WitnessSurName1" ColumnName="WitnessSurName1" />
+          <ScalarProperty Name="WitnessDomicile1" ColumnName="WitnessDomicile1" />
+          <ScalarProperty Name="WitnessName2" ColumnName="WitnessName2" />
+          <ScalarProperty Name="WitnessSurName2" ColumnName="WitnessSurName2" />
+          <ScalarProperty Name="WitnessDomicile2" ColumnName="WitnessDomicile2" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="BridegroomFamilyNumber" ColumnName="BridegroomFamilyNumber" />
+          <ScalarProperty Name="BrideFamilyNumber" ColumnName="BrideFamilyNumber" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteMarriageByRegNo" FunctionName="DbModel.Store.DeleteMarriageByRegNo" />
+    <FunctionImportMapping FunctionImportName="DeleteParishById" FunctionName="DbModel.Store.DeleteParishById" />
+    <FunctionImportMapping FunctionImportName="DeletePermissionByID" FunctionName="DbModel.Store.DeletePermissionByID" />
+    <FunctionImportMapping FunctionImportName="DeleteVillageByID" FunctionName="DbModel.Store.DeleteVillageByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteVillageByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="Idno" ColumnName="Idno" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="CatGroup" ColumnName="CatGroup" />
+          <ScalarProperty Name="NoofMaleChildren" ColumnName="NoofMaleChildren" />
+          <ScalarProperty Name="Headoffamilyname" ColumnName="Headoffamilyname" />
+          <ScalarProperty Name="NoofFemaleChildren" ColumnName="NoofFemaleChildren" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="OtherMembers" ColumnName="OtherMembers" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteVillageChapelsByID" FunctionName="DbModel.Store.DeleteVillageChapelsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteVillageChapelsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="ChapelName" ColumnName="ChapelName" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Historyofthechapel" ColumnName="Historyofthechapel" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DeleteVocationByID" FunctionName="DbModel.Store.DeleteVocationByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.DeleteVocationByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NameoftheDiocese" ColumnName="NameoftheDiocese" />
+          <ScalarProperty Name="NameoftheCongregation" ColumnName="NameoftheCongregation" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Novice" ColumnName="Novice" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetAllBaptismRecords" FunctionName="DbModel.Store.GetAllBaptismRecords">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetAllBaptismRecords_Result">
+          <ScalarProperty Name="RegBaptismNo" ColumnName="RegBaptismNo" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetAllFamilyRecords" FunctionName="DbModel.Store.GetAllFamilyRecords">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetAllFamilyRecords_Result">
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="HeadName" ColumnName="HeadName" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBaptismDetailsByIDNew" FunctionName="DbModel.Store.GetBaptismDetailsByIDNew">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBaptismDetailsByIDNew_Result">
+          <ScalarProperty Name="RegBaptismNo" ColumnName="RegBaptismNo" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBaptismDetailsByName" FunctionName="DbModel.Store.GetBaptismDetailsByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBaptismDetailsByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+          <ScalarProperty Name="DateOfBaptism" ColumnName="DateOfBaptism" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBaptismDetailsByNo" FunctionName="DbModel.Store.GetBaptismDetailsByNo">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBaptismDetailsByNo_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="DOBaptism" ColumnName="DOBaptism" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="Sakrament" ColumnName="Sakrament" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="MotherSurName" ColumnName="MotherSurName" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="BaptimalName" ColumnName="BaptimalName" />
+          <ScalarProperty Name="GodMotherParish" ColumnName="GodMotherParish" />
+          <ScalarProperty Name="GodFatherParish" ColumnName="GodFatherParish" />
+          <ScalarProperty Name="NameOfParishPrisest" ColumnName="NameOfParishPrisest" />
+          <ScalarProperty Name="SignOfPrisest" ColumnName="SignOfPrisest" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+          <ScalarProperty Name="Remark2" ColumnName="Remark2" />
+          <ScalarProperty Name="MOD" ColumnName="MOD" />
+          <ScalarProperty Name="PlaceMarriage" ColumnName="PlaceMarriage" />
+          <ScalarProperty Name="ConfirmPlace" ColumnName="ConfirmPlace" />
+          <ScalarProperty Name="ConfirmDate" ColumnName="ConfirmDate" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBaptismRecordByRegBaptismNo" FunctionName="DbModel.Store.GetBaptismRecordByRegBaptismNo">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBaptismRecordByRegBaptismNo_Result">
+          <ScalarProperty Name="RegBaptismNo" ColumnName="RegBaptismNo" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="BaptismCountry" ColumnName="BaptismCountry" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="FReligion" ColumnName="FReligion" />
+          <ScalarProperty Name="MReligion" ColumnName="MReligion" />
+          <ScalarProperty Name="FDomicile" ColumnName="FDomicile" />
+          <ScalarProperty Name="MDomicile" ColumnName="MDomicile" />
+          <ScalarProperty Name="FOccupation" ColumnName="FOccupation" />
+          <ScalarProperty Name="MOccupation" ColumnName="MOccupation" />
+          <ScalarProperty Name="GodParent1" ColumnName="GodParent1" />
+          <ScalarProperty Name="GodParent2" ColumnName="GodParent2" />
+          <ScalarProperty Name="GodParentplace1" ColumnName="GodParentplace1" />
+          <ScalarProperty Name="GodParentplace2" ColumnName="GodParentplace2" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ConfirmationDate" ColumnName="ConfirmationDate" />
+          <ScalarProperty Name="ConfirmationRegister" ColumnName="ConfirmationRegister" />
+          <ScalarProperty Name="ConfirmationPlace" ColumnName="ConfirmationPlace" />
+          <ScalarProperty Name="FhcDate" ColumnName="FhcDate" />
+          <ScalarProperty Name="FhcRegister" ColumnName="FhcRegister" />
+          <ScalarProperty Name="FhcPlace" ColumnName="FhcPlace" />
+          <ScalarProperty Name="MarriageDate" ColumnName="MarriageDate" />
+          <ScalarProperty Name="MarriedInParish" ColumnName="MarriedInParish" />
+          <ScalarProperty Name="MarriedRegister" ColumnName="MarriedRegister" />
+          <ScalarProperty Name="MarriagePlace" ColumnName="MarriagePlace" />
+          <ScalarProperty Name="Spouse" ColumnName="Spouse" />
+          <ScalarProperty Name="DeathDate" ColumnName="DeathDate" />
+          <ScalarProperty Name="DeathRegister" ColumnName="DeathRegister" />
+          <ScalarProperty Name="DeathPlace" ColumnName="DeathPlace" />
+          <ScalarProperty Name="SocialOccupation" ColumnName="SocialOccupation" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="Remark1" ColumnName="Remark1" />
+          <ScalarProperty Name="Remark2" ColumnName="Remark2" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBetrothalDetailsByBBaptismName" FunctionName="DbModel.Store.GetBetrothalDetailsByBBaptismName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBetrothalDetailsByBBaptismName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DateOfBetrothal" ColumnName="DateOfBetrothal" />
+          <ScalarProperty Name="BGbaptismName" ColumnName="BGbaptismName" />
+          <ScalarProperty Name="BGSurname" ColumnName="BGSurname" />
+          <ScalarProperty Name="BGAddress" ColumnName="BGAddress" />
+          <ScalarProperty Name="BGParish" ColumnName="BGParish" />
+          <ScalarProperty Name="BGSuiChurch" ColumnName="BGSuiChurch" />
+          <ScalarProperty Name="BGFather" ColumnName="BGFather" />
+          <ScalarProperty Name="BGMother" ColumnName="BGMother" />
+          <ScalarProperty Name="BGParishDio" ColumnName="BGParishDio" />
+          <ScalarProperty Name="BGDOBirth" ColumnName="BGDOBirth" />
+          <ScalarProperty Name="BGDOBaptism" ColumnName="BGDOBaptism" />
+          <ScalarProperty Name="BGPlaceOfBaptism" ColumnName="BGPlaceOfBaptism" />
+          <ScalarProperty Name="BBaptismName" ColumnName="BBaptismName" />
+          <ScalarProperty Name="BSurname" ColumnName="BSurname" />
+          <ScalarProperty Name="BAddress" ColumnName="BAddress" />
+          <ScalarProperty Name="BParish" ColumnName="BParish" />
+          <ScalarProperty Name="BSuriChruch" ColumnName="BSuriChruch" />
+          <ScalarProperty Name="BFather" ColumnName="BFather" />
+          <ScalarProperty Name="BMother" ColumnName="BMother" />
+          <ScalarProperty Name="BParishDio" ColumnName="BParishDio" />
+          <ScalarProperty Name="BDOBrith" ColumnName="BDOBrith" />
+          <ScalarProperty Name="BDOBaptism" ColumnName="BDOBaptism" />
+          <ScalarProperty Name="BPlaceOfBaptism" ColumnName="BPlaceOfBaptism" />
+          <ScalarProperty Name="SignOfBrideGroom" ColumnName="SignOfBrideGroom" />
+          <ScalarProperty Name="SignOfBride" ColumnName="SignOfBride" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="W1Name" ColumnName="W1Name" />
+          <ScalarProperty Name="W1Parish" ColumnName="W1Parish" />
+          <ScalarProperty Name="W1Sign" ColumnName="W1Sign" />
+          <ScalarProperty Name="W2Name" ColumnName="W2Name" />
+          <ScalarProperty Name="W2Parish" ColumnName="W2Parish" />
+          <ScalarProperty Name="W2Sign" ColumnName="W2Sign" />
+          <ScalarProperty Name="DOBanns" ColumnName="DOBanns" />
+          <ScalarProperty Name="DOMarriage" ColumnName="DOMarriage" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="PermissionObtined" ColumnName="PermissionObtined" />
+          <ScalarProperty Name="NameAndSignOfPriest" ColumnName="NameAndSignOfPriest" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBetrothalDetailsByBGBaptismName" FunctionName="DbModel.Store.GetBetrothalDetailsByBGBaptismName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBetrothalDetailsByBGBaptismName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DateOfBetrothal" ColumnName="DateOfBetrothal" />
+          <ScalarProperty Name="BGbaptismName" ColumnName="BGbaptismName" />
+          <ScalarProperty Name="BGSurname" ColumnName="BGSurname" />
+          <ScalarProperty Name="BGAddress" ColumnName="BGAddress" />
+          <ScalarProperty Name="BGParish" ColumnName="BGParish" />
+          <ScalarProperty Name="BGSuiChurch" ColumnName="BGSuiChurch" />
+          <ScalarProperty Name="BGFather" ColumnName="BGFather" />
+          <ScalarProperty Name="BGMother" ColumnName="BGMother" />
+          <ScalarProperty Name="BGParishDio" ColumnName="BGParishDio" />
+          <ScalarProperty Name="BGDOBirth" ColumnName="BGDOBirth" />
+          <ScalarProperty Name="BGDOBaptism" ColumnName="BGDOBaptism" />
+          <ScalarProperty Name="BGPlaceOfBaptism" ColumnName="BGPlaceOfBaptism" />
+          <ScalarProperty Name="BBaptismName" ColumnName="BBaptismName" />
+          <ScalarProperty Name="BSurname" ColumnName="BSurname" />
+          <ScalarProperty Name="BAddress" ColumnName="BAddress" />
+          <ScalarProperty Name="BParish" ColumnName="BParish" />
+          <ScalarProperty Name="BSuriChruch" ColumnName="BSuriChruch" />
+          <ScalarProperty Name="BFather" ColumnName="BFather" />
+          <ScalarProperty Name="BMother" ColumnName="BMother" />
+          <ScalarProperty Name="BParishDio" ColumnName="BParishDio" />
+          <ScalarProperty Name="BDOBrith" ColumnName="BDOBrith" />
+          <ScalarProperty Name="BDOBaptism" ColumnName="BDOBaptism" />
+          <ScalarProperty Name="BPlaceOfBaptism" ColumnName="BPlaceOfBaptism" />
+          <ScalarProperty Name="SignOfBrideGroom" ColumnName="SignOfBrideGroom" />
+          <ScalarProperty Name="SignOfBride" ColumnName="SignOfBride" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="W1Name" ColumnName="W1Name" />
+          <ScalarProperty Name="W1Parish" ColumnName="W1Parish" />
+          <ScalarProperty Name="W1Sign" ColumnName="W1Sign" />
+          <ScalarProperty Name="W2Name" ColumnName="W2Name" />
+          <ScalarProperty Name="W2Parish" ColumnName="W2Parish" />
+          <ScalarProperty Name="W2Sign" ColumnName="W2Sign" />
+          <ScalarProperty Name="DOBanns" ColumnName="DOBanns" />
+          <ScalarProperty Name="DOMarriage" ColumnName="DOMarriage" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="PermissionObtined" ColumnName="PermissionObtined" />
+          <ScalarProperty Name="NameAndSignOfPriest" ColumnName="NameAndSignOfPriest" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBetrothalDetailsById" FunctionName="DbModel.Store.GetBetrothalDetailsById">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBetrothalDetailsById_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="DateOfBetrothal" ColumnName="DateOfBetrothal" />
+          <ScalarProperty Name="BGbaptismName" ColumnName="BGbaptismName" />
+          <ScalarProperty Name="BGSurname" ColumnName="BGSurname" />
+          <ScalarProperty Name="BGAddress" ColumnName="BGAddress" />
+          <ScalarProperty Name="BGParish" ColumnName="BGParish" />
+          <ScalarProperty Name="BGSuiChurch" ColumnName="BGSuiChurch" />
+          <ScalarProperty Name="BGFather" ColumnName="BGFather" />
+          <ScalarProperty Name="BGMother" ColumnName="BGMother" />
+          <ScalarProperty Name="BGParishDio" ColumnName="BGParishDio" />
+          <ScalarProperty Name="BGDOBirth" ColumnName="BGDOBirth" />
+          <ScalarProperty Name="BGDOBaptism" ColumnName="BGDOBaptism" />
+          <ScalarProperty Name="BGPlaceOfBaptism" ColumnName="BGPlaceOfBaptism" />
+          <ScalarProperty Name="BBaptismName" ColumnName="BBaptismName" />
+          <ScalarProperty Name="BSurname" ColumnName="BSurname" />
+          <ScalarProperty Name="BAddress" ColumnName="BAddress" />
+          <ScalarProperty Name="BParish" ColumnName="BParish" />
+          <ScalarProperty Name="BSuriChruch" ColumnName="BSuriChruch" />
+          <ScalarProperty Name="BFather" ColumnName="BFather" />
+          <ScalarProperty Name="BMother" ColumnName="BMother" />
+          <ScalarProperty Name="BParishDio" ColumnName="BParishDio" />
+          <ScalarProperty Name="BDOBrith" ColumnName="BDOBrith" />
+          <ScalarProperty Name="BDOBaptism" ColumnName="BDOBaptism" />
+          <ScalarProperty Name="BPlaceOfBaptism" ColumnName="BPlaceOfBaptism" />
+          <ScalarProperty Name="SignOfBrideGroom" ColumnName="SignOfBrideGroom" />
+          <ScalarProperty Name="SignOfBride" ColumnName="SignOfBride" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="W1Name" ColumnName="W1Name" />
+          <ScalarProperty Name="W1Parish" ColumnName="W1Parish" />
+          <ScalarProperty Name="W1Sign" ColumnName="W1Sign" />
+          <ScalarProperty Name="W2Name" ColumnName="W2Name" />
+          <ScalarProperty Name="W2Parish" ColumnName="W2Parish" />
+          <ScalarProperty Name="W2Sign" ColumnName="W2Sign" />
+          <ScalarProperty Name="DOBanns" ColumnName="DOBanns" />
+          <ScalarProperty Name="DOMarriage" ColumnName="DOMarriage" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="PermissionObtined" ColumnName="PermissionObtined" />
+          <ScalarProperty Name="NameAndSignOfPriest" ColumnName="NameAndSignOfPriest" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBillingYears" FunctionName="DbModel.Store.GetBillingYears">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBillingYears_Result">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="BillingYear" ColumnName="BillingYear" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBillReportView" FunctionName="DbModel.Store.GetBillReportView">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBillReportView_Result">
+          <ScalarProperty Name="PayId" ColumnName="PayId" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+          <ScalarProperty Name="ReceivedAmount" ColumnName="ReceivedAmount" />
+          <ScalarProperty Name="DueAmount" ColumnName="DueAmount" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBurialDetailsByID" FunctionName="DbModel.Store.GetBurialDetailsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBurialDetailsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="PartnerName" ColumnName="PartnerName" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="DateOfDeath" ColumnName="DateOfDeath" />
+          <ScalarProperty Name="DateOfBurial" ColumnName="DateOfBurial" />
+          <ScalarProperty Name="Cemetery" ColumnName="Cemetery" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ParishPrist" ColumnName="ParishPrist" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBurial" ColumnName="PlaceOfBurial" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="FamilyNoInParishReg" ColumnName="FamilyNoInParishReg" />
+          <ScalarProperty Name="ParishDioOfOrigin" ColumnName="ParishDioOfOrigin" />
+          <ScalarProperty Name="Confession" ColumnName="Confession" />
+          <ScalarProperty Name="HolyCommunion" ColumnName="HolyCommunion" />
+          <ScalarProperty Name="AnointingOfSick" ColumnName="AnointingOfSick" />
+          <ScalarProperty Name="CauseOfDeath" ColumnName="CauseOfDeath" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="PlaceBurial" ColumnName="PlaceBurial" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBurialDetailsByName" FunctionName="DbModel.Store.GetBurialDetailsByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBurialDetailsByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="PartnerName" ColumnName="PartnerName" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="DateOfDeath" ColumnName="DateOfDeath" />
+          <ScalarProperty Name="DateOfBurial" ColumnName="DateOfBurial" />
+          <ScalarProperty Name="Cemetery" ColumnName="Cemetery" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ParishPrist" ColumnName="ParishPrist" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBurial" ColumnName="PlaceOfBurial" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="FamilyNoInParishReg" ColumnName="FamilyNoInParishReg" />
+          <ScalarProperty Name="ParishDioOfOrigin" ColumnName="ParishDioOfOrigin" />
+          <ScalarProperty Name="Confession" ColumnName="Confession" />
+          <ScalarProperty Name="HolyCommunion" ColumnName="HolyCommunion" />
+          <ScalarProperty Name="AnointingOfSick" ColumnName="AnointingOfSick" />
+          <ScalarProperty Name="CauseOfDeath" ColumnName="CauseOfDeath" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="PlaceBurial" ColumnName="PlaceBurial" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetBurialDetailsByNo" FunctionName="DbModel.Store.GetBurialDetailsByNo">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetBurialDetailsByNo_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="PartnerName" ColumnName="PartnerName" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Community" ColumnName="Community" />
+          <ScalarProperty Name="DateOfDeath" ColumnName="DateOfDeath" />
+          <ScalarProperty Name="DateOfBurial" ColumnName="DateOfBurial" />
+          <ScalarProperty Name="Cemetery" ColumnName="Cemetery" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ParishPrist" ColumnName="ParishPrist" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBurial" ColumnName="PlaceOfBurial" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="FamilyNoInParishReg" ColumnName="FamilyNoInParishReg" />
+          <ScalarProperty Name="ParishDioOfOrigin" ColumnName="ParishDioOfOrigin" />
+          <ScalarProperty Name="Confession" ColumnName="Confession" />
+          <ScalarProperty Name="HolyCommunion" ColumnName="HolyCommunion" />
+          <ScalarProperty Name="AnointingOfSick" ColumnName="AnointingOfSick" />
+          <ScalarProperty Name="CauseOfDeath" ColumnName="CauseOfDeath" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="PlaceBurial" ColumnName="PlaceBurial" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCertificateDetails" FunctionName="DbModel.Store.GetCertificateDetails">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCertificateDetails_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="DOBaptism" ColumnName="DOBaptism" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="MotherTongue" ColumnName="MotherTongue" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="Sakrament" ColumnName="Sakrament" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="MotherSurName" ColumnName="MotherSurName" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="BaptimalName" ColumnName="BaptimalName" />
+          <ScalarProperty Name="GodMotherParish" ColumnName="GodMotherParish" />
+          <ScalarProperty Name="GodFatherParish" ColumnName="GodFatherParish" />
+          <ScalarProperty Name="NameOfParishPrisest" ColumnName="NameOfParishPrisest" />
+          <ScalarProperty Name="SignOfPrisest" ColumnName="SignOfPrisest" />
+          <ScalarProperty Name="DOBStr" ColumnName="DOBStr" />
+          <ScalarProperty Name="DOBaptismStr" ColumnName="DOBaptismStr" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCommunityByID" FunctionName="DbModel.Store.GetCommunityByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCommunityByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FromYear" ColumnName="FromYear" />
+          <ScalarProperty Name="ToYear" ColumnName="ToYear" />
+          <ScalarProperty Name="Phoneno" ColumnName="Phoneno" />
+          <ScalarProperty Name="Mailid" ColumnName="Mailid" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCommunityDetailsByDesignation" FunctionName="DbModel.Store.GetCommunityDetailsByDesignation">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCommunityDetailsByDesignation_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FromYear" ColumnName="FromYear" />
+          <ScalarProperty Name="ToYear" ColumnName="ToYear" />
+          <ScalarProperty Name="Phoneno" ColumnName="Phoneno" />
+          <ScalarProperty Name="Mailid" ColumnName="Mailid" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetConfirmationDetailsByID" FunctionName="DbModel.Store.GetConfirmationDetailsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetConfirmationDetailsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PlaceofConfirmation" ColumnName="PlaceofConfirmation" />
+          <ScalarProperty Name="MinisterofConfirmation" ColumnName="MinisterofConfirmation" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetConfirmationDetailsByName" FunctionName="DbModel.Store.GetConfirmationDetailsByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetConfirmationDetailsByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PlaceofBaptism" ColumnName="PlaceofBaptism" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PlaceofConfirmation" ColumnName="PlaceofConfirmation" />
+          <ScalarProperty Name="MinisterofConfirmation" ColumnName="MinisterofConfirmation" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCongregationByCommunity" FunctionName="DbModel.Store.GetCongregationByCommunity">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCongregationByCommunity_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCongregationById" FunctionName="DbModel.Store.GetCongregationById">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCongregationById_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCongregationByName" FunctionName="DbModel.Store.GetCongregationByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCongregationByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="CommunityName" ColumnName="CommunityName" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCredentialDetailsByID" FunctionName="DbModel.Store.GetCredentialDetailsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCredentialDetailsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="NameOfTheMember" ColumnName="NameOfTheMember" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCredentialDetailsByMember" FunctionName="DbModel.Store.GetCredentialDetailsByMember">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCredentialDetailsByMember_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="NameOfTheMember" ColumnName="NameOfTheMember" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetCredentialDetailsByStatus" FunctionName="DbModel.Store.GetCredentialDetailsByStatus">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetCredentialDetailsByStatus_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="NameOfTheMember" ColumnName="NameOfTheMember" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetFamilyDetailsByChurch" FunctionName="DbModel.Store.GetFamilyDetailsByChurch">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetFamilyDetailsByChurch_Result">
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="HeadName" ColumnName="HeadName" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetFamilyDetailsByID" FunctionName="DbModel.Store.GetFamilyDetailsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetFamilyDetailsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="HOFID" ColumnName="HOFID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="DateofBirth" ColumnName="DateofBirth" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Place" ColumnName="Place" />
+          <ScalarProperty Name="DateofBaptism" ColumnName="DateofBaptism" />
+          <ScalarProperty Name="PBChruchName" ColumnName="PBChruchName" />
+          <ScalarProperty Name="PBChruchPlace" ColumnName="PBChruchPlace" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="GodFather" ColumnName="GodFather" />
+          <ScalarProperty Name="GodMother" ColumnName="GodMother" />
+          <ScalarProperty Name="DateofConfirmation" ColumnName="DateofConfirmation" />
+          <ScalarProperty Name="PCChruchName" ColumnName="PCChruchName" />
+          <ScalarProperty Name="PCChruchPlace" ColumnName="PCChruchPlace" />
+          <ScalarProperty Name="PCChruchPristName" ColumnName="PCChruchPristName" />
+          <ScalarProperty Name="Dateoffirstcommunion" ColumnName="Dateoffirstcommunion" />
+          <ScalarProperty Name="PCOChruchName" ColumnName="PCOChruchName" />
+          <ScalarProperty Name="PCOChruchPlace" ColumnName="PCOChruchPlace" />
+          <ScalarProperty Name="Nameoftheschools" ColumnName="Nameoftheschools" />
+          <ScalarProperty Name="Placeoftheschools" ColumnName="Placeoftheschools" />
+          <ScalarProperty Name="Qualification" ColumnName="Qualification" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="DateofMarriage" ColumnName="DateofMarriage" />
+          <ScalarProperty Name="PMChruchName" ColumnName="PMChruchName" />
+          <ScalarProperty Name="PMChruchPlace" ColumnName="PMChruchPlace" />
+          <ScalarProperty Name="MassPreferance" ColumnName="MassPreferance" />
+          <ScalarProperty Name="ChurchActivities" ColumnName="ChurchActivities" />
+          <ScalarProperty Name="DateofAnointment" ColumnName="DateofAnointment" />
+          <ScalarProperty Name="PlaceofAnointment" ColumnName="PlaceofAnointment" />
+          <ScalarProperty Name="DateofDeath" ColumnName="DateofDeath" />
+          <ScalarProperty Name="Cemetary" ColumnName="Cemetary" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyMember" ColumnName="FamilyMember" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetFamilyDetailsByRegNumber" FunctionName="DbModel.Store.GetFamilyDetailsByRegNumber">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetFamilyDetailsByRegNumber_Result">
+          <ScalarProperty Name="HeadFamilyId" ColumnName="HeadFamilyId" />
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="HeadName" ColumnName="HeadName" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DateOfRegistration" ColumnName="DateOfRegistration" />
+          <ScalarProperty Name="HeadNativeParish" ColumnName="HeadNativeParish" />
+          <ScalarProperty Name="PreviousParish" ColumnName="PreviousParish" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="LanguageCommunity" ColumnName="LanguageCommunity" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="Street" ColumnName="Street" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+          <ScalarProperty Name="ZoneBcc" ColumnName="ZoneBcc" />
+          <ScalarProperty Name="PermanentDoorNo" ColumnName="PermanentDoorNo" />
+          <ScalarProperty Name="PermanentStreet" ColumnName="PermanentStreet" />
+          <ScalarProperty Name="PermanentState" ColumnName="PermanentState" />
+          <ScalarProperty Name="PermanentPin" ColumnName="PermanentPin" />
+          <ScalarProperty Name="PermanentZoneBcc" ColumnName="PermanentZoneBcc" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetFamilyNumbersByChurchName" FunctionName="DbModel.Store.GetFamilyNumbersByChurchName" />
+    <FunctionImportMapping FunctionImportName="GetFeeDetailsByFamilyNumber" FunctionName="DbModel.Store.GetFeeDetailsByFamilyNumber">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetFeeDetailsByFamilyNumber_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="OfficePhoneNo" ColumnName="OfficePhoneNo" />
+          <ScalarProperty Name="PersonalPhoneNo" ColumnName="PersonalPhoneNo" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="StreetNo" ColumnName="StreetNo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="OfficeEmail" ColumnName="OfficeEmail" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DocAttached" ColumnName="DocAttached" />
+          <ScalarProperty Name="AddtionalInfo" ColumnName="AddtionalInfo" />
+          <ScalarProperty Name="ExtraordinaryPersons" ColumnName="ExtraordinaryPersons" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="FormerParishBook" ColumnName="FormerParishBook" />
+          <ScalarProperty Name="YearofjoiningOLSHParish" ColumnName="YearofjoiningOLSHParish" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetFeeHeadingDetails" FunctionName="DbModel.Store.GetFeeHeadingDetails">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetFeeHeadingDetails_Result">
+          <ScalarProperty Name="FeeId" ColumnName="FeeId" />
+          <ScalarProperty Name="FeeHeading" ColumnName="FeeHeading" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetFHCDataByRegistrationNumber" FunctionName="DbModel.Store.GetFHCDataByRegistrationNumber">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetFHCDataByRegistrationNumber_Result">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="Place" ColumnName="Place" />
+          <ScalarProperty Name="DateOfFHC" ColumnName="DateOfFHC" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Parish" ColumnName="Parish" />
+          <ScalarProperty Name="Church" ColumnName="Church" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Dob" ColumnName="Dob" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="ParishBaptism" ColumnName="ParishBaptism" />
+          <ScalarProperty Name="PlaceOfBirth" ColumnName="PlaceOfBirth" />
+          <ScalarProperty Name="PlaceOfBaptism" ColumnName="PlaceOfBaptism" />
+          <ScalarProperty Name="DateOfBaptism" ColumnName="DateOfBaptism" />
+          <ScalarProperty Name="Father" ColumnName="Father" />
+          <ScalarProperty Name="Mother" ColumnName="Mother" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetHeadOfFamilyByEthnicity" FunctionName="DbModel.Store.GetHeadOfFamilyByEthnicity">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetHeadOfFamilyByEthnicity_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="OfficePhoneNo" ColumnName="OfficePhoneNo" />
+          <ScalarProperty Name="PersonalPhoneNo" ColumnName="PersonalPhoneNo" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="StreetNo" ColumnName="StreetNo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="OfficeEmail" ColumnName="OfficeEmail" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DocAttached" ColumnName="DocAttached" />
+          <ScalarProperty Name="AddtionalInfo" ColumnName="AddtionalInfo" />
+          <ScalarProperty Name="ExtraordinaryPersons" ColumnName="ExtraordinaryPersons" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="FormerParishBook" ColumnName="FormerParishBook" />
+          <ScalarProperty Name="YearofjoiningOLSHParish" ColumnName="YearofjoiningOLSHParish" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetHOFDetailsByID" FunctionName="DbModel.Store.GetHOFDetailsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetHOFDetailsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="OfficePhoneNo" ColumnName="OfficePhoneNo" />
+          <ScalarProperty Name="PersonalPhoneNo" ColumnName="PersonalPhoneNo" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="StreetNo" ColumnName="StreetNo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="OfficeEmail" ColumnName="OfficeEmail" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DocAttached" ColumnName="DocAttached" />
+          <ScalarProperty Name="AddtionalInfo" ColumnName="AddtionalInfo" />
+          <ScalarProperty Name="ExtraordinaryPersons" ColumnName="ExtraordinaryPersons" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="FormerParishBook" ColumnName="FormerParishBook" />
+          <ScalarProperty Name="YearofjoiningOLSHParish" ColumnName="YearofjoiningOLSHParish" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetHOFDetailsByName" FunctionName="DbModel.Store.GetHOFDetailsByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetHOFDetailsByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Ethnicity" ColumnName="Ethnicity" />
+          <ScalarProperty Name="OfficePhoneNo" ColumnName="OfficePhoneNo" />
+          <ScalarProperty Name="PersonalPhoneNo" ColumnName="PersonalPhoneNo" />
+          <ScalarProperty Name="DoorNo" ColumnName="DoorNo" />
+          <ScalarProperty Name="StreetNo" ColumnName="StreetNo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="Zone" ColumnName="Zone" />
+          <ScalarProperty Name="OfficeEmail" ColumnName="OfficeEmail" />
+          <ScalarProperty Name="PersonalEmail" ColumnName="PersonalEmail" />
+          <ScalarProperty Name="DocAttached" ColumnName="DocAttached" />
+          <ScalarProperty Name="AddtionalInfo" ColumnName="AddtionalInfo" />
+          <ScalarProperty Name="ExtraordinaryPersons" ColumnName="ExtraordinaryPersons" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="FormerParishBook" ColumnName="FormerParishBook" />
+          <ScalarProperty Name="YearofjoiningOLSHParish" ColumnName="YearofjoiningOLSHParish" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OtherDetails" ColumnName="OtherDetails" />
+          <ScalarProperty Name="FamilyNumber" ColumnName="FamilyNumber" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZonePatron" ColumnName="ZonePatron" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetHolyCommunionDetails" FunctionName="DbModel.Store.GetHolyCommunionDetails">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetHolyCommunionDetails_Result">
+          <ScalarProperty Name="RegistrationNumber" ColumnName="RegistrationNumber" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Place" ColumnName="Place" />
+          <ScalarProperty Name="Dob" ColumnName="Dob" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetHolyDetailsById" FunctionName="DbModel.Store.GetHolyDetailsById">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetHolyDetailsById_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SurName" ColumnName="SurName" />
+          <ScalarProperty Name="DateoffirstCommunion" ColumnName="DateoffirstCommunion" />
+          <ScalarProperty Name="PlaceoffirstCommunion" ColumnName="PlaceoffirstCommunion" />
+          <ScalarProperty Name="NameSurnameoffather" ColumnName="NameSurnameoffather" />
+          <ScalarProperty Name="NameSurnamofMother" ColumnName="NameSurnamofMother" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetMarriageDetails" FunctionName="DbModel.Store.GetMarriageDetails">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetMarriageDetails_Result">
+          <ScalarProperty Name="RegistrationNo" ColumnName="RegistrationNo" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="DateOfMarriage" ColumnName="DateOfMarriage" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetMarriageDetailsByBrideGroomName" FunctionName="DbModel.Store.GetMarriageDetailsByBrideGroomName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetMarriageDetailsByBrideGroomName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Marriageheldattheparishof" ColumnName="Marriageheldattheparishof" />
+          <ScalarProperty Name="RegisterNo" ColumnName="RegisterNo" />
+          <ScalarProperty Name="Dateofmarriage" ColumnName="Dateofmarriage" />
+          <ScalarProperty Name="Placeofmarriage" ColumnName="Placeofmarriage" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BrideSurName" ColumnName="BrideSurName" />
+          <ScalarProperty Name="BridegroomFatherSurName" ColumnName="BridegroomFatherSurName" />
+          <ScalarProperty Name="BridegroomFatherName" ColumnName="BridegroomFatherName" />
+          <ScalarProperty Name="BridegroomMotherSurName" ColumnName="BridegroomMotherSurName" />
+          <ScalarProperty Name="BridegroomMotherName" ColumnName="BridegroomMotherName" />
+          <ScalarProperty Name="BrideFatherSurName" ColumnName="BrideFatherSurName" />
+          <ScalarProperty Name="BrideFatherName" ColumnName="BrideFatherName" />
+          <ScalarProperty Name="BrideMotherSurName" ColumnName="BrideMotherSurName" />
+          <ScalarProperty Name="BrideMotherName" ColumnName="BrideMotherName" />
+          <ScalarProperty Name="BridegroomDOBAge" ColumnName="BridegroomDOBAge" />
+          <ScalarProperty Name="BridegDOBAge" ColumnName="BridegDOBAge" />
+          <ScalarProperty Name="BridegroomReligion" ColumnName="BridegroomReligion" />
+          <ScalarProperty Name="BrideReligion" ColumnName="BrideReligion" />
+          <ScalarProperty Name="BridegroomNationality" ColumnName="BridegroomNationality" />
+          <ScalarProperty Name="BrideNationality" ColumnName="BrideNationality" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="WitnessName1" ColumnName="WitnessName1" />
+          <ScalarProperty Name="WitnessSurName1" ColumnName="WitnessSurName1" />
+          <ScalarProperty Name="WitnessDomicile1" ColumnName="WitnessDomicile1" />
+          <ScalarProperty Name="WitnessName2" ColumnName="WitnessName2" />
+          <ScalarProperty Name="WitnessSurName2" ColumnName="WitnessSurName2" />
+          <ScalarProperty Name="WitnessDomicile2" ColumnName="WitnessDomicile2" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="BridegroomFamilyNumber" ColumnName="BridegroomFamilyNumber" />
+          <ScalarProperty Name="BrideFamilyNumber" ColumnName="BrideFamilyNumber" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetMarriageDetailsByBrideName" FunctionName="DbModel.Store.GetMarriageDetailsByBrideName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetMarriageDetailsByBrideName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Marriageheldattheparishof" ColumnName="Marriageheldattheparishof" />
+          <ScalarProperty Name="RegisterNo" ColumnName="RegisterNo" />
+          <ScalarProperty Name="Dateofmarriage" ColumnName="Dateofmarriage" />
+          <ScalarProperty Name="Placeofmarriage" ColumnName="Placeofmarriage" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BrideSurName" ColumnName="BrideSurName" />
+          <ScalarProperty Name="BridegroomFatherSurName" ColumnName="BridegroomFatherSurName" />
+          <ScalarProperty Name="BridegroomFatherName" ColumnName="BridegroomFatherName" />
+          <ScalarProperty Name="BridegroomMotherSurName" ColumnName="BridegroomMotherSurName" />
+          <ScalarProperty Name="BridegroomMotherName" ColumnName="BridegroomMotherName" />
+          <ScalarProperty Name="BrideFatherSurName" ColumnName="BrideFatherSurName" />
+          <ScalarProperty Name="BrideFatherName" ColumnName="BrideFatherName" />
+          <ScalarProperty Name="BrideMotherSurName" ColumnName="BrideMotherSurName" />
+          <ScalarProperty Name="BrideMotherName" ColumnName="BrideMotherName" />
+          <ScalarProperty Name="BridegroomDOBAge" ColumnName="BridegroomDOBAge" />
+          <ScalarProperty Name="BridegDOBAge" ColumnName="BridegDOBAge" />
+          <ScalarProperty Name="BridegroomReligion" ColumnName="BridegroomReligion" />
+          <ScalarProperty Name="BrideReligion" ColumnName="BrideReligion" />
+          <ScalarProperty Name="BridegroomNationality" ColumnName="BridegroomNationality" />
+          <ScalarProperty Name="BrideNationality" ColumnName="BrideNationality" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="WitnessName1" ColumnName="WitnessName1" />
+          <ScalarProperty Name="WitnessSurName1" ColumnName="WitnessSurName1" />
+          <ScalarProperty Name="WitnessDomicile1" ColumnName="WitnessDomicile1" />
+          <ScalarProperty Name="WitnessName2" ColumnName="WitnessName2" />
+          <ScalarProperty Name="WitnessSurName2" ColumnName="WitnessSurName2" />
+          <ScalarProperty Name="WitnessDomicile2" ColumnName="WitnessDomicile2" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="BridegroomFamilyNumber" ColumnName="BridegroomFamilyNumber" />
+          <ScalarProperty Name="BrideFamilyNumber" ColumnName="BrideFamilyNumber" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetMarriageDetailsById" FunctionName="DbModel.Store.GetMarriageDetailsById">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetMarriageDetailsById_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Marriageheldattheparishof" ColumnName="Marriageheldattheparishof" />
+          <ScalarProperty Name="RegisterNo" ColumnName="RegisterNo" />
+          <ScalarProperty Name="Dateofmarriage" ColumnName="Dateofmarriage" />
+          <ScalarProperty Name="Placeofmarriage" ColumnName="Placeofmarriage" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BrideSurName" ColumnName="BrideSurName" />
+          <ScalarProperty Name="BridegroomFatherSurName" ColumnName="BridegroomFatherSurName" />
+          <ScalarProperty Name="BridegroomFatherName" ColumnName="BridegroomFatherName" />
+          <ScalarProperty Name="BridegroomMotherSurName" ColumnName="BridegroomMotherSurName" />
+          <ScalarProperty Name="BridegroomMotherName" ColumnName="BridegroomMotherName" />
+          <ScalarProperty Name="BrideFatherSurName" ColumnName="BrideFatherSurName" />
+          <ScalarProperty Name="BrideFatherName" ColumnName="BrideFatherName" />
+          <ScalarProperty Name="BrideMotherSurName" ColumnName="BrideMotherSurName" />
+          <ScalarProperty Name="BrideMotherName" ColumnName="BrideMotherName" />
+          <ScalarProperty Name="BridegroomDOBAge" ColumnName="BridegroomDOBAge" />
+          <ScalarProperty Name="BridegDOBAge" ColumnName="BridegDOBAge" />
+          <ScalarProperty Name="BridegroomReligion" ColumnName="BridegroomReligion" />
+          <ScalarProperty Name="BrideReligion" ColumnName="BrideReligion" />
+          <ScalarProperty Name="BridegroomNationality" ColumnName="BridegroomNationality" />
+          <ScalarProperty Name="BrideNationality" ColumnName="BrideNationality" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="WitnessName1" ColumnName="WitnessName1" />
+          <ScalarProperty Name="WitnessSurName1" ColumnName="WitnessSurName1" />
+          <ScalarProperty Name="WitnessDomicile1" ColumnName="WitnessDomicile1" />
+          <ScalarProperty Name="WitnessName2" ColumnName="WitnessName2" />
+          <ScalarProperty Name="WitnessSurName2" ColumnName="WitnessSurName2" />
+          <ScalarProperty Name="WitnessDomicile2" ColumnName="WitnessDomicile2" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="BridegroomFamilyNumber" ColumnName="BridegroomFamilyNumber" />
+          <ScalarProperty Name="BrideFamilyNumber" ColumnName="BrideFamilyNumber" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetMarriageDetailsByRegNo" FunctionName="DbModel.Store.GetMarriageDetailsByRegNo">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetMarriageDetailsByRegNo_Result">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="RegistrationNo" ColumnName="RegistrationNo" />
+          <ScalarProperty Name="PlaceOfMarriage" ColumnName="PlaceOfMarriage" />
+          <ScalarProperty Name="DateOfMarriage" ColumnName="DateOfMarriage" />
+          <ScalarProperty Name="MinisterOfMarriage" ColumnName="MinisterOfMarriage" />
+          <ScalarProperty Name="ChurchOfMarriage" ColumnName="ChurchOfMarriage" />
+          <ScalarProperty Name="IsReligionConversion" ColumnName="IsReligionConversion" />
+          <ScalarProperty Name="BridegroomBaptismParish" ColumnName="BridegroomBaptismParish" />
+          <ScalarProperty Name="BrideBaptismParish" ColumnName="BrideBaptismParish" />
+          <ScalarProperty Name="BridegroomParish" ColumnName="BridegroomParish" />
+          <ScalarProperty Name="BrideParish" ColumnName="BrideParish" />
+          <ScalarProperty Name="BridegroomName" ColumnName="BridegroomName" />
+          <ScalarProperty Name="BrideName" ColumnName="BrideName" />
+          <ScalarProperty Name="BridegroomSurname" ColumnName="BridegroomSurname" />
+          <ScalarProperty Name="BrideSurname" ColumnName="BrideSurname" />
+          <ScalarProperty Name="BridegroomDOB" ColumnName="BridegroomDOB" />
+          <ScalarProperty Name="BrideDOB" ColumnName="BrideDOB" />
+          <ScalarProperty Name="BridegroomAge" ColumnName="BridegroomAge" />
+          <ScalarProperty Name="BrideAge" ColumnName="BrideAge" />
+          <ScalarProperty Name="BridegroomPOB" ColumnName="BridegroomPOB" />
+          <ScalarProperty Name="BridePOB" ColumnName="BridePOB" />
+          <ScalarProperty Name="BridegroomStatus" ColumnName="BridegroomStatus" />
+          <ScalarProperty Name="BrideStatus" ColumnName="BrideStatus" />
+          <ScalarProperty Name="BridegroomDofBaptism" ColumnName="BridegroomDofBaptism" />
+          <ScalarProperty Name="BrideDofBaptism" ColumnName="BrideDofBaptism" />
+          <ScalarProperty Name="BridegroomCofBaptism" ColumnName="BridegroomCofBaptism" />
+          <ScalarProperty Name="BrideCofBaptism" ColumnName="BrideCofBaptism" />
+          <ScalarProperty Name="BridegroomDofConfirmation" ColumnName="BridegroomDofConfirmation" />
+          <ScalarProperty Name="BrideCofConfirmation" ColumnName="BrideCofConfirmation" />
+          <ScalarProperty Name="BridegroomPofConfirmation" ColumnName="BridegroomPofConfirmation" />
+          <ScalarProperty Name="BridePofConfirmation" ColumnName="BridePofConfirmation" />
+          <ScalarProperty Name="BridegroomOccupation" ColumnName="BridegroomOccupation" />
+          <ScalarProperty Name="BrideOccupation" ColumnName="BrideOccupation" />
+          <ScalarProperty Name="BridegroomReAddress" ColumnName="BridegroomReAddress" />
+          <ScalarProperty Name="BrideReAddress" ColumnName="BrideReAddress" />
+          <ScalarProperty Name="BridegroomCountry" ColumnName="BridegroomCountry" />
+          <ScalarProperty Name="BrideCountry" ColumnName="BrideCountry" />
+          <ScalarProperty Name="BridegroomFName" ColumnName="BridegroomFName" />
+          <ScalarProperty Name="BrideFName" ColumnName="BrideFName" />
+          <ScalarProperty Name="BridegroomMName" ColumnName="BridegroomMName" />
+          <ScalarProperty Name="BrideMName" ColumnName="BrideMName" />
+          <ScalarProperty Name="AttendedCourse" ColumnName="AttendedCourse" />
+          <ScalarProperty Name="BridegroomWName" ColumnName="BridegroomWName" />
+          <ScalarProperty Name="BrideWName" ColumnName="BrideWName" />
+          <ScalarProperty Name="BridegroomDomicile" ColumnName="BridegroomDomicile" />
+          <ScalarProperty Name="BrideDomicile" ColumnName="BrideDomicile" />
+          <ScalarProperty Name="BannLicence" ColumnName="BannLicence" />
+          <ScalarProperty Name="Impediments" ColumnName="Impediments" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetParishDetailsByAddress" FunctionName="DbModel.Store.GetParishDetailsByAddress">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetParishDetailsByAddress_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Contact" ColumnName="Contact" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="Logo" ColumnName="Logo" />
+          <ScalarProperty Name="CopyRight" ColumnName="CopyRight" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetParishDetailsByContact" FunctionName="DbModel.Store.GetParishDetailsByContact">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetParishDetailsByContact_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Contact" ColumnName="Contact" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="Logo" ColumnName="Logo" />
+          <ScalarProperty Name="CopyRight" ColumnName="CopyRight" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetParishDetailsByEmailId" FunctionName="DbModel.Store.GetParishDetailsByEmailId">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetParishDetailsByEmailId_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Contact" ColumnName="Contact" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="Logo" ColumnName="Logo" />
+          <ScalarProperty Name="CopyRight" ColumnName="CopyRight" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetParishDetailsByID" FunctionName="DbModel.Store.GetParishDetailsByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetParishDetailsByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChurchName" ColumnName="ChurchName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Contact" ColumnName="Contact" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="Logo" ColumnName="Logo" />
+          <ScalarProperty Name="CopyRight" ColumnName="CopyRight" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetPermissionByID" FunctionName="DbModel.Store.GetPermissionByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetPermissionByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="NameOfTheUser" ColumnName="NameOfTheUser" />
+          <ScalarProperty Name="AvailableModules" ColumnName="AvailableModules" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetPermissionByModules" FunctionName="DbModel.Store.GetPermissionByModules">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetPermissionByModules_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="NameOfTheUser" ColumnName="NameOfTheUser" />
+          <ScalarProperty Name="AvailableModules" ColumnName="AvailableModules" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetPSPVillageByID" FunctionName="DbModel.Store.GetPSPVillageByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetPSPVillageByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="Idno" ColumnName="Idno" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="CatGroup" ColumnName="CatGroup" />
+          <ScalarProperty Name="NoofMaleChildren" ColumnName="NoofMaleChildren" />
+          <ScalarProperty Name="Headoffamilyname" ColumnName="Headoffamilyname" />
+          <ScalarProperty Name="NoofFemaleChildren" ColumnName="NoofFemaleChildren" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="OtherMembers" ColumnName="OtherMembers" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetPSPVillageByIDNO" FunctionName="DbModel.Store.GetPSPVillageByIDNO">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetPSPVillageByIDNO_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="Idno" ColumnName="Idno" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="CatGroup" ColumnName="CatGroup" />
+          <ScalarProperty Name="NoofMaleChildren" ColumnName="NoofMaleChildren" />
+          <ScalarProperty Name="Headoffamilyname" ColumnName="Headoffamilyname" />
+          <ScalarProperty Name="NoofFemaleChildren" ColumnName="NoofFemaleChildren" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="OtherMembers" ColumnName="OtherMembers" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetPSPVillageByName" FunctionName="DbModel.Store.GetPSPVillageByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetPSPVillageByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="Idno" ColumnName="Idno" />
+          <ScalarProperty Name="Sex" ColumnName="Sex" />
+          <ScalarProperty Name="CatGroup" ColumnName="CatGroup" />
+          <ScalarProperty Name="NoofMaleChildren" ColumnName="NoofMaleChildren" />
+          <ScalarProperty Name="Headoffamilyname" ColumnName="Headoffamilyname" />
+          <ScalarProperty Name="NoofFemaleChildren" ColumnName="NoofFemaleChildren" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="OtherMembers" ColumnName="OtherMembers" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetTopFeeHeadings" FunctionName="DbModel.Store.GetTopFeeHeadings">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetTopFeeHeadings_Result">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="FeeHeading" ColumnName="FeeHeading" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVillageByID" FunctionName="DbModel.Store.GetVillageByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVillageByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="ChapelName" ColumnName="ChapelName" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Historyofthechapel" ColumnName="Historyofthechapel" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVillageByVillageChapels" FunctionName="DbModel.Store.GetVillageByVillageChapels">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVillageByVillageChapels_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="ChapelName" ColumnName="ChapelName" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Historyofthechapel" ColumnName="Historyofthechapel" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVillageByVillageName" FunctionName="DbModel.Store.GetVillageByVillageName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVillageByVillageName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="ChapelName" ColumnName="ChapelName" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Historyofthechapel" ColumnName="Historyofthechapel" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVillageByVillageYear" FunctionName="DbModel.Store.GetVillageByVillageYear">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVillageByVillageYear_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="VillageName" ColumnName="VillageName" />
+          <ScalarProperty Name="ChapelName" ColumnName="ChapelName" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Historyofthechapel" ColumnName="Historyofthechapel" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVocationByCongregation" FunctionName="DbModel.Store.GetVocationByCongregation">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVocationByCongregation_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NameoftheDiocese" ColumnName="NameoftheDiocese" />
+          <ScalarProperty Name="NameoftheCongregation" ColumnName="NameoftheCongregation" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Novice" ColumnName="Novice" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVocationByDiocese" FunctionName="DbModel.Store.GetVocationByDiocese">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVocationByDiocese_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NameoftheDiocese" ColumnName="NameoftheDiocese" />
+          <ScalarProperty Name="NameoftheCongregation" ColumnName="NameoftheCongregation" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Novice" ColumnName="Novice" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVocationByName" FunctionName="DbModel.Store.GetVocationByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVocationByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NameoftheDiocese" ColumnName="NameoftheDiocese" />
+          <ScalarProperty Name="NameoftheCongregation" ColumnName="NameoftheCongregation" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Novice" ColumnName="Novice" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetVocationDetailsById" FunctionName="DbModel.Store.GetVocationDetailsById">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GetVocationDetailsById_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NameoftheDiocese" ColumnName="NameoftheDiocese" />
+          <ScalarProperty Name="NameoftheCongregation" ColumnName="NameoftheCongregation" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Novice" ColumnName="Novice" />
+          <ScalarProperty Name="PrefixName" ColumnName="PrefixName" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GeyHolyDetailsByName" FunctionName="DbModel.Store.GeyHolyDetailsByName">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.GeyHolyDetailsByName_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChruchName" ColumnName="ChruchName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SurName" ColumnName="SurName" />
+          <ScalarProperty Name="DateoffirstCommunion" ColumnName="DateoffirstCommunion" />
+          <ScalarProperty Name="PlaceoffirstCommunion" ColumnName="PlaceoffirstCommunion" />
+          <ScalarProperty Name="NameSurnameoffather" ColumnName="NameSurnameoffather" />
+          <ScalarProperty Name="NameSurnamofMother" ColumnName="NameSurnamofMother" />
+          <ScalarProperty Name="Residence" ColumnName="Residence" />
+          <ScalarProperty Name="Minister" ColumnName="Minister" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="No" ColumnName="No" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="InsertBaptismDetails" FunctionName="DbModel.Store.InsertBaptismDetails" />
+    <FunctionImportMapping FunctionImportName="InsertBetrothalDetails" FunctionName="DbModel.Store.InsertBetrothalDetails" />
+    <FunctionImportMapping FunctionImportName="InsertBurialDetails" FunctionName="DbModel.Store.InsertBurialDetails" />
+    <FunctionImportMapping FunctionImportName="InsertCommunityDetails" FunctionName="DbModel.Store.InsertCommunityDetails" />
+    <FunctionImportMapping FunctionImportName="InsertConfirmationDetails" FunctionName="DbModel.Store.InsertConfirmationDetails" />
+    <FunctionImportMapping FunctionImportName="InsertCongregationDetails" FunctionName="DbModel.Store.InsertCongregationDetails" />
+    <FunctionImportMapping FunctionImportName="InsertCredentialDetails" FunctionName="DbModel.Store.InsertCredentialDetails" />
+    <FunctionImportMapping FunctionImportName="InsertDetailsBilling" FunctionName="DbModel.Store.InsertDetailsBilling" />
+    <FunctionImportMapping FunctionImportName="InsertFamilyDetails" FunctionName="DbModel.Store.InsertFamilyDetails" />
+    <FunctionImportMapping FunctionImportName="InsertFeeDetails" FunctionName="DbModel.Store.InsertFeeDetails" />
+    <FunctionImportMapping FunctionImportName="InsertFHCData" FunctionName="DbModel.Store.InsertFHCData" />
+    <FunctionImportMapping FunctionImportName="InsertHeadFamilyDetail" FunctionName="DbModel.Store.InsertHeadFamilyDetail" />
+    <FunctionImportMapping FunctionImportName="InsertHeadOfFamilyDetails" FunctionName="DbModel.Store.InsertHeadOfFamilyDetails" />
+    <FunctionImportMapping FunctionImportName="InsertHolyCommunionDetails" FunctionName="DbModel.Store.InsertHolyCommunionDetails" />
+    <FunctionImportMapping FunctionImportName="InsertMarriageDetails" FunctionName="DbModel.Store.InsertMarriageDetails" />
+    <FunctionImportMapping FunctionImportName="InsertMarriageFormDetail" FunctionName="DbModel.Store.InsertMarriageFormDetail" />
+    <FunctionImportMapping FunctionImportName="InsertParishDetails" FunctionName="DbModel.Store.InsertParishDetails" />
+    <FunctionImportMapping FunctionImportName="InsertPSPVillageDetails" FunctionName="DbModel.Store.InsertPSPVillageDetails" />
+    <FunctionImportMapping FunctionImportName="InsertVillageChapels" FunctionName="DbModel.Store.InsertVillageChapels" />
+    <FunctionImportMapping FunctionImportName="InsertVocationDetails" FunctionName="DbModel.Store.InsertVocationDetails" />
+    <FunctionImportMapping FunctionImportName="SettingAdd" FunctionName="DbModel.Store.SettingAdd" />
+    <FunctionImportMapping FunctionImportName="Settingdelete" FunctionName="DbModel.Store.Settingdelete" />
+    <FunctionImportMapping FunctionImportName="Settingid" FunctionName="DbModel.Store.Settingid">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.Settingid_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserRole" ColumnName="UserRole" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Settingupdate" FunctionName="DbModel.Store.Settingupdate" />
+    <FunctionImportMapping FunctionImportName="SettingUserRole" FunctionName="DbModel.Store.SettingUserRole">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.SettingUserRole_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserRole" ColumnName="UserRole" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="UpdateBaptismByID" FunctionName="DbModel.Store.UpdateBaptismByID" />
+    <FunctionImportMapping FunctionImportName="UpdateBaptismRecordByRegBaptismNo" FunctionName="DbModel.Store.UpdateBaptismRecordByRegBaptismNo" />
+    <FunctionImportMapping FunctionImportName="UpdateBetrothalById" FunctionName="DbModel.Store.UpdateBetrothalById" />
+    <FunctionImportMapping FunctionImportName="UpdateBurialById" FunctionName="DbModel.Store.UpdateBurialById" />
+    <FunctionImportMapping FunctionImportName="UpdateCommunityByID" FunctionName="DbModel.Store.UpdateCommunityByID" />
+    <FunctionImportMapping FunctionImportName="UpdateConfirmationDetailsById" FunctionName="DbModel.Store.UpdateConfirmationDetailsById" />
+    <FunctionImportMapping FunctionImportName="UpdateCongregationById" FunctionName="DbModel.Store.UpdateCongregationById" />
+    <FunctionImportMapping FunctionImportName="UpdateCredentialDetails" FunctionName="DbModel.Store.UpdateCredentialDetails" />
+    <FunctionImportMapping FunctionImportName="UpdateFamilyDetailsById" FunctionName="DbModel.Store.UpdateFamilyDetailsById" />
+    <FunctionImportMapping FunctionImportName="UpdateFHCAndReports" FunctionName="DbModel.Store.UpdateFHCAndReports" />
+    <FunctionImportMapping FunctionImportName="UpdateFHCData" FunctionName="DbModel.Store.UpdateFHCData" />
+    <FunctionImportMapping FunctionImportName="UpdateHeadFamily" FunctionName="DbModel.Store.UpdateHeadFamily" />
+    <FunctionImportMapping FunctionImportName="UpdateHOFamilyDetailsByID" FunctionName="DbModel.Store.UpdateHOFamilyDetailsByID" />
+    <FunctionImportMapping FunctionImportName="UpdateHolyById" FunctionName="DbModel.Store.UpdateHolyById" />
+    <FunctionImportMapping FunctionImportName="UpdateMarriageById" FunctionName="DbModel.Store.UpdateMarriageById" />
+    <FunctionImportMapping FunctionImportName="UpdateMarriageDetails" FunctionName="DbModel.Store.UpdateMarriageDetails" />
+    <FunctionImportMapping FunctionImportName="UpdateParishDetails" FunctionName="DbModel.Store.UpdateParishDetails" />
+    <FunctionImportMapping FunctionImportName="UpdatePermission" FunctionName="DbModel.Store.UpdatePermission" />
+    <FunctionImportMapping FunctionImportName="UpdatePSPVillageByID" FunctionName="DbModel.Store.UpdatePSPVillageByID" />
+    <FunctionImportMapping FunctionImportName="UpdateVillageChapels" FunctionName="DbModel.Store.UpdateVillageChapels" />
+    <FunctionImportMapping FunctionImportName="UpdateVocationByID" FunctionName="DbModel.Store.UpdateVocationByID" />
+    <FunctionImportMapping FunctionImportName="ValidateUser" FunctionName="DbModel.Store.ValidateUser">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DbModel.ValidateUser_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,150 @@
+@model PSP.Models.Chruch.DashBoard.DonationMaster
+@{
+    ViewBag.Title = "ViewDonarReceipt";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" type="text/css" href="~/css/print.css">
+
+@*<a href="/PSP/Dashboard" class="heading">
+        <img src="~/image/logo-removebg.png" alt="Logo" />
+        <h2>Donar</h2>
+    </a>*@
+
+
+<section class="wrapper">
+
+
+    <div class="receipt-container" style="max-width: 800px; margin: auto; padding: 20px; border: 2px solid #ccc;">
+        <h2 style="text-align: center;font-size:35px;">Donar Receipt</h2>
+
+        <div class="receipt-details" style="margin-top: 20px;">
+            <p>
+                <span>
+                    <strong>Reference No:</strong>@Model.DonationId.ToString()
+                </span>
+                <span style="float:right">
+                    <strong>Date:</strong>
+                    @Model.CreatedDate
+                </span>
+            </p>
+
+            <p><strong>Name:</strong> <span id="name">@Model.DonarName</span></p>
+            <p><strong>Contact No:</strong> <span id="contact">@Model.DonarContact</span></p>
+            <p><strong>Email id:</strong> <span id="email"></span>@Model.DonarEmail</p>
+            <p><strong>Address:</strong> <span id="address"></span>@Model.DonarAddress</p>
+            <p><strong>Mode of Payment:</strong> <span id="paymentMode">@Model.PaymentMode</span></p>
+            <br />
+            <br />
+
+            <br />
+            <p style="float:right; margin-right:50px;">
+                <span>
+                    <strong>Signature</strong>
+
+                </span>
+            </p>
+        </div>
+    </div>
+</section>
+<style>
+    .receipt-container {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        margin: 20px;
+        width: 1300px;
+        height: 600px;
+        font-size: 25px;
+    }
+
+    .receipt-details p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .signature p {
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    #refNo, #date, #name, #contact, #address, #email, #paymentMode {
+        font-weight: normal;
+    }
+
+    /* Adding space between the Reference No and Date */
+    #refNo {
+        margin-right: 50px; /* Adds space between Reference No and Date */
+    }
+</style>
+
+<script>
+    // Sample dynamic data
+    const receiptData = {
+        refNo: '',
+        date: '',
+        name: '',
+        contact: '',
+        address: '',
+        paymentMode: '',
+        email: ''
+    };
+
+    // Set data to the HTML elements
+    document.getElementById('refNo').innerText = receiptData.refNo;
+    document.getElementById('date').innerText = receiptData.date;
+    document.getElementById('name').innerText = receiptData.name;
+    document.getElementById('contact').innerText = receiptData.contact;
+    document.getElementById('address').innerText = receiptData.address;
+    document.getElementById('email').innerText = receiptData.email;
+    document.getElementById('address').innerText = receiptData.address;
+    document.getElementById('paymentMode').innerText = receiptData.paymentMode;
+</script>
+
+
+<script src="~/js/BaptismCertificates.js"></script>
+@*<script>
+        function printTable() {
+
+            var printContents = document.getElementById('printArea').outerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = '<html><head><title>Print</title></head><body>' + printContents + '</body></html>';
+            window.print();
+            document.body.innerHTML = originalContents;
+        }
+    </script>*@
+
+<script>
+    function printTable() {
+        var printContents = document.getElementById('printArea').outerHTML;
+        var originalContents = document.body.innerHTML;
+
+        // Create a new window or tab for printing
+        var printWindow = window.open('', '', 'height=600,width=800');
+
+        // Set the document content for the new window
+        printWindow.document.open();
+        printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Print</title>
+                        <style>
+                            /* Add print-specific styles here */
+
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        ${printContents}
+                    </body>
+                </html>`
+        );
+        printWindow.document.close();
+
+        printWindow.onload = function () {
+            printWindow.print();
+            printWindow.close();
+        };
+
+        document.body.innerHTML = originalContents;
+    }
+
+</script>

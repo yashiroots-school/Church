@@ -1,0 +1,117 @@
+﻿@model PSP.Models.Chruch.DashBoard.ParishClergy
+   @{
+    ViewBag.Title = "Create Parish Clergy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2>Parish Clergy</h2>
+
+
+<section class="wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <form action="/PSP/ParishClergy" method="POST">
+                        <div class="form-header">
+                            <div class="form-header">
+                                <a href="/PSP/ParishClergy" class="btn btn-secondary">Back</a>
+                                <button type="submit" class="btn btn-primary" style="background-color: #2068b4;">Submit</button>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="txtFName">Priest Name</label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input id="txtFName" class="form-control" type="text" required />*@
+                                        @Html.HiddenFor(x => x.Id)
+                                        @Html.HiddenFor(x => x.ChruchName, new { @class = "form-control", @Value = "St.JOHN THE EVANLIST CHURCH" })
+                                        @Html.TextBoxFor(x => x.PriestName, new { @Class = "form-control", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<div class="col-md-6 mb-3">
+                    <div class="form-group row">
+                        <div class="col-md-5 fixed-width centered-label">
+                            <label for="txtDesignation">Designation</label>
+                        </div>
+                        <div class="col-md-7 border-left-only">
+                            <input id="txtDesignation" class="form-control" type="text" required />
+                        </div>
+                    </div>
+                </div>*@
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="fromDate">Ordination Date</label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(x => x.OrdinationDate, new { @Class = "form-control datepicker",@Value = (Model.OrdinationDate != null && Model.OrdinationDate != DateTime.MinValue) ? Model.OrdinationDate.Value.ToString("dd-MM-yyyy") : ""})
+                                        @*<input id="fromDate" class="form-control" type="date" required />*@
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<div class="col-md-6 mb-3">
+                    <div class="form-group row">
+                        <div class="col-md-5 fixed-width centered-label">
+                            <label for="toDate">To Date</label>
+                        </div>
+                        <div class="col-md-7 border-left-only">
+                            <input id="toDate" class="form-control" type="date" required />
+                        </div>
+                    </div>
+                </div>*@
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="dob">DOB</label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input id="dob" class="form-control" type="date" required />*@
+                                        @Html.TextBoxFor(x => x.DOB, new { @Class = "form-control datepicker", @Value = (Model.DOB != null && Model.DOB != DateTime.MinValue) ? Model.DOB.Value.ToString("dd-MM-yyyy") : "" })
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="col-md-6 mb-3">
+                    <div class="form-group row">
+                        <div class="col-md-5 fixed-width centered-label">
+                            <label for="status">Select Status</label>
+                        </div>
+                        <div class="col-md-7 border-left-only">
+                            <select id="statusSelect" class="form-control">
+                                <option value="">Select Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>*@
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">Contact</label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input id="contact" class="form-control" type="text" required />*@
+                                        @Html.TextBoxFor(x => x.Contact, new { @Class = "form-control contactNo", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,56 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+@media print {
+    a{
+        display:none !important;
+    }
+    .unwanted-element {
+        display: none !important;
+    }
+    @page {
+        size: auto; /* Or specify paper size if needed */
+        margin: 0; /* Ensure no margin */
+    }
+
+    body {
+        margin: 0; /* Ensure no body margin */
+    }
+    /* Hide all headers and footers */
+    header, footer {
+        display: none;
+    }
+    body {
+        margin: 1.6cm;
+        padding: 0;
+    }
+
+    .row_bac {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 50vh; /* Ensure content fills at least the height of the viewport */
+    }
+
+    .main_table {
+        width: 100%;
+        max-width: 600px; /* Adjust as needed */
+        margin: auto; /* Center the table horizontally */
+        border: 2px solid #ccc;
+        padding: 10px;
+    }
+
+    .txtcls1, .txtcls2 {
+        text-align: left;
+    }
+
+    .txtcls2 {
+        text-align: right;
+    }
+
+    .btn {
+        display: none; /* Hide the print button on print */
+    }
+}

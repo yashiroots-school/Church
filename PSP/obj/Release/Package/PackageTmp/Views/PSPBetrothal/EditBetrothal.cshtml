@@ -1,0 +1,202 @@
+﻿
+@{
+    ViewBag.Title = "EditBetrothal";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/js/Betrothal/EditBetrothal.js"></script>
+<link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Edit Betrothal Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-3 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPBetrothal/ViewBetrothal">View ViewBerothal Details</a></button>
+            <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="~/PSPBetrothal/AddBetrothal">Add  Betrothal Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+
+    <div class="row row_bac">
+        <!--content row started-->
+        <div class="col-lg-12">
+            <!--content col12 started-->
+            <div class="col-lg-6">
+                <!--content col6 started-->
+                <div class="form-group">
+                    <label class="control-label">Date Of Betrothal:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtDoBetrothal">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Bridegroom Details:</label>
+                    <div class="controls form-inline">
+
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Batismal Name" id="txtBGBN">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Surname" id="txtBGSurname">
+
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Address" id="txtBGAdd">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Parish" id="txtBGParish">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Sui Iuris Chruch" id="txtBGSC">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Father Name" id="txtBGFN">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Mother Name" id="txtBGMN">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Parish $ Dioceses Of Origin" id="txtBGPDio">
+                        <!--<input class="form-control wi_ra" type="text" placeholder="Enter Date Of Brith" id="txtBGDOB">
+                       <input class="form-control wi_ra" type="text" placeholder="Enter Date Of Baptism" id="txtBGDOBaptism">-->
+                        <div class="input-group date">
+                            <input type="text" class="form-control datepicker" placeholder="Enter Date Of Brith" id="txtBGDOB">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+                        <div class="input-group date">
+                            <input type="text" class="form-control datepicker" placeholder="Enter Date Of Baptism" id="txtBGDOBaptism">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+
+
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Place Of Baptism" id="txtBGPOB">
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Bride Details:</label>
+                    <div class="controls form-inline">
+
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Batismal Name" id="txtBBN">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Surname" id="txtBSurname">
+
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Address" id="txtBAdd">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Parish" id="txtBParish">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Sui Iuris Chruch" id="txtBSC">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Father Name" id="txtBFN">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Mother Name" id="txtBMN">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Parish $ Dioceses Of Origin" id="txtBPDio">
+                        <!-- <input class="form-control wi_ra" type="text" placeholder="Enter Date Of Brith" id="txtBDOB">
+                         <input class="form-control wi_ra" type="text" placeholder="Enter Date Of Baptism" id="txtBDOBaptism">-->
+                        <div class="input-group date">
+                            <input type="text" class="form-control datepicker" placeholder="Enter Date Of Brith" id="txtBDOB">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+                        <div class="input-group date">
+                            <input type="text" class="form-control datepicker" placeholder="Enter Date Of Baptism" id="txtBDOBaptism">
+                            <span class="input-group-addon">
+                                <span class="fa fa-calendar"></span>
+                            </span>
+                        </div>
+
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Place Of Baptism" id="txtBPOB">
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Signature Of Bridegroom:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtSignOfBG">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Signature Of Bride:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtSignOfB">
+                    </div>
+                </div>
+                
+
+            </div><!--content col6 closed-->
+
+            <div class="col-lg-6">
+                <!--content col6 started-->
+                <div class="form-group">
+                    <label class="control-label">Minister:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtMinister">
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="control-label">Witness 1:</label>
+                    <div class="controls form-inline">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Witness1 Name" id="txtW1N">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Witness1 Parish" id="txtW1P">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Witness1 Signature" id="txtW1S">
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Witness 1:</label>
+                    <div class="controls form-inline">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Witness2 Name" id="txtW2N">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Witness2 Parish" id="txtW2P">
+                        <input class="form-control wi_ra" type="text" placeholder="Enter Witness2 Signature" id="txtW2S">
+
+                    </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label>Date of Banns: </label>
+                    <div class="input-group date">
+                        <input type="text" class="form-control datepicker" id="txtDbanns">
+                        <span class="input-group-addon">
+                            <span class="fa fa-calendar"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Marriage: </label>
+                    <div class="input-group date">
+                        <input type="text" class="form-control datepicker" id="txtDOM">
+                        <span class="input-group-addon">
+                            <span class="fa fa-calendar"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Place Of Marriage:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtPOM">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Dispensation/Permission Obtained:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txDPO">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Name And Sign Of Parish Priest:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtSOP">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Remarks:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtRemark">
+                    </div>
+                </div>
+
+            </div><!--content col6 closed-->
+            <button class="btn btn-success pull-right" id="btnSubmit"><a data-toggle="tab" href="#add1" onclick="OnAddNewMarriageCommunion()" class="button_a outsidelink">Save</a></button>
+        </div><!--content col12 closed-->
+    </div><!--content row closed-->
+    <!-- page end-->
+</section>
+
+
+

@@ -1,0 +1,103 @@
+﻿
+@{
+    ViewBag.Title = "AddVillage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/js/Village.js"></script>
+<link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Add New Catholic Villages in the parish</li>
+            </ol>
+        </div>
+        <div class="col-sm-6 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPVillage/ViewVillage">View Catholic Villages in the parish</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <!--content row started-->
+        <div class="col-lg-12">
+            <!--content col12 started-->
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label class="control-label">Name of Church:</label>
+                    <select class="form-control" id="ddChruchName">
+                        <option>St.JOHN THE EVANLIST CHURCH</option>
+                    </select>
+                </div>
+                <!--content col6 started-->
+                <div class="form-group">
+                    <label class="control-label">Village Name:</label>
+                    <select class="form-control" id="ddVillageName">
+                        <option>Select Village name</option>
+                        <option>blr</option>
+                        <option>skill board</option>
+                        <option></option>
+                        <option></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Id no:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtIDNo">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="radio-inline"><input type="radio" name="optradio" checked="checked">Catholic </label>
+                    <label class="radio-inline"><input type="radio" name="optradio">Non Catholic</label>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Head Of Family Name:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtHOF">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Father's Name:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtFname">
+                    </div>
+                </div>
+            </div><!--content col6 closed-->
+            <div class="col-lg-6">
+                <!--content col6 started-->
+                <div class="form-group">
+                    <label class="control-label">Mother's Name:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtMName">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="radio-inline"><input type="radio" name="optradioSex" checked="checked">Male </label>
+                    <label class="radio-inline"><input type="radio" name="optradioSex">Female</label>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">No of Male Children:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtNoMaleChild">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">No of Female Children:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtNoFemaleChild">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Other Members:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtOtherMember">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-success pull-right" id="btnSubmit"><a data-toggle="tab" href="#add1" onclick="OnAddNewVillage()" class="button_a outsidelink">Save</a></button>
+                </div>
+            </div><!--content col6 closed-->
+        </div><!--content col12 closed-->
+    </div><!--content row closed-->
+    <!-- page end-->
+</section>
+

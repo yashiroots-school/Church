@@ -1,0 +1,645 @@
+
+@{
+    ViewBag.Title = "ViewFeeHeading";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var Year = ViewBag.ViewYear as List<PSP.Models.Chruch.Billing.ViewYearModel>;
+}
+<style>
+
+    .button {
+        position: relative;
+        padding: 1.6em 2.8em;
+        text-decoration: none;
+        &__canvas
+
+    {
+        --offset: 32px;
+        position: absolute;
+        top: calc(var(--offset) * -1);
+        left: calc(var(--offset) * -1);
+        width: calc(100% + var(--offset) * 2);
+        height: calc(100% + var(--offset) * 2);
+        transition: opacity 2s ease;
+    }
+
+    &__text {
+        position: relative;
+        color: white;
+        font-weight: bold;
+        letter-spacing: .02em;
+        pointer-events: none;
+    }
+
+    &:hover &__canvas {
+        opacity: .85;
+        transition: opacity .2s ease;
+    }
+
+    &:active &__canvas {
+        opacity: 1;
+        transition: none;
+    }
+
+    .printBill {
+        display: none;
+        width: 148mm; /* A5 width */
+        height: 210mm; /* A5 height */
+        margin: 0;
+        padding: 10mm; /* Padding for content */
+        box-sizing: border-box;
+        font-size: medium;
+    }
+</style>
+
+
+
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>View Fee Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-3 pull-right">
+            <button class="btn btn-warning pull-right"><a href="/PSPSubscription/AddHeading">Add Fee Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <!-- row started -->
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <div class="input-group">
+
+                    <select class="form-control" id="ddChruchName">
+                        <option value="1">St.JOHN THE EVANLIST CHURCH</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Family Number" id="txtfee">
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" type="submit" onclick="OnSearchFeeHeading()">
+                            <i class="icon_search_alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- 1st row closed -->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>FamilyNumber</th>
+                        <th>Name</th>
+                        <th>Contect</th>
+                        <th>Pay</th>
+                        <th>Subscription</th>
+                    </tr>
+                </thead>
+                <tbody id="tbtbody"></tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row row_bac">
+        <div id="pages">
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="feeDetailsModal" tabindex="-1" role="dialog" aria-labelledby="feeDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="feeDetailsModalLabel">Billing</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <form id="feeDetailsForm">
+                    <div class="form-group">
+                        <label for="input1">Bill Id</label>
+                        <input type="text" class="form-control" id="input1" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label for="input2">Family Number</label>
+                        <input type="text" class="form-control" id="input2" placeholder="" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="input3">Heading</label>
+                        <input type="text" class="form-control" id="input3" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label for="input4">Amount</label>
+                        <input type="text" class="form-control" id="input4" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label for="input5">Year</label>
+                        <input type="text" class="form-control" id="input5" placeholder="">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="SubscriptionModal1" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">Subscription</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label for="input">Family Number</label>
+                                <input type="text" class="form-control" id="famNumber" placeholder="" readonly>
+                            </div>
+                            <div class="col-sm-6">
+                                @Html.Label("Year", new { @class = "control-label" })
+                                @Html.DropDownList("Year",
+                                    new SelectList(ViewBag.ViewYear as List<PSP.Models.Chruch.Billing.ViewYearModel>, "Id", "BillingYear"),
+                                    "Select Year",
+                                    new { @class = "form-control", @id = "YearDropdown" })
+                            </div>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row" id="checkboxContainer">
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="totalAmount">Total Amount</label>
+                                    <input type="text" class="form-control" id="totalAmount" placeholder="Total Amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="dueAmount">Due Amount</label>
+                                    <input type="text" class="form-control" id="dueAmount" placeholder="Enter Amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="discountAmount">Discount</label>
+                                    <input type="text" class="form-control" id="discountAmount" placeholder="Enter Amount">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="payAmount">Amount</label>
+                                    <input type="text" class="form-control" id="payAmount" placeholder="Total Amount" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="currentlyPaid">Currently Paid</label>
+                                    <input type="text" class="form-control" id="currentlyPaid" placeholder="Enter Amount">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="currentDue">Current Due</label>
+                                    <input type="text" class="form-control" id="currentDue" placeholder="Total" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                @*<button id="btnPrint" class="btn btn-primary no-print">Print</button>*@
+                <button id="btnSubmit" class="btn btn-success">Save</button>
+                <!-- Use this section for footer buttons -->
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+
+                @*@{
+                        var data = ViewBag.Permission;
+                        if (data != null)
+                        {
+                            if (data == "true")
+                            {
+                                <button id="btnSubmit" class="btn btn-success">Save</button>
+                            }
+                        }
+                    }*@
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="printBill" style="display:none">
+    <div class="container" style="width: 148mm; height: 210mm; margin: 0; padding: 10mm; box-sizing: border-box; font-size: medium;">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="invoice-logo" style="text-align: center; padding: 10px;">
+                    <p style="font-size: larger; margin: 0;"><b>St.JOHN THE EVANGELIST CHURCH</b></p>
+                    <p style="margin: 1px;"><b>Bengaluru</b></p>
+                    <p style="margin: 1px;"><b>PH.NO - 07782-229030. MOBILE NO - 81092-29030</b></p>
+                </div>
+            </div>
+        </div>
+        <h4 style="text-align: center;"><b>Bill Receipt</b></h4>
+        <hr style="height: 4px; border-color: gray; margin: 0;" />
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="Receipt no." style="padding: 3px 0;">
+                    BillID: <span id="BR_UHID"></span>
+                </div>
+                <div class="Receipt no." style="padding: 3px 0;">
+                    Family Number: <span id="BR_FamilyNumber"></span>
+                </div>
+                <div class="Receipt no." style="padding: 3px 0;">
+                    Date: <span id="BR_CurrentDate"></span>
+                </div>
+            </div>
+            <div class="col-sm-6" style="text-align: right;">
+                <div class="Receipt no." style="padding: 3px 0;">
+                    Received Amount: <span id="BR_ReceivedAmount"></span>
+                </div>
+                <div class="Receipt no." style="padding: 3px 0;">
+                    Due Amount: <span id="BR_DueAmount"></span>
+                </div>
+                <div class="Receipt no." style="padding: 3px 0;">
+                    Total Amount: <span id="BR_TotalAmount"></span>
+                </div>
+            </div>
+        </div>
+        <hr style="height: 4px; border-color: gray; margin: 0;" />
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('.btn-default').click(OnSearchFeeHeading);
+        $('#YearDropdown').change(function () {
+            var feeHeadingId = $(this).val();
+
+            console.log(feeHeadingId);
+
+            if (feeHeadingId) {
+                $.ajax({
+                       url: '@Url.Action("GetFeeHeadingDetails", "PSPSubscription")',
+                       type: 'POST',
+                       dataType: 'json',
+                       data: JSON.stringify({ feeHeadingId: feeHeadingId }),
+                       contentType: 'application/json; charset=utf-8',
+                    success: function (response) {
+                        console.log(response);
+
+                        if (Array.isArray(response.Message)) {
+                            createCheckboxes(response.Message);
+                            updateTotalAmount();
+                        } else {
+                            console.log('Response.Message is not an array.');
+                        }
+                     },
+                     error: function (xhr, status, error) {
+                     console.log("Error fetching fee heading details: " + error);
+                     }
+                });
+
+            }
+        });
+    });
+
+    function createCheckboxes(data) {
+        var container = document.getElementById('checkboxContainer');
+        container.innerHTML = '';
+        if (Array.isArray(data)) {
+            console.log(data);
+            data.forEach(function (item) {
+                var feeHeading = item.FeeHeading;
+                var amount = item.Amount;
+                var year = item.Year;
+                var checkboxHtml = `
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <label class="form-check-label" for="${feeHeading}">
+                                        <input type="checkbox" class="form-check-input" id="${feeHeading}" name="${feeHeading}" value="${amount}" data-year="${year}"> ${feeHeading}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                container.insertAdjacentHTML('beforeend', checkboxHtml);
+            });
+            container.querySelectorAll('.form-check-input').forEach(function (checkbox) {
+                checkbox.addEventListener('change', updateTotalAmount);
+            });
+        } else {
+            console.log('Data is not an array.');
+        }
+    }
+
+    function handleCheckboxChange(event) {
+        if (event.target && event.target.matches('input[type="checkbox"]')) {
+            var checkbox = event.target;
+            var amount = checkbox.getAttribute('value');
+            console.log('Amount for clicked checkbox:', amount);
+            updateTotalAmount();
+        }
+    }
+
+    function updateTotalAmount() {
+        var totalAmountInput = document.getElementById('totalAmount');
+        var discountInput = document.getElementById('discountAmount');
+        var dueAmountInput = document.getElementById('dueAmount');
+        var payAmountInput = document.getElementById('payAmount');
+
+        var currentlyPaidInput = document.getElementById('currentlyPaid');
+        var currentDueInput = document.getElementById('currentDue');
+
+        var checkboxes = document.querySelectorAll('.form-check-input');
+        var totalAmount = 0;
+
+        checkboxes.forEach(function (checkbox) {
+            if (checkbox.checked) {
+                totalAmount += parseFloat(checkbox.value) || 0;
+            }
+        });
+
+        var discountAmount = parseFloat(discountInput.value) || 0;
+        var dueAmount = parseFloat(dueAmountInput.value) || 0;
+        var currentlyPaidAmount = parseFloat(currentlyPaidInput.value) || 0;
+
+        var finalAmount = totalAmount - discountAmount + dueAmount;
+        var currentDue = finalAmount - currentlyPaidAmount;
+
+        totalAmountInput.value = totalAmount.toFixed(2);
+        payAmountInput.value = finalAmount.toFixed(2);
+        currentDueInput.value = currentDue.toFixed(2);
+    }
+
+    document.getElementById('btnSubmit').addEventListener('click', function (event) {
+        event.preventDefault();
+        var famNumber = document.getElementById('famNumber').value;
+        var totalAmount = document.getElementById('totalAmount').value;
+        var discountAmount = document.getElementById('discountAmount').value;
+        var dueAmount = document.getElementById('dueAmount').value;
+        var currentlyPaid = document.getElementById('currentlyPaid').value;
+        var currentDue = document.getElementById('currentDue').value;
+
+        var data = {
+            FamilyNumber: famNumber,
+            TotalAmount: parseFloat(totalAmount) || 0,
+            ReceivedAmount: parseFloat(currentlyPaid) || 0,
+            DueAmount: parseFloat(currentDue) || 0,
+            CurrentDue: parseFloat(currentDue) || 0,
+            Year: document.getElementById('YearDropdown').value
+        };
+        fetch('/PSPSubscription/SaveDetailsBilling', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert('Data saved successfully!');
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('An error occurred while saving data.');
+            });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var checkboxes = document.querySelectorAll('.form-check-input');
+        var discountInput = document.getElementById('discountAmount');
+        var dueAmountInput = document.getElementById('dueAmount');
+        var currentlyPaidInput = document.getElementById('currentlyPaid');
+
+        checkboxes.forEach(function (checkbox) {
+            checkbox.addEventListener('change', updateTotalAmount);
+        });
+
+        if (discountInput) {
+            discountInput.addEventListener('input', updateTotalAmount);
+        }
+
+        if (dueAmountInput) {
+            dueAmountInput.addEventListener('input', updateTotalAmount);
+        }
+
+        if (currentlyPaidInput) {
+            currentlyPaidInput.addEventListener('input', updateTotalAmount);
+        }
+    });
+
+    $(document).on('keydown', function (e) {
+        var famNumber = document.getElementById('famNumber').value;
+        if (e.ctrlKey && e.which === 80) {
+            if ($(famNumber).val() == 0) {
+                alert('Data not saved yet. Please save and try again.');
+            } else {
+                GetDataToPrintTokenReport();
+                e.preventDefault();
+            }
+            return false;
+        }
+    });
+
+    //$(document).ready(function () {
+    //    $(document).on('keydown', function (e) {
+    //        // Check if Ctrl + P is pressed
+    //        if (e.ctrlKey && e.which === 80) {
+    //            e.preventDefault();
+    //            if ($('#famNumber').val() == 0) {
+    //                alert('Data not saved yet. Please save and try again.');
+    //            } else {
+    //                GetDataToPrintTokenReport();
+    //            }
+    //        }
+    //    });
+    //});
+
+    function GetDataToPrintTokenReport() {
+        debugger
+        var famNumber = document.getElementById('famNumber').value;
+        var amount = document.getElementById('currentlyPaid').value;
+
+
+        if (famNumber && !isNaN(amount)) {
+            $.ajax({
+                url: "/PSPSubscription/PrintBillReportView",
+                data: {
+                    id: famNumber,
+                    amount: amount
+                },
+                type: "GET",
+                dataType: "json",
+                success: function (response) {
+                    console.log(response);
+                    if (response.success) {
+                        var data = response.data;
+                        $('#BR_UHID').text(data.PayId);
+                        $('#BR_FamilyNumber').text(data.FamilyNumber);
+                        $('#BR_TotalAmount').text(parseFloat(data.TotalAmount).toFixed(2));
+                        $('#BR_ReceivedAmount').text(parseFloat(data.ReceivedAmount).toFixed(2));
+                        $('#BR_DueAmount').text(parseFloat(data.DueAmount).toFixed(2));
+                        $('#BR_Year').text(data.Year);
+
+                        var currentDate = new Date().toLocaleDateString();
+                        $('#BR_CurrentDate').text(currentDate);
+                        printDiv();
+                    } else {
+                        alert(response.message || 'No data returned from server.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    alert('Error: ' + xhr.responseText);
+                }
+            });
+        } else {
+            alert('Please provide both Family Number and Amount.');
+        }
+    }
+
+    function printDiv() {
+        var divToPrint = document.getElementsByClassName('printBill')[0];
+        if (!divToPrint) {
+            alert('No content to print');
+            return;
+        }
+
+        try {
+            var anotherWindow = window.open('', 'Print-Window');
+            if (!anotherWindow) {
+                alert('Unable to open print window. Please check your popup settings.');
+                return;
+            }
+
+            anotherWindow.document.open();
+            var head = `
+            <meta charset="utf-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+            <meta name="description" content="">
+            <meta name="author" content="">
+            <title>Bill Report</title>
+            <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet" type="text/css">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/1.6.4/fullcalendar.css">
+            <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+            <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        `;
+
+            anotherWindow.document.write(`
+            <html>
+                <head>${head}</head>
+                <body style="width: 100%; height: 100vh; overflow: hidden; margin-left: 20px;" onload="window.print()">
+                    ${divToPrint.innerHTML}
+                </body>
+            </html>
+        `);
+            anotherWindow.document.close();
+
+            setTimeout(function () {
+                anotherWindow.close();
+            }, 10);
+        } catch (error) {
+            alert('Error occurred while printing: ' + error.message);
+        }
+    }
+
+
+    function OnSearchFeeHeading() {
+        var chruchName = $("#ddChruchName").val();
+        var familyNumber = $("#txtfee").val();
+        if (chruchName.trim() !== "") {
+            $.ajax({
+                type: 'POST',
+                url: '/PSPSubscription/GetFeeDetailsByFamilyNumber',
+                dataType: 'json',
+                cache: false,
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ chruchName: chruchName, familyNumber: familyNumber }),
+                success: function (result) {
+                    if (result && Array.isArray(result.Message) && result.Message.length > 0) {
+                        $("#tbtbody").empty();
+                        var index = 1;
+                        var tbodyHTML = "";
+                        for (var i = 0; i < result.Message.length; ++i) {
+                            var item = result.Message[i];
+                            if (result && Array.isArray(result.Message) && result.Message.length > 0) {
+                                var tblHTML = "<tr>" +
+                                    "<td>" + index + "</td>" +
+                                    "<td>" + item.FamilyNumber + "</td>" +
+                                    "<td>" + item.Name + "</td>" +
+                                    "<td>" + item.PersonalPhoneNo + "</td>" +
+                                    "<td>" +
+                                    "<a href='javascript:;' onclick='showFeeDetails(\"" + item.FamilyNumber + "\")';>Amount</a>" +
+                                    "</td>" +
+                                    "<td>" +
+                                    "<a href='javascript:;' onclick='showSubDetails(\"" + item.FamilyNumber + "\")'>Subscription</a>" +
+                                    "</td>" +
+                                    "</tr>";
+                                tbodyHTML += tblHTML;
+                                index++;
+                            } else {
+                                console.warn("Item is missing expected properties:", item);
+                            }
+                        }
+
+                        $("#tbtbody").html(tbodyHTML);
+                        GetTablePagging();
+                    } else {
+                        console.warn("No data available or 'Message' is not an array.");
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert("Error: " + thrownError);
+                }
+            });
+        } else {
+            alert("Please select a Church Name");
+        }
+    }
+
+    function showFeeDetails(familyNumber) {
+        console.log(familyNumber);
+        $("#input2").val(familyNumber);
+        $("#feeDetailsModal").modal('show');
+    }
+
+    function showSubDetails(familyNumber) {
+        console.log(familyNumber);
+        $("#famNumber").val(familyNumber);
+        //    $("#SubscriptionModal1").modal('show');
+           $("#SubscriptionModal1").fe
+
+    }
+</script>

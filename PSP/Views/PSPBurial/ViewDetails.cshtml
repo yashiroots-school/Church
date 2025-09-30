@@ -1,0 +1,336 @@
+﻿@model PSP.Models.Chruch.Subscription.BillDetailsViweModel
+
+@{
+    ViewBag.Title = "ViewDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<section class="wrapper">
+
+    <div class=""></div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <!-- row started -->
+        <div class="col-sm-12">
+            <div class="col-sm-2" style="display:none">
+                <div class="input-group">
+                    <select class="form-control" id="ddChruchName">
+                        <option value="1">St.JOHN THE EVANLIST CHURCH</option>
+                    </select>
+                </div>
+            </div>
+            @*<div class="col-sm-4 d-none">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search By Baptism No" id="txtfamNumber">
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" type="submit" onclick="OnSearchFamilyNumber()">
+                            <i class="icon_search_alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4 d-none">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search By No" id="txtNo">
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" type="submit" onclick="OnSearchChurchByNo()">
+                            <i class="icon_search_alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>*@
+            <div class="col-sm-4">
+                <div class="d-flex justify-content-end row">
+                    <div class="col-12">
+                        <a href="/PSP/Dashboard" class="btn btn-secondary">Back</a>
+                        <button type="submit" onclick="window.location.href='/PSPBurial/AddBurial'" class="btn" style="background-color: #1f68b5; color: white;">Create</button>
+                        <button type="submit" class="btn">
+                            <img src="~/image/pdf.png" alt="PDF Icon" />
+                        </button>
+                        <button type="submit" class="btn">
+                            <img src="~/image/excel.png" alt="PDF Icon" />
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- 1st row closed -->
+        <div class="row row_bac">
+            <div class="col-sm-12 table-responsive">
+                <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                    <thead style="color:floralwhite">
+                        <tr style="background-color: #1f68b5;">
+                            <th style="color:#1f68b5; display:none;">ID</th>
+                            <th>S.No</th>
+                            @*<th>Baptism Number</th>
+                            <th>Name</th>
+                            <th>Date of Baptism</th>*@
+                            @*<th><input type="text" class="form-control" placeholder="Search Baptism Number" id="txtBaptismNumber"></th>*@
+
+                            <th><input type="text" class="form-control" placeholder="Search Name" id="txtName"></th>
+                            <th><input type="text" class="form-control" placeholder="search Place of Birth" id="txtPlaceofBirth"></th>
+                            <th><input type="date" class="form-control" placeholder="Search Date of Death" id="txtDateOfDeath"></th>
+                            @*<th><input type="text" class="form-control" placeholder="Search Date of Baptism" id="txtDateOfBaptism"></th>*@
+                            <th><input type="text" class="form-control" placeholder="Search Place of Burial" id="txtPlaceofBurial"></th>
+                            <th><input type="date" class="form-control" placeholder="Search Date of Burial" id="txtDateofBurial"></th>
+                            <th>Sex</th>
+                            <th>Certificate</th>
+                            <th>Edit / Delete</th>
+                        </tr>
+
+                    </thead>
+                    <tbody id="tbtbody" style="background-color: #c6dbef;"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row row_bac">
+            <div class="col-sm-12 text-center">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center" id="pages"></ul>
+                </nav>
+            </div>
+        </div>
+        <!-- page end-->
+    </div>
+
+    <div id="SubscriptionModal1" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title center">Burial Certificate Bill</h4>
+                    <button type="button" class="close right" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                </div>
+                <div class="modal-body">
+
+                    @using (Html.BeginForm("PayCertificateBill", "PSPBurial", FormMethod.Post, new { id = "feeForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-sm-12">
+
+                                <div class="form-group">
+                                    <label for="famNumber">Register Number </label>
+                                    @Html.HiddenFor(m => m.FamilyId, new { @class = "form-control", @id = "FamilyId", @readonly = "readonly" })
+                                    @Html.TextBoxFor(m => m.StringIdForOtherTypeBil, new { @class = "form-control", @id = "StringIdForOtherTypeBil", @readonly = "readonly" })
+                                    @Html.TextBoxFor(m => m.ChurchName, new { @class = "form-control", @id = "ChurchName1", @style = "display:none;" })
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Year", new { @class = "control-label" })
+                                    @if (ViewBag.ViewYear != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.Year,
+                                      new SelectList(ViewBag.ViewYear as List<PSP.Models.Chruch.Billing.ViewYearModel>, "Id", "BillingYear"),
+                                      new { @class = "form-control", @id = "YearDropdown" })
+                                    }
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Bill", new { @class = "control-label" })
+                                    @if (ViewBag.BillHeadings != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.BillHeading,
+                                      new SelectList(ViewBag.BillHeadings as List<PSP.Models.BillHeadings>, "Id", "BillHeading1"),
+
+                                      new { @class = "form-control", @id = "BillHeadingDropdown" })
+                                    }
+                                </div>
+                                <div class="form-group">
+                                    <label for="payAmount">Amount</label>
+                                    @Html.TextBoxFor(m => m.ToPayAmount, new { @class = "form-control decimalInput", @id = "ToPayAmount", @readonly = "readonly" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dueAmount">Due Amount</label>
+                                    @Html.TextBoxFor(m => m.DueAmount, new { @class = "form-control decimalInput", @id = "dueAmount", @readonly = "readonly" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="discountAmount">Discount</label>
+                                    @Html.TextBoxFor(m => m.Discount, new { @class = "form-control decimalInput", @id = "discountAmount", @readonly = "readonly" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="totalAmount">Total Amount</label>
+                                    @Html.TextBoxFor(m => m.TotalAmount, new { @class = "form-control decimalInput", @id = "totalAmount", @readonly = "readonly" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="currentlyPaid">Pay Amount</label>
+                                    @Html.TextBoxFor(m => m.PaidAmount, new { @class = "form-control decimalInput", @id = "PayAmount", @readonly = "readonly" })
+
+                                </div>
+                                <div class="form-group">
+                                    <label for="currentlyPaid">Payment Mode</label>
+                                    @if (ViewBag.PaymentMode != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.PaymentMode,
+                                           new SelectList(ViewBag.PaymentMode as List<PSP.Models.Masters>, "Id", "Name"),
+                                           "Select Payment Mode",
+                                           new { @class = "form-control", @id = "PaymentModeDropDown", @required = "required" })
+                                    }
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button id="btnSubmit" class="btn btn-success">Save</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<script src="~/assets/js/jquery.min.js"></script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>*@
+@*<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>*@
+<script src="~/assets/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="~/js/BurialJS.js"></script>
+
+<script>
+    function GetBillAmountbyBillHeading() {
+        var Year = $('#YearDropdown').val();
+        var selectedValuesString = $('#BillHeadingDropdown').val();
+        $.ajax({
+            url: '/PSPSubscription/GetBillCalculationByBillHedings',
+            type: 'POST',
+            data: { Headings: selectedValuesString, Year: Year },
+            success: function (response) {
+                $("#ToPayAmount").val(response.TotalBillAmount);
+                $("#PayAmount").val(response.TotalBillAmount);
+                $("#totalAmount").val(response.TotalBillAmount);
+
+            },
+            error: function (xhr, status, error) {
+                console.warn("No data available or 'message' is not an array.");
+                //CalculateTotalAmount();
+            }
+
+        });
+    }
+    $(document).ready(function () {
+        var debounceTimeout;
+        loadAllBurialRecords(1);
+
+        //// Event listener for pagination buttons
+        //$(document).on('click', '.pagination a', function (e) {
+        //    e.preventDefault();
+        //    var pageNumber = $(this).attr('data-page');
+        //    loadAllBaptismRecords(pageNumber);
+        //});
+        function debounce(func, delay, pageNumber) {
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(function () {
+                func(pageNumber); // Always pass page number to the function
+            }, delay);
+        }
+        //$('#txtPlaceofBirth, #txtName','#txtPlaceofBurial').on('keyup', function () {
+        //    debounce(loadAllBurialRecords, 100, 1);  // Reset to first page on search
+        //});
+        $('#txtPlaceofBirth, #txtName, #txtPlaceofBurial,#txtDateOfDeath,#txtDateofBurial').on('keyup', function () {
+            debounce(loadAllBurialRecords, 100, 1);  // Reset to first page on search
+        });
+        $('#txtDateOfDeath,#txtDateofBurial').on('change', function () {
+            loadAllBurialRecords(1); 
+        });
+        GetBillAmountbyBillHeading();
+
+    });
+
+    function loadAllBurialRecords() {
+        var chruchName = $("#ddChruchName").val();
+        var PlaceofBirth = $("#txtPlaceofBirth").val();
+        var name = $("#txtName").val();
+        var PlaceofBurial = $("#txtPlaceofBurial").val();
+        var DateOfBirth = $("#txtDateOfDeath").val();
+        var DateofBurial = $("#txtDateofBurial").val();
+
+        var payload = {
+            chruchName: chruchName,
+            placeofBirth: PlaceofBirth,
+            Name: name,
+            placeofBurial: PlaceofBurial,
+            DateofDeath: DateOfBirth,
+            DateofBurial: DateofBurial
+        };
+        if (chruchName != "") {
+
+            $.ajax({
+                type: 'POST',
+                url: 'GetAllBurialDetails',
+                data: JSON.stringify(payload),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                cache: false,
+                success: function (result) {
+
+                    $("#tbtbody").empty();
+                    var index = 1;
+                    var tbodyHTML = "";
+                    if (result != null && result.message != null && result.message.length > 0) {
+
+
+                        for (i = 0; i < result.message.length; ++i) {
+                            var tblHTML = "<tr>" +
+                                "<td style='display:none'>" + result.message[i].ID + "</td>" +
+                                "<td>" + index + "</td>" +
+                                "<td><a href='javascript:;' onclick='OnFullViewBurialItem(this)'>" + result.message[i].Name + "</a></td>" +
+                                "<td>" + result.message[i].PlaceOfBirth + "</td>" +
+                                "<td>" + result.message[i].DateOfDeath + "</td>" +
+                                "<td>" + result.message[i].PlaceOfBurial + "</td>" +
+                                "<td>" + result.message[i].DateOfBurial + "</td>" +
+                                "<td>" + result.message[i].Sex + "</td>" +
+                                "<td>";
+                            //if (result.message[i].BillId != 0)
+                            //{
+                            //    tblHTML += "<a href='javascript:;' onclick='OnCertBurialItem(this)' style='color:#1f68b5;'><i class='fa fa-id-card' aria-hidden='true'></i></a>" +
+                            //        "<a href = 'javascript:;'onclick='OnPreCertBurialItem(this)' style='color:#1f68b5;'><i class='fa fa-eye' aria-hidden='true'></i></a>" + "<a href = 'javascript:;'onclick='OnPreCertBurialItem(this)' style='color:#1f68b5;'><i class='fa fa-receipt' aria-hidden='true'></i></a>";
+                            //}
+                            //else
+                            {
+                                tblHTML += "<i class='fa fa-id-badge' data-toggle='modal' data-target='#SubscriptionModal1' style='color: #1f68b5;' onclick='PayCertificateBill(\"" + encodeURIComponent(result.message[i].No || '') + "\",\"" + encodeURIComponent(result.message[i].ID || '') + "\");'></i>" +
+                                    "<a href = 'javascript:;'onclick='OnPreCertBurialItem(this)' style='color:#1f68b5;'><i class='fa fa-eye' aria-hidden='true'></i></a>";
+                            }
+
+                            tblHTML += "</td>" +
+                                /*"<td><a href='javascript:;' onclick='OnCertBurialItem(this)'>View Certificate</a></td>" +*/
+                                "<td><a href='javascript:;' onclick='OnEditBurialItem(this)'><i class='fa fa-edit'> </i></a>/ <a href='javascript:;' onclick=OnDeleteChurchById(" + result.message[i].ID + ")><i class='fa fa-trash'> </i></a></td>" +
+                                "</tr>";
+                            tbodyHTML = tbodyHTML + tblHTML;
+                            index++;
+
+                        }
+
+                        $("#tbtbody").html(tbodyHTML);
+                        GetTablePagging();
+                    }
+
+
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    // debugger;
+                    alert(thrownError);
+                }
+            });
+        }
+        else {
+            alert("Please select atleast one Collage Name");
+        }
+
+    }
+
+</script>

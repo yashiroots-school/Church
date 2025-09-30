@@ -1,0 +1,52 @@
+@model PSP.Models.BillModel
+@{
+    Layout = null;
+}
+<div class="printBill">
+    <h3 style="text-align:center;">@Model.ChurchName</h3>
+    <p style="text-align:center;">@Model.Address | Contact: @Model.ContactNo</p>
+    <hr />
+
+    <p><b>Bill No:</b> @Model.BillingId</p>
+    <p><b>Bill Date:</b> @Model.CreatedDate</p>
+    <p><b>Name:</b> @Model.Name</p>
+    <p><b>Payment Mode:</b> @Model.PaymentModeName</p>
+
+    <table class="table table-bordered"  style="border: 1px solid #dee2e6;">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Bill Heading</th>
+                <th>Sub Heading</th>
+                <th>Year</th>
+                <th>Amount</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Due</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.BillDetails.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model.BillDetails[i].BillHeading</td>
+                    <td>@Model.BillDetails[i].SubHeading</td>
+                    <td>@Model.BillDetails[i].BillingYear</td>
+                    <td>@Model.BillDetails[i].BillAmount</td>
+                    <td>@Model.BillDetails[i].Discount</td>
+                    <td>@Model.BillDetails[i].Total</td>
+                    <td>@Model.BillDetails[i].PaidAmount</td>
+                    <td>@Model.BillDetails[i].DueAmount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <hr />
+    <p><b>Net Amount:</b> @Model.Total</p>
+    <p><b>Paid:</b> @Model.PaidAmount</p>
+    <p><b>Due:</b> @Model.DueAmount</p>
+    <p><b>Prepared By:</b> @Model.BillGeneratedBy</p>
+</div>

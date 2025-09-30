@@ -1,0 +1,37 @@
+@model PSP.Models.MassBookingView
+
+@{
+    Layout = null;
+}
+<section class="wrapper">
+
+    <div class="receipt-container" style="max-width: 600px; margin: auto; padding: 20px; border: 2px solid #ccc;">
+        <h2 style="text-align: center;">@Model.churchDetails.ChurchName </h2>
+        <h5 style="text-align: center;">
+            @Model.churchDetails.Address - @Model.churchDetails.ContactNo
+        </h5>
+        <h3 style="text-align: center;">Mass Booking Receipt</h3>
+
+        <div class="receipt-details" style="margin-top: 20px;">
+            <p>
+                <strong>Reference No:</strong>
+               @Model.billDetailsViweModel.BillId
+                
+            </p>
+            <p class="text-right">
+                <strong>Date:</strong>
+                @Model.massBooking.MassBookingDate
+            </p>
+            <p><strong>Name:</strong> @Model.massBooking.MassBookingName</p>
+            <p><strong>Mass Booking Offering:</strong> @Model.massBooking.MassBookingOffferName</p>
+            <p><strong>Mass Booking Charges:</strong> @Model.billDetailsViweModel.PaidAmount /-</p>
+            <p><strong>Mode of Payment:</strong>@Model.massBooking.PaymentModeName</p>
+
+            <div class="signature" style="margin-top: 40px; text-align: center;">
+                <p><strong>Authorized Signature</strong></p>
+                <hr style="width: 50%; margin: auto;">
+                <p>(Signature)</p>
+            </div>
+        </div>
+    </div>
+</section>

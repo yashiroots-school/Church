@@ -1,0 +1,187 @@
+﻿
+@{
+    ViewBag.Title = "ShowLiturgyandLectorsInCharges";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Liturgy and Lectors In-Charges</h2>
+
+
+<style>
+    .row_bac {
+        margin-bottom: 20px;
+    }
+
+    .icon_search_alt {
+        font-size: 16px;
+    }
+
+    .custom-button {
+        background-color: #1f68b5;
+        color: white;
+    }
+
+        .custom-button .fa {
+            margin-right: 8px;
+        }
+</style>
+
+<section class="wrapper">
+    <div class="row row_bac">
+        <div class="col-sm-12">
+            <div class="col-sm-4">
+                <div class="d-flex justify-content-end row">
+                    <div class="col-12">
+                        <a href="/PSP/Dashboard" class="btn btn-secondary">Back</a>
+                        <button type="button" onclick="window.location.href='/PSP/CreateLiturgyandLectorsInCharges'"
+                                class="btn custom-button">
+                            Create
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                <thead style="color: floralwhite">
+                    <tr style="background-color: #1f68b5;">
+                        <th style="display:none">ID</th>
+                        <th>S.No</th>
+                        <th><input type="text" class="form-control" placeholder="Search Zone Name" id="txtZoneName"></th>
+                        <th><input type="text" class="form-control" placeholder="Search Person Name" id="txtPersonName"></th>
+                        <th><input type="text" class="form-control" placeholder="Search Language" id="txtLanguage"></th>
+                        <th><input type="text" class="form-control" placeholder="Search Designation" id="txtDesignation"></th>
+                        <th><input type="text" class="form-control" placeholder="Search Contact No" id="txtContactNo"></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tbtbody" style="background-color: #c6dbef;">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="row row_bac">
+        <div id="pages" class="col-sm-12 text-center">
+            <ul class="pagination"></ul>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        var debounceTimeout;
+        loadAllChoirRecords(1);
+
+        $(document).on('click', '.pagination a', function (e) {
+            e.preventDefault();
+            var pageNumber = $(this).attr('data-page');
+            loadAllChoirRecords(pageNumber);
+        });
+
+        function debounce(func, delay, pageNumber) {
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(function () {
+                func(pageNumber);
+            }, delay);
+        }
+
+        $('#txtZoneName, #txtPersonName, #txtLanguage, #txtDesignation, #txtContactNo').on('keyup', function () {
+            debounce(loadAllChoirRecords, 100, 1);
+        });
+    });
+
+    function loadAllChoirRecords(pageNumber) {
+        var ChruchName = $("#ddChruchName").val();
+        var PersonName = $("#txtPersonName").val();
+        var Designation = $("#txtDesignation").val();
+        var contact = $("#txtContactNo").val();
+        var ZoneName = $('#txtZoneName').val();
+        var Language = $('#txtLanguage').val();
+
+        var payload = {
+            churchName: ChruchName,
+            Zone: ZoneName,
+            PersonName: PersonName,
+            contact: contact,
+            Language: Language,
+            Designation: Designation,
+        };
+        $.ajax({
+            type: 'POST',
+            url: 'GetAllLiturgyandLectorsInChargesRecordsBy',
+            data: JSON.stringify(payload),
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            cache: false,
+            success: function (result) {
+                console.log(result);
+
+                if (result && Array.isArray(result.message) && result.message.length > 0) {
+                    var tbodyHTML = "";
+                    $("#tbtbody").empty();
+
+                    for (var i = 0; i < result.message.length; ++i) {
+                        var item = result.message[i];
+
+                        tbodyHTML += "<tr>" +
+                            "<td>" + (i + 1) + "</td>" +
+                            "<td>" + (item.ZoneName || '') + "</td>" +
+                            "<td>" + (item.PersonName || '') + "</td>" +
+                            "<td>" + (item.LanguageName || '') + "</td>" +
+                            "<td>" + (item.DesignationName || '') + "</td>" +
+                            "<td>" + (item.Contact || '') + "</td>" +
+                            
+                            "<td>" +
+                            "<a href='javascript:;' onclick='OnEditChoirInChargeItem(\"" + encodeURIComponent(item.Id || '') + "\")'>" +
+                            "<i class='fa fa-edit' style='color: #1f68b5;'></i></a> | " +
+                            "<i class='fa fa-trash' style='color: red;' onclick='OnDeleteParishFinance(\"" + encodeURIComponent(item.Id || '') + "\");'></i>" +
+                            "</td>" +
+                            "</tr>";
+                    }
+
+                    $("#tbtbody").html(tbodyHTML);
+                    GetTablePagging();
+                } else {
+                    $("#tbtbody").empty(); // ✅ Ensure empty table if no data found
+                    console.warn("No data available.");
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                console.error("AJAX error:", thrownError);
+                alert("Error: " + thrownError);
+            }
+        });
+    }
+
+    function OnEditChoirInChargeItem(Id) {
+        var A = $("#ddChruchName").val();
+        if (Id) {
+            var url = '/PSP/CreateLiturgyandLectorsInCharges?Id=' + encodeURIComponent(Id) + "&churchName=" + A;
+            window.location.href = url;
+        } else {
+            alert('Id  is missing.');
+        }
+    }
+    function OnDeleteParishFinance(Id) {
+        if (!confirm('Are you sure you want to delete this Record?')) return;
+
+        $.ajax({
+            url: '@Url.Action("DeleteLiturgyandLectorsInCharges", "PSP")',
+            type: 'POST',
+            data: { id: Id },
+            success: function (response) {
+                console.log(response)
+                alert(response.message || "Record deleted successfully.");
+                location.reload(); // Refresh the page or update the UI dynamically
+            },
+            error: function () {
+                alert("Failed to delete the zone.");
+            }
+        });
+    }
+</script>
+

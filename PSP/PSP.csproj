@@ -1,0 +1,2039 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.props" Condition="Exists('..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.props')" />
+  <Import Project="..\packages\Microsoft.DiaSymReader.Native.1.7.0\build\Microsoft.DiaSymReader.Native.props" Condition="Exists('..\packages\Microsoft.DiaSymReader.Native.1.7.0\build\Microsoft.DiaSymReader.Native.props')" />
+  <Import Project="..\packages\Microsoft.AspNetCore.Razor.Design.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Razor.Design.props" Condition="Exists('..\packages\Microsoft.AspNetCore.Razor.Design.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Razor.Design.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.4.2.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.4.2.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8EFF2B2C-A615-49A8-AAE1-900DD3DAB830}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PSP</RootNamespace>
+    <AssemblyName>PSP</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.4\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Antiforgery, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Antiforgery.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Antiforgery.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.1.0.0\lib\net451\Microsoft.AspNetCore.Authentication.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Cookies, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Cookies.1.0.0\lib\net451\Microsoft.AspNetCore.Authentication.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Core.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authorization, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authorization.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authorization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authorization.Policy, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authorization.Policy.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authorization.Policy.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cors, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Cors.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cryptography.Internal, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Cryptography.Internal.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Cryptography.Internal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.DataProtection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.DataProtection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Diagnostics.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Diagnostics.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Diagnostics.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Html.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Html.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Html.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Extensions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Extensions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.JsonPatch, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.JsonPatch.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.JsonPatch.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Localization, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Localization.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.ApiExplorer, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.ApiExplorer.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.ApiExplorer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Core.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Cors, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Cors.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.DataAnnotations, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.DataAnnotations.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.DataAnnotations.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Formatters.Json, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Formatters.Json.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Formatters.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Localization, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Localization.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Razor, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Razor.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Razor.Extensions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\lib\net46\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.RazorPages, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.RazorPages.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.RazorPages.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.TagHelpers, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.TagHelpers.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.TagHelpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.ViewFeatures, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Mvc.ViewFeatures.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Mvc.ViewFeatures.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Razor, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Razor.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Razor.Language, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Razor.Language.2.2.0\lib\net46\Microsoft.AspNetCore.Razor.Language.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Razor.Runtime, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Razor.Runtime.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Razor.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.ResponseCaching.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.ResponseCaching.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.ResponseCaching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Routing, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Routing.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Routing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Routing.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Routing.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Routing.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.WebUtilities, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.WebUtilities.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.WebUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis, Version=2.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeAnalysis.Common.2.8.0\lib\netstandard1.3\Microsoft.CodeAnalysis.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp, Version=2.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeAnalysis.CSharp.2.8.0\lib\netstandard1.3\Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.Razor, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeAnalysis.Razor.2.2.0\lib\net46\Microsoft.CodeAnalysis.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\lib\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.DotNet.PlatformAbstractions, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.DotNet.PlatformAbstractions.2.1.0\lib\net45\Microsoft.DotNet.PlatformAbstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Memory, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Memory.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Caching.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.2.2.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyModel, Version=2.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyModel.2.1.0\lib\net451\Microsoft.Extensions.DependencyModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Composite, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Composite.2.2.0\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Composite.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileSystemGlobbing, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileSystemGlobbing.2.2.0\lib\netstandard2.0\Microsoft.Extensions.FileSystemGlobbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Hosting.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Localization, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Localization.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Localization.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Localization.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Localization.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.ObjectPool, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.ObjectPool.2.2.0\lib\netstandard2.0\Microsoft.Extensions.ObjectPool.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.WebEncoders, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.WebEncoders.2.2.0\lib\netstandard2.0\Microsoft.Extensions.WebEncoders.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Net.Http.Headers, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Net.Http.Headers.2.2.0\lib\netstandard2.0\Microsoft.Net.Http.Headers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.2\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.2\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.4.2.2\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.2.2\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.4.2.2\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.2.2\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.4.2.2\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Registry.4.5.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.1\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.1.7.3\lib\net461\Rotativa.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa.AspNetCore, Version=1.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.AspNetCore.1.4.0\lib\netstandard2.0\Rotativa.AspNetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa.NetCore, Version=1.0.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.NetCore.1.0.4\lib\net451\Rotativa.NetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.AppContext, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.AppContext.4.3.0\lib\net463\System.AppContext.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.0\lib\netstandard2.0\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=1.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.1.3.1\lib\portable-net45+win8+wp8+wpa81\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.4.5.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Console, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Console.4.3.0\lib\net46\System.Console.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.4.5.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.FileVersionInfo, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.FileVersionInfo.4.3.0\lib\net46\System.Diagnostics.FileVersionInfo.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.StackTrace, Version=4.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.StackTrace.4.3.0\lib\net46\System.Diagnostics.StackTrace.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.4.3.0\lib\net46\System.IO.FileSystem.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.4.3.0\lib\net463\System.Linq.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq.Expressions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.Expressions.4.3.0\lib\net463\System.Linq.Expressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.1\lib\netstandard2.0\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.4.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Reflection.4.3.0\lib\net462\System.Reflection.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Metadata, Version=1.4.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Reflection.Metadata.1.4.2\lib\portable-net45+win8\System.Reflection.Metadata.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.1\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Extensions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.Extensions.4.3.0\lib\net462\System.Runtime.Extensions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.4.3.0\lib\net463\System.Runtime.InteropServices.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.4.5.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.0\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.0\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.4.5.0\lib\net461\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Permissions.4.5.0\lib\net461\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.4.5.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.Encoding.CodePages, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encoding.CodePages.4.3.0\lib\net46\System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.5.0\lib\netstandard2.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.1\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Thread, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Thread.4.3.0\lib\net46\System.Threading.Thread.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.3.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml.ReaderWriter, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.ReaderWriter.4.3.0\lib\net46\System.Xml.ReaderWriter.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.XmlDocument, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.XmlDocument.4.3.0\lib\net46\System.Xml.XmlDocument.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.XPath, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.XPath.4.3.0\lib\net46\System.Xml.XPath.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.XPath.XDocument, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.XPath.XDocument.4.3.0\lib\net46\System.Xml.XPath.XDocument.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="BusinessLogic\Chruch\BaptismBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\BetrothalBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\BillingBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\BurialBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\CongregationBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\CredentialBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\DashBoardPages.cs" />
+    <Compile Include="BusinessLogic\Chruch\LoginBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\ConfirmationBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\MarriageBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\FamilyBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\CommunityBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\HolyCommunionBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\MassbookingBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\MastersBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\ParishBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\ReportBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\RoleModulePermission.cs" />
+    <Compile Include="BusinessLogic\Chruch\SettingBl.cs" />
+    <Compile Include="BusinessLogic\Chruch\SubscriptionBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\VillageBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\VillageChapelBL.cs" />
+    <Compile Include="BusinessLogic\Chruch\VocationBL.cs" />
+    <Compile Include="Controllers\ReportController .cs" />
+    <Compile Include="Controllers\DonarController.cs" />
+    <Compile Include="Controllers\LoginCredentialController.cs" />
+    <Compile Include="Controllers\MassBookingControlller.cs" />
+    <Compile Include="Controllers\PSPBaptismController.cs" />
+    <Compile Include="Controllers\PSPBetrothalController.cs" />
+    <Compile Include="Controllers\PSPBurialController.cs" />
+    <Compile Include="Controllers\PSPCommunityController.cs" />
+    <Compile Include="Controllers\PSPConfirmationController.cs" />
+    <Compile Include="Controllers\PSPCongregationController.cs" />
+    <Compile Include="Controllers\PSPController.cs" />
+    <Compile Include="Controllers\PSPFamilyController.cs" />
+    <Compile Include="Controllers\PSPHolyCommunionController.cs" />
+    <Compile Include="Controllers\PSPMarriageController.cs" />
+    <Compile Include="Controllers\PSPParishController.cs" />
+    <Compile Include="Controllers\PSPSubscriptionController.cs" />
+    <Compile Include="Controllers\PSPVillageChapelController.cs" />
+    <Compile Include="Controllers\PSPVillageController.cs" />
+    <Compile Include="Controllers\PSPVocationController.cs" />
+    <Compile Include="Controllers\RolePermissionsController.cs" />
+    <Compile Include="Controllers\SettingController.cs" />
+    <Compile Include="DAL\DataAccessLayer.cs" />
+    <Compile Include="DataBaseLogic\Chruch\ChruchServiceDBO.cs" />
+    <Compile Include="DataBaseLogic\ServiceDBO.cs" />
+    <Compile Include="ErrorLogException.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\Baptism.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BaptismRecord.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Betrothal.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Billing.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BillingYear.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Burial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Chruch\Baptism\AddBaptismfamilyNumberModel.cs" />
+    <Compile Include="Models\Chruch\Baptism\AddBaptismViewModel.cs" />
+    <Compile Include="Models\Chruch\Baptism\BaptismRecord.cs" />
+    <Compile Include="Models\Chruch\Baptism\RegistrationNo.cs" />
+    <Compile Include="Models\Chruch\Baptism\ViewBaptismModel.cs" />
+    <Compile Include="Models\Chruch\Baptism\ViewCertificatesModel.cs" />
+    <Compile Include="Models\Chruch\Betrothal\AddBetrothalModel.cs" />
+    <Compile Include="Models\Chruch\Betrothal\ViewBetrothalModel.cs" />
+    <Compile Include="Models\Chruch\Billing\ViewYearModel.cs" />
+    <Compile Include="Models\Chruch\Burial\AddBurialViewModel.cs" />
+    <Compile Include="Models\Chruch\Burial\ViewBurialModel.cs" />
+    <Compile Include="Models\Chruch\Community\AddComunityViewModel.cs" />
+    <Compile Include="Models\Chruch\Community\ViewCommunityModel.cs" />
+    <Compile Include="Models\Chruch\Confirmation\ConfirmationModel.cs" />
+    <Compile Include="Models\Chruch\Congregation\CongregationModule.cs" />
+    <Compile Include="Models\Chruch\Dashboard1.cs" />
+    <Compile Include="Models\Chruch\Family\AddFamilyHeadViewModel.cs" />
+    <Compile Include="Models\Chruch\Family\AddFamilyViewModel.cs" />
+    <Compile Include="Models\Chruch\Family\HeadFamilyModel.cs" />
+    <Compile Include="Models\Chruch\Family\ViewFamilyDetailsModel.cs" />
+    <Compile Include="Models\Chruch\HolyCommunion\AddHolyCommunionViewModel.cs" />
+    <Compile Include="Models\Chruch\HolyCommunion\FHCModel.cs" />
+    <Compile Include="Models\Chruch\HolyCommunion\ViewHolyCommunionViewModel.cs" />
+    <Compile Include="Models\Chruch\Marriage\MarriageFormModel.cs" />
+    <Compile Include="Models\Chruch\Marriage\ViewMarriageModule.cs" />
+    <Compile Include="Models\Chruch\MassBooking\MassBooking.cs" />
+    <Compile Include="Models\Chruch\Parish\AddParishViewModel.cs" />
+    <Compile Include="Models\Chruch\Parish\ViewParish.cs" />
+    <Compile Include="Models\Chruch\ReportFilterModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\Billing.cs" />
+    <Compile Include="Models\Chruch\Subscription\DetailsBilling.cs" />
+    <Compile Include="Models\Chruch\Subscription\FeeHeadingModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\FeeHeadingViewModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\FeeModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\GetFeeModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\UpdateAmountModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\ViewFeeDetailsModel.cs" />
+    <Compile Include="Models\Chruch\Subscription\ViewFeeHeading.cs" />
+    <Compile Include="Models\Chruch\VillageChapel\AddVillage.cs" />
+    <Compile Include="Models\Chruch\Village\VillageModule.cs" />
+    <Compile Include="Models\Chruch\Vocation\VocationModel.cs" />
+    <Compile Include="Models\Community.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Confirmation.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Congregation.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteBaptismByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteBetrothalByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteBurialByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteCommunityByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteConfirmationByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteCongregationByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteFamilyByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteHeadOfFamilyByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteHolyCommunionByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteMarriageByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteVillageByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteVillageChapelsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeleteVocationByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DetailsBilling.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Family.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FamilyMember.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fee.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FeeHeading.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FHC.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FHCReport.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetAllBaptismRecords_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetAllFamilyRecords_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBaptismDetailsByIDNew_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBaptismDetailsByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBaptismDetailsByNo_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBaptismRecordByRegBaptismNo_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBetrothalDetailsByBBaptismName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBetrothalDetailsByBGBaptismName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBetrothalDetailsById_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBillingYears_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBillReportView_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBurialDetailsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBurialDetailsByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetBurialDetailsByNo_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCertificateDetails_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCommunityByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCommunityDetailsByDesignation_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetConfirmationDetailsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetConfirmationDetailsByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCongregationByCommunity_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCongregationById_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCongregationByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCredentialDetailsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCredentialDetailsByMember_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetCredentialDetailsByStatus_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFamilyDetailsByChurch_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFamilyDetailsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFamilyDetailsByRegNumber_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFeeDetailsByFamilyNumber_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFeeHeadingDetails_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetFHCDataByRegistrationNumber_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetHeadOfFamilyByEthnicity_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetHOFDetailsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetHOFDetailsByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetHolyCommunionDetails_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetHolyDetailsById_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMarriageDetailsByBrideGroomName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMarriageDetailsByBrideName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMarriageDetailsById_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMarriageDetailsByRegNo_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetMarriageDetails_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetParishDetailsByAddress_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetParishDetailsByContact_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetParishDetailsByEmailId_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetParishDetailsByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetPermissionByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetPermissionByModules_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetPSPVillageByIDNO_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetPSPVillageByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetPSPVillageByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetTopFeeHeadings_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVillageByID_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVillageByVillageChapels_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVillageByVillageName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVillageByVillageYear_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVocationByCongregation_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVocationByDiocese_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVocationByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GetVocationDetailsById_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GeyHolyDetailsByName_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HeadFamilyDeatil.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HeadOfFamily.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HolyCommunion.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\Login.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoginCredential.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\Chruch\Marriage\AddMarriageView.cs" />
+    <Compile Include="Models\Marriage.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MarriageRecord.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MarriageReport.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MassBooking.cs" />
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Parish.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Permission.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Role.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RoleModulePermission.cs" />
+    <Compile Include="Models\RolePermission.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RolePermission1.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RolePermissionModel.cs" />
+    <Compile Include="Models\Setting.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Settingid_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SettingsModel.cs" />
+    <Compile Include="Models\SettingUserRole_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ValidateUser_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViewCredentail.cs" />
+    <Compile Include="Models\ViewSettingModel.cs" />
+    <Compile Include="Models\Village.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VillageChapel.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Vocation.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+    <Content Include="assets2\css\Aresponsive.css" />
+    <Content Include="assets2\css\bootstrap.css" />
+    <Content Include="assets2\css\fontawesome.css" />
+    <Content Include="assets2\css\fonts.css" />
+    <Content Include="assets2\css\style.css" />
+    <Content Include="assets2\fonts\MontserratAlternates-Black.svg" />
+    <Content Include="assets2\fonts\MontserratAlternates-Bold.svg" />
+    <Content Include="assets2\fonts\MontserratAlternates-ExtraBold.svg" />
+    <Content Include="assets2\fonts\MontserratAlternates-Medium.svg" />
+    <Content Include="assets2\fonts\MontserratAlternates-Regular.svg" />
+    <Content Include="assets2\fonts\MontserratAlternates-SemiBold.svg" />
+    <Content Include="assets2\fonts\OpenSans-Bold.svg" />
+    <Content Include="assets2\fonts\OpenSans-ExtraBold.svg" />
+    <Content Include="assets2\fonts\OpenSans-Medium.svg" />
+    <Content Include="assets2\fonts\OpenSans-Regular.svg" />
+    <Content Include="assets2\fonts\OpenSans-SemiBold.svg" />
+    <Content Include="assets2\imgs\Admincss\bootstrap.css" />
+    <Content Include="assets2\imgs\Admincss\fontawesome.css" />
+    <Content Include="assets2\imgs\Admincss\fonts.css" />
+    <Content Include="assets2\imgs\Admincss\responsive.css" />
+    <Content Include="assets2\imgs\Admincss\style.css" />
+    <Content Include="assets2\imgs\archive_icon.png" />
+    <Content Include="assets2\imgs\archive_icon1.png" />
+    <Content Include="assets2\imgs\calendar_icon.png" />
+    <Content Include="assets2\imgs\calendar_icon1.png" />
+    <Content Include="assets2\imgs\chart.png" />
+    <Content Include="assets2\imgs\chart_imgs.png" />
+    <Content Include="assets2\imgs\chart_imgs1.png" />
+    <Content Include="assets2\imgs\chart_imgs2.png" />
+    <Content Include="assets2\imgs\chart_imgs22.png" />
+    <Content Include="assets2\imgs\chat.png" />
+    <Content Include="assets2\imgs\church.png" />
+    <Content Include="assets2\imgs\contacts_icon.png" />
+    <Content Include="assets2\imgs\contacts_icon1.png" />
+    <Content Include="assets2\imgs\history_icon.png" />
+    <Content Include="assets2\imgs\history_icon1.png" />
+    <Content Include="assets2\imgs\message_icon.png" />
+    <Content Include="assets2\imgs\message_icon1.png" />
+    <Content Include="assets2\imgs\ST_JTEC_logo.jpg" />
+    <Content Include="assets2\js\bootstrap.js" />
+    <Content Include="assets2\js\custom.js" />
+    <Content Include="assets2\js\jquery-3.6.0.js" />
+    <Content Include="assets\css\bootstrap.css" />
+    <Content Include="assets\css\fontawesome.css" />
+    <Content Include="assets\css\fonts.css" />
+    <Content Include="assets\css\responsive.css" />
+    <Content Include="assets\css\style copy.css" />
+    <Content Include="assets\css\style.css" />
+    <Content Include="assets\fonts\MontserratAlternates-Black.svg" />
+    <Content Include="assets\fonts\MontserratAlternates-Bold.svg" />
+    <Content Include="assets\fonts\MontserratAlternates-ExtraBold.svg" />
+    <Content Include="assets\fonts\MontserratAlternates-Medium.svg" />
+    <Content Include="assets\fonts\MontserratAlternates-Regular.svg" />
+    <Content Include="assets\fonts\MontserratAlternates-SemiBold.svg" />
+    <Content Include="assets\fonts\OpenSans-Bold.svg" />
+    <Content Include="assets\fonts\OpenSans-ExtraBold.svg" />
+    <Content Include="assets\fonts\OpenSans-Medium.svg" />
+    <Content Include="assets\fonts\OpenSans-Regular.svg" />
+    <Content Include="assets\fonts\OpenSans-SemiBold.svg" />
+    <Content Include="assets\imgs\archive_icon.png" />
+    <Content Include="assets\imgs\archive_icon1.png" />
+    <Content Include="assets\imgs\calendar_icon.png" />
+    <Content Include="assets\imgs\calendar_icon1.png" />
+    <Content Include="assets\imgs\chart.png" />
+    <Content Include="assets\imgs\chart_imgs.png" />
+    <Content Include="assets\imgs\chart_imgs1.png" />
+    <Content Include="assets\imgs\chart_imgs2.png" />
+    <Content Include="assets\imgs\chart_imgs22.png" />
+    <Content Include="assets\imgs\chat.png" />
+    <Content Include="assets\imgs\church.png" />
+    <Content Include="assets\imgs\contacts_icon.png" />
+    <Content Include="assets\imgs\contacts_icon1.png" />
+    <Content Include="assets\imgs\history_icon.png" />
+    <Content Include="assets\imgs\history_icon1.png" />
+    <Content Include="assets\imgs\icon1-1.svg" />
+    <Content Include="assets\imgs\icon1-2.svg" />
+    <Content Include="assets\imgs\icon2-1.svg" />
+    <Content Include="assets\imgs\icon2-2.svg" />
+    <Content Include="assets\imgs\icon3-1.svg" />
+    <Content Include="assets\imgs\icon3-10.svg" />
+    <Content Include="assets\imgs\icon3-2.svg" />
+    <Content Include="assets\imgs\icon3-3.svg" />
+    <Content Include="assets\imgs\icon3-4.svg" />
+    <Content Include="assets\imgs\icon3-5.svg" />
+    <Content Include="assets\imgs\icon3-6.svg" />
+    <Content Include="assets\imgs\icon3-7.svg" />
+    <Content Include="assets\imgs\icon3-8.svg" />
+    <Content Include="assets\imgs\icon3-9.svg" />
+    <Content Include="assets\imgs\main_icon.svg" />
+    <Content Include="assets\imgs\message_icon.png" />
+    <Content Include="assets\imgs\message_icon1.png" />
+    <Content Include="assets\imgs\ST_JTEC_logo.jpg" />
+    <Content Include="assets\js\bootstrap.js" />
+    <Content Include="assets\js\bootstrap.min.js" />
+    <Content Include="assets\js\custom.js" />
+    <Content Include="assets\js\jquery-3.6.0.js" />
+    <Content Include="assets\js\jquery.min.js" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\DatePicker2\css\flora.datepick.css" />
+    <Content Include="Content\DatePicker2\css\humanity.datepick.css" />
+    <Content Include="Content\DatePicker2\css\jquery.datepick.css" />
+    <Content Include="Content\DatePicker2\css\redmond.datepick.css" />
+    <Content Include="Content\DatePicker2\css\smoothness.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-black-tie.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-blitzer.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-cupertino.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-dark-hive.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-dot-luv.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-eggplant.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-excite-bike.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-flick.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-hot-sneaks.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-humanity.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-le-frog.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-mint-choc.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-overcast.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-pepper-grinder.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-redmond.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-smoothness.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-south-street.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-start.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-sunny.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-swanky-purse.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-trontastic.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-ui-darkness.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-ui-lightness.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui-vader.datepick.css" />
+    <Content Include="Content\DatePicker2\css\ui.datepick.css" />
+    <Content Include="Content\DatePicker2\img\calendar-blue.gif" />
+    <Content Include="Content\DatePicker2\img\calendar-green.gif" />
+    <Content Include="Content\DatePicker2\img\calendar.gif" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-af.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-am.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ar-DZ.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ar-EG.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ar.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-az.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-bg.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-bs.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ca.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-cs.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-da.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-de-CH.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-de.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-el.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-en-AU.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-en-GB.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-en-NZ.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-eo.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-es-AR.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-es-PE.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-es.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-et.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-eu.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-fa.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-fi.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-fo.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-fr-CH.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-fr.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-gl.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-gu.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-he.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-hi-IN.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-hi.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-hr.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-hu.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-hy.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-id.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-is.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-it.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ja.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ka.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-km.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ko.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-lt.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-lv.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-me-ME.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-me.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-mk.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ml.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ms.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-mt.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-nl-BE.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-nl.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-no.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-pl.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-pt-BR.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-pt.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-rm.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ro.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ru.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-sk.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-sl.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-sq.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-sr-SR.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-sr.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-sv.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ta.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-th.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-tr.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-tt.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-uk.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-ur.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-vi.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-zh-CN.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-zh-HK.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick-zh-TW.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.ext.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.ext.min.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.lang.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.lang.min.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.min.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.validation.js" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.validation.min.js" />
+    <Content Include="Content\DatePicker2\js\jquery.plugin.js" />
+    <Content Include="Content\DatePicker2\js\jquery.plugin.min.js" />
+    <Content Include="Content\DatePicker\datepicker.css" />
+    <Content Include="Content\DatePicker\jquery1.6.min.js" />
+    <Content Include="Content\DatePicker\jquery1.8-ui.css" />
+    <Content Include="Content\DatePicker\jqueryui1.8jquery-ui.min.js" />
+    <Content Include="Content\DropDownSelect2\dist\css\select2.css" />
+    <Content Include="Content\DropDownSelect2\dist\css\select2.min.css" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\af.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ar.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\az.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\bg.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\bs.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ca.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\cs.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\da.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\de.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\dsb.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\el.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\en.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\es.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\et.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\eu.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\fa.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\fi.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\fr.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\gl.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\he.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\hi.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\hr.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\hsb.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\hu.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\hy.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\id.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\is.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\it.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ja.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\km.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ko.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\lt.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\lv.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\mk.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ms.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\nb.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\nl.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\pl.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ps.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\pt-BR.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\pt.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ro.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\ru.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\sk.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\sl.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\sr-Cyrl.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\sr.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\sv.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\th.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\tr.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\uk.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\vi.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\zh-CN.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\i18n\zh-TW.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\select2.full.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\select2.full.min.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\select2.js" />
+    <Content Include="Content\DropDownSelect2\dist\js\select2.min.js" />
+    <Content Include="Content\DropDownSelect2\jquery-3.2.1.min.js" />
+    <Content Include="css\Flaticon.woff2" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="img\icons\Chart.png" />
+    <Content Include="js\BaptismPreCertificates.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\MarriagePreCertificates.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\MassBooking.js" />
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="Rotativa\help-wkhtmltoimage.txt" />
+    <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Rotativa\wkhtmltoimage.exe" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="assets2\.vs\assets\v17\.wsuo" />
+    <Content Include="assets2\.vs\assets\v17\DocumentLayout.backup.json" />
+    <Content Include="assets2\.vs\assets\v17\DocumentLayout.json" />
+    <Content Include="assets2\.vs\slnx.sqlite" />
+    <Content Include="assets2\.vs\VSWorkspaceState.json" />
+    <Content Include="assets2\fonts\fa-brands-400.ttf" />
+    <Content Include="assets2\fonts\fa-brands-400.woff2" />
+    <Content Include="assets2\fonts\fa-duotone-900.ttf" />
+    <Content Include="assets2\fonts\fa-duotone-900.woff2" />
+    <Content Include="assets2\fonts\fa-light-300.ttf" />
+    <Content Include="assets2\fonts\fa-light-300.woff2" />
+    <Content Include="assets2\fonts\fa-regular-400.ttf" />
+    <Content Include="assets2\fonts\fa-regular-400.woff2" />
+    <Content Include="assets2\fonts\fa-solid-900.ttf" />
+    <Content Include="assets2\fonts\fa-solid-900.woff2" />
+    <Content Include="assets2\fonts\fa-thin-100.ttf" />
+    <Content Include="assets2\fonts\fa-thin-100.woff2" />
+    <Content Include="assets2\fonts\fa-v4compatibility.ttf" />
+    <Content Include="assets2\fonts\fa-v4compatibility.woff2" />
+    <Content Include="assets2\fonts\MontserratAlternates-Black.eot" />
+    <Content Include="assets2\fonts\MontserratAlternates-Black.ttf" />
+    <Content Include="assets2\fonts\MontserratAlternates-Black.woff" />
+    <Content Include="assets2\fonts\MontserratAlternates-Black.woff2" />
+    <Content Include="assets2\fonts\MontserratAlternates-Bold.eot" />
+    <Content Include="assets2\fonts\MontserratAlternates-Bold.ttf" />
+    <Content Include="assets2\fonts\MontserratAlternates-Bold.woff" />
+    <Content Include="assets2\fonts\MontserratAlternates-Bold.woff2" />
+    <Content Include="assets2\fonts\MontserratAlternates-ExtraBold.eot" />
+    <Content Include="assets2\fonts\MontserratAlternates-ExtraBold.ttf" />
+    <Content Include="assets2\fonts\MontserratAlternates-ExtraBold.woff" />
+    <Content Include="assets2\fonts\MontserratAlternates-ExtraBold.woff2" />
+    <Content Include="assets2\fonts\MontserratAlternates-Medium.eot" />
+    <Content Include="assets2\fonts\MontserratAlternates-Medium.ttf" />
+    <Content Include="assets2\fonts\MontserratAlternates-Medium.woff" />
+    <Content Include="assets2\fonts\MontserratAlternates-Medium.woff2" />
+    <Content Include="assets2\fonts\MontserratAlternates-Regular.eot" />
+    <Content Include="assets2\fonts\MontserratAlternates-Regular.ttf" />
+    <Content Include="assets2\fonts\MontserratAlternates-Regular.woff" />
+    <Content Include="assets2\fonts\MontserratAlternates-Regular.woff2" />
+    <Content Include="assets2\fonts\MontserratAlternates-SemiBold.eot" />
+    <Content Include="assets2\fonts\MontserratAlternates-SemiBold.ttf" />
+    <Content Include="assets2\fonts\MontserratAlternates-SemiBold.woff" />
+    <Content Include="assets2\fonts\MontserratAlternates-SemiBold.woff2" />
+    <Content Include="assets2\fonts\OpenSans-Bold.eot" />
+    <Content Include="assets2\fonts\OpenSans-Bold.ttf" />
+    <Content Include="assets2\fonts\OpenSans-Bold.woff" />
+    <Content Include="assets2\fonts\OpenSans-Bold.woff2" />
+    <Content Include="assets2\fonts\OpenSans-ExtraBold.eot" />
+    <Content Include="assets2\fonts\OpenSans-ExtraBold.ttf" />
+    <Content Include="assets2\fonts\OpenSans-ExtraBold.woff" />
+    <Content Include="assets2\fonts\OpenSans-ExtraBold.woff2" />
+    <Content Include="assets2\fonts\OpenSans-Medium.eot" />
+    <Content Include="assets2\fonts\OpenSans-Medium.ttf" />
+    <Content Include="assets2\fonts\OpenSans-Medium.woff" />
+    <Content Include="assets2\fonts\OpenSans-Medium.woff2" />
+    <Content Include="assets2\fonts\OpenSans-Regular.eot" />
+    <Content Include="assets2\fonts\OpenSans-Regular.ttf" />
+    <Content Include="assets2\fonts\OpenSans-Regular.woff" />
+    <Content Include="assets2\fonts\OpenSans-Regular.woff2" />
+    <Content Include="assets2\fonts\OpenSans-SemiBold.eot" />
+    <Content Include="assets2\fonts\OpenSans-SemiBold.ttf" />
+    <Content Include="assets2\fonts\OpenSans-SemiBold.woff" />
+    <Content Include="assets2\fonts\OpenSans-SemiBold.woff2" />
+    <Content Include="assets2\imgs\ecclesia_church.webp" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.ext.min.map" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.lang.min.map" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.min.map" />
+    <Content Include="Content\DatePicker2\js\jquery.datepick.validation.min.map" />
+    <Content Include="Content\DatePicker2\js\jquery.plugin.min.map" />
+    <Content Include="assets\fonts\fa-brands-400.ttf" />
+    <Content Include="assets\fonts\fa-brands-400.woff2" />
+    <Content Include="assets\fonts\fa-duotone-900.ttf" />
+    <Content Include="assets\fonts\fa-duotone-900.woff2" />
+    <Content Include="assets\fonts\fa-light-300.ttf" />
+    <Content Include="assets\fonts\fa-light-300.woff2" />
+    <Content Include="assets\fonts\fa-regular-400.ttf" />
+    <Content Include="assets\fonts\fa-regular-400.woff2" />
+    <Content Include="assets\fonts\fa-solid-900.ttf" />
+    <Content Include="assets\fonts\fa-solid-900.woff2" />
+    <Content Include="assets\fonts\fa-thin-100.ttf" />
+    <Content Include="assets\fonts\fa-thin-100.woff2" />
+    <Content Include="assets\fonts\fa-v4compatibility.ttf" />
+    <Content Include="assets\fonts\fa-v4compatibility.woff2" />
+    <Content Include="assets\fonts\MontserratAlternates-Black.eot" />
+    <Content Include="assets\fonts\MontserratAlternates-Black.ttf" />
+    <Content Include="assets\fonts\MontserratAlternates-Black.woff" />
+    <Content Include="assets\fonts\MontserratAlternates-Black.woff2" />
+    <Content Include="assets\fonts\MontserratAlternates-Bold.eot" />
+    <Content Include="assets\fonts\MontserratAlternates-Bold.ttf" />
+    <Content Include="assets\fonts\MontserratAlternates-Bold.woff" />
+    <Content Include="assets\fonts\MontserratAlternates-Bold.woff2" />
+    <Content Include="assets\fonts\MontserratAlternates-ExtraBold.eot" />
+    <Content Include="assets\fonts\MontserratAlternates-ExtraBold.ttf" />
+    <Content Include="assets\fonts\MontserratAlternates-ExtraBold.woff" />
+    <Content Include="assets\fonts\MontserratAlternates-ExtraBold.woff2" />
+    <Content Include="assets\fonts\MontserratAlternates-Medium.eot" />
+    <Content Include="assets\fonts\MontserratAlternates-Medium.ttf" />
+    <Content Include="assets\fonts\MontserratAlternates-Medium.woff" />
+    <Content Include="assets\fonts\MontserratAlternates-Medium.woff2" />
+    <Content Include="assets\fonts\MontserratAlternates-Regular.eot" />
+    <Content Include="assets\fonts\MontserratAlternates-Regular.ttf" />
+    <Content Include="assets\fonts\MontserratAlternates-Regular.woff" />
+    <Content Include="assets\fonts\MontserratAlternates-Regular.woff2" />
+    <Content Include="assets\fonts\MontserratAlternates-SemiBold.eot" />
+    <Content Include="assets\fonts\MontserratAlternates-SemiBold.ttf" />
+    <Content Include="assets\fonts\MontserratAlternates-SemiBold.woff" />
+    <Content Include="assets\fonts\MontserratAlternates-SemiBold.woff2" />
+    <Content Include="assets\fonts\OpenSans-Bold.eot" />
+    <Content Include="assets\fonts\OpenSans-Bold.ttf" />
+    <Content Include="assets\fonts\OpenSans-Bold.woff" />
+    <Content Include="assets\fonts\OpenSans-Bold.woff2" />
+    <Content Include="assets\fonts\OpenSans-ExtraBold.eot" />
+    <Content Include="assets\fonts\OpenSans-ExtraBold.ttf" />
+    <Content Include="assets\fonts\OpenSans-ExtraBold.woff" />
+    <Content Include="assets\fonts\OpenSans-ExtraBold.woff2" />
+    <Content Include="assets\fonts\OpenSans-Medium.eot" />
+    <Content Include="assets\fonts\OpenSans-Medium.ttf" />
+    <Content Include="assets\fonts\OpenSans-Medium.woff" />
+    <Content Include="assets\fonts\OpenSans-Medium.woff2" />
+    <Content Include="assets\fonts\OpenSans-Regular.eot" />
+    <Content Include="assets\fonts\OpenSans-Regular.ttf" />
+    <Content Include="assets\fonts\OpenSans-Regular.woff" />
+    <Content Include="assets\fonts\OpenSans-Regular.woff2" />
+    <Content Include="assets\fonts\OpenSans-SemiBold.eot" />
+    <Content Include="assets\fonts\OpenSans-SemiBold.ttf" />
+    <Content Include="assets\fonts\OpenSans-SemiBold.woff" />
+    <Content Include="assets\fonts\OpenSans-SemiBold.woff2" />
+    <Content Include="assets\imgs\ecclesia_church.webp" />
+    <Compile Include="Models\MastersModel.cs" />
+    <Content Include="App_Browsers\qt.browser" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <None Include="Views\Baptism\AddBaptismm.cshtml" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.matchmedia.addListener.js" />
+    <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Views\PSPSubscription\SubscriptionView.cshtml" />
+    <Content Include="Views\MassBooking\ViewMassBooking.cshtml" />
+    <Content Include="Views\MassBooking\AddMassBooking.cshtml" />
+    <Content Include="Views\MassBooking\ViewReceipt.cshtml" />
+    <Content Include="Views\Donar\RegistrationPage.cshtml" />
+    <Content Include="Views\Donar\ViewDonar.cshtml" />
+    <Content Include="Views\Donar\DonarReceipt.cshtml" />
+    <Content Include="Views\RolePermissions\Index.cshtml" />
+    <Content Include="Views\LoginCredential\ViewLoginCredential.cshtml" />
+    <Content Include="Views\PSP\BasicChristianCommunitiesZones.cshtml" />
+    <Content Include="Views\PSP\CreateAltarServers.cshtml" />
+    <Content Include="Views\PSP\CreateCatechismClass.cshtml" />
+    <Content Include="Views\PSP\CreateChoirInCharges.cshtml" />
+    <Content Include="Views\PSP\CreateEmployment.cshtml" />
+    <Content Include="Views\PSP\CreateKolpingSociety.cshtml" />
+    <Content Include="Views\PSP\CreateLadiesOfCharity.cshtml" />
+    <Content Include="Views\PSP\CreateLegionOfMaryCuria.cshtml" />
+    <Content Include="Views\PSP\CreateLiturgyandLectorsInCharges.cshtml" />
+    <Content Include="Views\PSP\CreateMatrimonialBureau.cshtml" />
+    <Content Include="Views\PSP\CreateParishClergy.cshtml" />
+    <Content Include="Views\PSP\CreateParishFinance.cshtml" />
+    <Content Include="Views\PSP\CreateParishPastoral.cshtml" />
+    <Content Include="Views\PSP\CreateParishYouth.cshtml" />
+    <Content Include="Views\PSP\CreateSocialization.cshtml" />
+    <Content Include="Views\PSP\CreateStudents.cshtml" />
+    <Content Include="Views\PSP\CreateStVincentDePaulSociety.cshtml" />
+    <Content Include="Views\PSP\Dashboard.cshtml" />
+    <Content Include="Views\PSP\LegionOfMaryCuria.cshtml" />
+    <Content Include="Views\PSP\Login.cshtml" />
+    <Content Include="Views\PSP\ParishClergy.cshtml" />
+    <Content Include="Views\PSP\ShowAltarServers.cshtml" />
+    <Content Include="Views\PSP\ShowCatechismClass.cshtml" />
+    <Content Include="Views\PSP\ShowChoirInCharges.cshtml" />
+    <Content Include="Views\PSP\ShowEmploymentMatrimonialBureau.cshtml" />
+    <Content Include="Views\PSP\ShowKolpingSociety.cshtml" />
+    <Content Include="Views\PSP\ShowLadiesOfCharity.cshtml" />
+    <Content Include="Views\PSP\ShowLegionOfMaryCuria.cshtml" />
+    <Content Include="Views\PSP\ShowLiturgyandLectorsInCharges.cshtml" />
+    <Content Include="Views\PSP\ShowParishYouth.cshtml" />
+    <Content Include="Views\PSP\ShowSocialization.cshtml" />
+    <Content Include="Views\PSP\ShowStVincentDePaulSociety.cshtml" />
+    <Content Include="Views\PSP\ViewParishFinance.cshtml" />
+    <Content Include="Views\PSP\ViewParishPastoral.cshtml" />
+    <Content Include="Views\PSP\ViewZones.cshtml" />
+    <Content Include="Views\PSP\CreateZone.cshtml" />
+    <Content Include="Views\PSP\ShowCatechismStudents.cshtml" />
+    <Content Include="Views\PSPBaptism\ViewPreCertificates.cshtml" />
+    <Content Include="Views\PSPHolyCommunion\ViewPreCertificates.cshtml" />
+    <Content Include="Views\PSPBurial - Copy\AddBurial.cshtml" />
+    <Content Include="Views\PSPBurial - Copy\EditBurial.cshtml" />
+    <Content Include="Views\PSPBurial - Copy\FullViewBurial.cshtml" />
+    <Content Include="Views\PSPBurial - Copy\ViewCertificates.cshtml" />
+    <Content Include="Views\PSPBurial - Copy\ViewDetails.cshtml" />
+    <Content Include="Views\PSPBurial\ViewPreCertificates.cshtml" />
+    <Content Include="Views\PSPFamily\ViewReceipt.cshtml" />
+    <Content Include="Views\Report\ViewDonationReports.cshtml" />
+    <Content Include="Views\Report\ViewBaptismReports.cshtml" />
+    <Content Include="Views\Report\ViewSubscriptionReports.cshtml" />
+    <Content Include="Views\Report\ViewMassBookingReports.cshtml" />
+    <Content Include="Views\Report\ViewMarriageReports.cshtml" />
+    <Content Include="Views\PSPMarriage\ViewPreCertificates.cshtml" />
+    <Content Include="Views\PSPConfirmation\ViewPreCertificates.cshtml" />
+    <Content Include="Views\Report\ViewStatics.cshtml" />
+    <Content Include="Views\PSP\ViewCalendar.cshtml" />
+    <Content Include="Views\PSP\CalendarVisual.cshtml" />
+    <Content Include="Views\PSP\AddHistory.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="css\bootstrap-theme.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap.min1.css" />
+    <Content Include="css\elegant-icons-style.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\font-awesome.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\font-awesome.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\jquery-ui-1.10.4.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\line-icons.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\print.css" />
+    <Content Include="css\style-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\style.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\style1.css" />
+    <Content Include="css\Style2.css" />
+    <Content Include="ErrorLog\ErrorLog.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="favicon.ico" />
+    <Content Include="font-awesome\4.1.0\css\font-awesome.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.1.0\fonts\fontawesome-webfont.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.2.0\css\font-awesome.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.2.0\fonts\fontawesome-webfont.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\ElegantIcons.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\fontawesome-webfont.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="image\pp.jpg" />
+    <Content Include="img\arrow-up.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\bg-1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\bg-2.jpg" />
+    <Content Include="img\border.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\certificate1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\church.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\community.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\customSelect-arrow.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\line-icon-c.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\line-icon-hover.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\line-icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\pp.jpg" />
+    <Content Include="img\icons\search-line-icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\social.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\weather-hover.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\icons\weather.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\left-arrow.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\logo1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\logo2 - Copy.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\logo2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\register.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\reports.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\right-arrow.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\search-icon.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\villages_chapel.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\vocation.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\AddSetting.js" />
+    <Content Include="js\Betrothal\AddBetrothal.js" />
+    <Content Include="js\Betrothal\EditBetrothal.js" />
+    <Content Include="js\Betrothal\FullViewBetrothal.js" />
+    <Content Include="js\bootstrap.bundle.js" />
+    <Content Include="js\ConfirmationCertificates .js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Confirmation.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditConfirmation.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditSetting.js" />
+    <Content Include="js\FullViewCommunity.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditCongregation.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-2.2.4.min.js" />
+    <Content Include="js\LoginCredential\AddCredentail.js" />
+    <Content Include="js\LoginCredential\EditCredential.js" />
+    <Content Include="js\main.js" />
+    <Content Include="js\Parish\AddParish.js" />
+    <Content Include="js\Parish\EditParish.js" />
+    <Content Include="js\Subscription\OnSearchFamilyNumber.js" />
+    <Content Include="js\ViewCertHolyCommunion.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditVocation.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\CongregationJS.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Login.js" />
+    <Content Include="js\VocationJS.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\BurialCertificates.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\BaptismCertificates.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\FullViewVillage.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditVillage.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Family\FullViewFamily.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\FullViewBurial.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\FullViewMarriage .js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\FullViewBaptism.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\VillageChappel.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Village.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\MarriageCertificates.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditMarriage.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Marriage.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditCommunity.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditHolyCommunion.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Community.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\HolyCommunion.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\BurialJS.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\BaptismJS.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\bootstrap-datetimepicker.fr.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\bootstrap-datetimepicker.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\bootstrap.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\bootstrap.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditBurial.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\EditBaptism.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Family\EditFamily.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Family\HeadOfFamily.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\html5shiv.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-1.8.3.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-ui-1.10.4.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-ui-1.9.2.custom.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.nicescroll.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.scrollTo.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\lte-ie7.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\moment.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\scripts.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\ElegantIcons.eot">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\ElegantIcons.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\ElegantIcons.woff">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\fontawesome-webfont.eot">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\fontawesome-webfont.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\fontawesome-webfont.woff">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="fonts\FontAwesome.otf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.1.0\fonts\fontawesome-webfont.eot">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.1.0\fonts\fontawesome-webfont.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.1.0\fonts\fontawesome-webfont.woff">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.2.0\fonts\fontawesome-webfont.eot">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.2.0\fonts\fontawesome-webfont.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font-awesome\4.2.0\fonts\fontawesome-webfont.woff">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Properties\PublishProfiles\PSPPublish.pubxml" />
+    <Content Include="Scripts\jquery-2.2.4.min.js" />
+    <Content Include="Scripts\Jquery.Print.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\_references.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Validation\BaptismValidation.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\PSPBaptism\AddBaptism.cshtml" />
+    <Content Include="Views\PSPBaptism\ViewDetails.cshtml" />
+    <Content Include="Views\PSPBaptism\EditBaptism.cshtml" />
+    <Content Include="Views\PSPBurial\AddBurial.cshtml" />
+    <Content Include="Views\PSPBurial\ViewDetails.cshtml" />
+    <Content Include="Views\PSPBurial\EditBurial.cshtml" />
+    <Content Include="Views\PSPFamily\AddFamily.cshtml" />
+    <Content Include="Views\PSPFamily\ViewFamily.cshtml" />
+    <Content Include="Views\PSPFamily\EditFamily.cshtml" />
+    <Content Include="Views\PSPHolyCommunion\AddHolyCommunion.cshtml" />
+    <Content Include="Views\PSPHolyCommunion\ViewHolyCommunion.cshtml" />
+    <Content Include="Views\PSPHolyCommunion\EditHolyCommunion.cshtml" />
+    <Content Include="Views\PSPCommunity\AddCommunity.cshtml" />
+    <Content Include="Views\PSPCommunity\ViewCommunity.cshtml" />
+    <Content Include="Views\PSPCommunity\EditCommunity.cshtml" />
+    <Content Include="Views\PSPMarriage\AddMarriage.cshtml" />
+    <Content Include="Views\PSPMarriage\ViewMarriage.cshtml" />
+    <Content Include="Views\PSPMarriage\EditMarriage.cshtml" />
+    <Content Include="Views\PSPBurial\ViewCertificates.cshtml" />
+    <Content Include="Views\PSPBaptism\ViewCertificates.cshtml" />
+    <Content Include="Views\PSPMarriage\ViewCertificates.cshtml" />
+    <Content Include="Views\PSPVillage\AddVillage.cshtml" />
+    <Content Include="Views\PSPBaptism\FullViewBaptism.cshtml" />
+    <Content Include="Views\PSPMarriage\FullViewMarriage.cshtml" />
+    <Content Include="Views\PSPBurial\FullViewBurial.cshtml" />
+    <Content Include="Views\PSPFamily\FullViewFamily.cshtml" />
+    <Content Include="Views\PSPVillageChapel\AddNewVillageChapel.cshtml" />
+    <Content Include="Views\PSPVillage\ViewVillage.cshtml" />
+    <Content Include="Views\PSPVillage\EditVillage.cshtml" />
+    <Content Include="Views\PSPVillage\FullViewVillage.cshtml" />
+    <Content Include="Views\PSPVocation\AddVocation.cshtml" />
+    <Content Include="Views\PSPVocation\ViewVocation.cshtml" />
+    <Content Include="Views\PSPVocation\FullViewVocation.cshtml" />
+    <Content Include="Views\PSPVocation\EditVocation.cshtml" />
+    <Content Include="Views\PSPCongregation\AddCongregation.cshtml" />
+    <Content Include="Views\PSPCongregation\ViewCongregation.cshtml" />
+    <Content Include="Views\PSPCongregation\EditCongregation.cshtml" />
+    <Content Include="Views\PSPHolyCommunion\ViewCertificates.cshtml" />
+    <Content Include="Views\PSPHolyCommunion\FullViewHoly.cshtml" />
+    <Content Include="Views\PSPCommunity\FullViewDetails.cshtml" />
+    <Content Include="Views\PSPConfirmation\AddConfirmation.cshtml" />
+    <Content Include="Views\PSPConfirmation\ViewConfirmation.cshtml" />
+    <Content Include="Views\PSPConfirmation\EditConfirmation.cshtml" />
+    <Content Include="Views\PSPConfirmation\ViewCertConfirmation.cshtml" />
+    <Content Include="Views\PSPConfirmation\FullViewConfirmation.cshtml" />
+    <Content Include="Views\Setting\ViewSetting.cshtml" />
+    <Content Include="Views\Setting\AddSetting.cshtml" />
+    <Content Include="Views\LoginCredential\AddLoginCredential.cshtml" />
+    <Content Include="Views\Setting\EditSetting.cshtml" />
+    <Content Include="Views\PSPParish\AddParishDetails.cshtml" />
+    <Content Include="Views\PSPParish\EditParish.cshtml" />
+    <Content Include="Views\LoginCredential\EditCredential.cshtml" />
+    <Content Include="Views\PSPBetrothal\AddBetrothal.cshtml" />
+    <Content Include="Views\PSPBetrothal\ViewBetrothal.cshtml" />
+    <Content Include="Views\PSPBetrothal\EditBetrothal.cshtml" />
+    <Content Include="Views\PSPBetrothal\FullViewBetrothal.cshtml" />
+    <Content Include="Views\PSPSubscription\AddHeading.cshtml" />
+    <Content Include="Views\PSPSubscription\ViewFeeHeading.cshtml" />
+    <Content Include="Views\PSPSubscription\PrintBillReportView.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="assets2\.vs\assets\FileContentIndex\" />
+    <Folder Include="Upload\VillageChapel\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\packages\Microsoft.CodeAnalysis.Analyzers.1.1.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.Analyzers.dll" />
+    <Analyzer Include="..\packages\Microsoft.CodeAnalysis.Analyzers.1.1.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.CSharp.Analyzers.dll" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>61886</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61886/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.4.2.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.4.2.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.AspNetCore.Razor.Design.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Razor.Design.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.AspNetCore.Razor.Design.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Razor.Design.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.DiaSymReader.Native.1.7.0\build\Microsoft.DiaSymReader.Native.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.DiaSymReader.Native.1.7.0\build\Microsoft.DiaSymReader.Native.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.targets'))" />
+  </Target>
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.targets" Condition="Exists('..\packages\Microsoft.AspNetCore.Mvc.Razor.Extensions.2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.Extensions.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

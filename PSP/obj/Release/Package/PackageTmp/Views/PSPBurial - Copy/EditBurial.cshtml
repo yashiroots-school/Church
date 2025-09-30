@@ -1,0 +1,237 @@
+﻿
+@{
+    ViewBag.Title = "EditBurial";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .text-danger {
+        color: red;
+    }
+
+    .error {
+        color: red;
+        font-size: small;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+</style>
+
+<link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+<section class="wrapper">
+    <div class="form-header">
+        <a href="/PSPBurial/ViewDetails" class="btn btn-secondary">Back</a>
+        <button class="btn btn-primary id="btnSubmit">Submit</button>
+        @*<button class="btn btn-primary" onclick="OnUpdateBaptism()" type="submit">Update</button>*@
+    </div>
+    <!--<div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Edit Burial Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-5 pull-right">-->
+    @*<button class="btn btn-warning pull-right"><a href="~/PSPBurial/ViewDetails">View Burial Details</a></button>
+        <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="~/PSPBurial/AddBurial">Add Burial Details</a></button>*@
+    <!--</div>
+    </div>-->
+    <!-- page start-->
+    <div class="row row_bac">
+        <!--content row started-->
+        <div class="col-lg-12">
+            <!--content col12 started-->
+            <div class="col-lg-6">
+                <!--content col6 started-->
+                <div class="form-group">
+
+                    <label class="control-label">Name of Church:</label>
+                    <select class="form-control" id="ddChruchName" disabled="disabled">
+                        <option>St.JOHN THE EVANLIST CHURCH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">No:<samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtNo" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Name:<samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Sex:<samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <select class="form-control" id="txtSex" required>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Age: <samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtAge" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Place of Death: <samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtPOD" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date of Death:<samp class="text-danger">*</samp> </label>
+                    <div class="input-group">
+                        <input type="text" class="form-control datepicker" id="txtDODeath" required>
+                        <span class="input-group-addon">
+                            <span class="fa fa-calendar"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Place of Burial:<samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtPOB" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date of Burial:<samp class="text-danger">*</samp> </label>
+                    <div class="input-group date">
+                        <input type="text" class="form-control datepicker" id="txtDOBurial" required>
+                        <span class="input-group-addon">
+                            <span class="fa fa-calendar"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Partner's Name:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtPartnerName">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Father's Name:<samp class="text-danger">*</samp> </label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtFatherName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Mother's Name: <samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtMotherName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Address : <samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtResidence" required>
+                    </div>
+                </div>
+
+
+            </div><!--content col6 closed-->
+            <!--content col6 started-->
+            <div class="col-lg-6">
+
+                <div class="form-group">
+                    <label class="control-label">Community: <samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtCommunity" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Cemetery:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtCemetery">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Minister: <samp class="text-danger">*</samp></label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtMinister" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Remarks:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtRemarks">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Parish Priest:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtparishPrist">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Profession:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtProfession">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Family NO & Personal No - in Parish Reg:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtfamilyReg">
+                    </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label class="control-label">Parish&Dioceses Of Origin:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtParishOrigin">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Confession:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtConfession">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Holy Communion:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtHolycom">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Anonting Of The Sick:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtSick">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Cause Of Death:</label>
+                    <div class="controls">
+                        <input class="form-control" type="text" id="txtDeath">
+                    </div>
+                </div>
+
+            </div><!--content col6 closed-->
+            <button class="btn btn-success pull-right" id="btnSubmit">Submit</button>
+
+            @*<button class="btn btn-success pull-right" id="btnSubmit"><a data-toggle="tab" href="#add1" onclick="OnUpdateBurial()" class="button_a outsidelink">Update</a></button>*@
+        </div><!--content col12 closed-->
+    </div><!--content row closed-->
+    <!-- page end-->
+</section>
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<script src="~/assets/js/jquery.min.js"></script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>*@
+@*<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>*@
+<script src="~/assets/js/bootstrap.min.js"></script>
+<script src="~/js/EditBurial.js"></script>

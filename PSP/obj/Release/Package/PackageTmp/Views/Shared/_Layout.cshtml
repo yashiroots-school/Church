@@ -1,0 +1,400 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <!-- ✅ Meta Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parish Organization Chart</title>
+
+    <!-- ✅ CSS Files (Stylesheets) -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/fontawesome.css">
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+
+    <!-- ✅ jQuery (MUST be before Bootstrap & Plugins) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- ✅ jQuery Plugins -->
+
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js"></script>
+    <!-- ✅ Bootstrap JS (AFTER jQuery) -->
+    <script src="/assets/js/bootstrap.min.js"></script>
+
+    <!-- ✅ DataTables (AFTER Bootstrap) -->
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+    <style>
+        .navbar-custom {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 5px 10px;
+            border-bottom: 1px solid #ddd;
+            gap: 15px;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+            color: #333;
+        }
+
+            .nav-item:hover {
+                background-color: #e2e6ea;
+            }
+
+            .nav-item.active {
+                background-color: #007bff;
+                color: white;
+            }
+
+        .text-danger {
+            color: red;
+        }
+
+        .error {
+            color: red;
+            font-size: small;
+        }
+
+        .is-invalid {
+            border-color: red;
+        }
+
+        .table-container {
+            margin-bottom: 30px;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .form-heading {
+            margin-bottom: 20px;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+            .form-header .btn {
+                margin-right: 10px;
+            }
+
+        .table-container {
+            border: none;
+        }
+
+        .table {
+            border-collapse: collapse;
+        }
+
+            .table td,
+            .table th {
+                border: none;
+            }
+
+        .form-control {
+            border: 1px solid #ced4da;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.2rem;
+        }
+
+            .form-group label {
+                margin-right: 0.2rem;
+                min-width: 100px;
+                font-size: small;
+            }
+
+            .form-group input {
+                flex: 1;
+            }
+
+        .fixed-width {
+            width: 150px;
+        }
+
+        .centered-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .border-left-only {
+            border-left: 1px solid #ced4da;
+            padding-left: 10px;
+        }
+
+        /* .navbar-custom {
+            display: flex;
+            background-color: #f8f9fa;
+            padding: 2px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2px;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+            .nav-item:hover {
+                background-color: #e2e6ea;
+            }*/
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        .form-container {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+
+
+    <!-- ✅ Custom JavaScript -->
+    <script>
+        function validatePhoneNumber(inputElement) {
+            $(inputElement).on('input', function () {
+                let inputValue = $(this).val();
+                let sanitizedValue = inputValue.replace(/[^0-9+]/g, '');
+
+                if (sanitizedValue.indexOf('+') > 0) {
+                    sanitizedValue = sanitizedValue.replace(/\+/g, '');
+                    if (inputValue.startsWith('+')) {
+                        sanitizedValue = "+" + sanitizedValue;
+                    }
+                }
+
+                if (sanitizedValue.length > 10) {
+                    sanitizedValue = sanitizedValue.substring(0, 10);
+                }
+
+                $(this).val(sanitizedValue);
+            });
+        }
+
+        $(document).ready(function () {
+            $('.Select2').select2({
+                width: '100%'
+            });
+            $(".datepicker").datepicker(
+                {
+                    dateFormat: 'yy/mm/dd'
+                }
+            );
+            $(".datepicker2").datepicker(
+                {
+                    dateFormat: 'dd/mm/yy'
+                }
+            );
+        var message = '@TempData["Message"]';
+        if (message) {
+            alert(message);
+        }
+            validatePhoneNumber('.contactNo');
+        });
+    </script>
+</head>
+
+
+
+
+<body>
+    @if (ViewBag.Message != null)
+    {
+        <script type="text/javascript">
+     alert('@ViewBag.Message');
+        </script>
+    }
+    <div class="main_wrapp">
+        <div class="leftsidebar">
+            <nav class="navbar navbar-expand-lg">
+                <div class="header_main">
+                    <div class="brand_logo">
+                        <div class="navbartoggle" data-bs-toggle="offcanvas" data-bs-target="#HeaderRight" aria-controls="HeaderRight" aria-label="Toggle navigation">
+                            <span class="togglermenuicon"></span>
+                        </div>
+                        <a href="/PSP/Dashboard">
+                            @*<img width="60" src="~/image/logo-removebg-preview.png" alt="logo">*@ St. Louis Church
+                            <!-- <h6></h6> -->
+                        </a>
+                    </div>
+                    <div class="header_menu">
+                        <ul>
+                            @*<li>
+                                <a class="active" href="#">Sacrament</a>
+                            </li>*@
+                            <li>
+                                <a class="menu_item" href="javascript:void(0)">Sacrament <span class="fa-solid fa-angle-right"></span></a>
+                                <ul class="submenu" style="display: none;">
+                                    <li>
+                                        <a href="/PSPBaptism/ViewDetails">Baptism</a>
+                                    </li>
+                                    <li>
+                                        <a href="/PSPMarriage/ViewMarriage">Marriage</a>
+                                    </li>
+                                    <li>
+                                        <a href="/PSPConfirmation/ViewConfirmation">Confirmations</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="/PSPHolyCommunion/ViewHolyCommunion">Holy Communion</a>
+                                    </li>
+                                    <li>
+                                        <a href="/PSPBurial/ViewDetails">Burial</a>
+                                    </li>
+                                </ul>
+                            </li>
+                          
+                            <li>
+                                <a class="menu_item" href="javascript:void(0)">MassBooking <span class="fa-solid fa-angle-right"></span></a>
+                                <ul class="submenu" style="display: none;">
+                                    <li>
+                                        <a href="/MassBooking/AddMassBooking">New Mass Booking</a>
+                                    </li>
+                                    <li>
+                                        <a href="/MassBooking/ViewMassBooking">View Mass Booking</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="/Donar/ViewDonar">Donation</a>
+                            </li>
+                            
+                        <li>
+                            @*<a href="#">Substation</a>*@
+                            <a class="menu_item" href="javascript:void(0)">Substation <span class="fa-solid fa-angle-right"></span></a>
+                            <ul class="submenu" style="display: none;">
+                                <li>
+                                    <a href="/PSPFamily/ViewFamily">Family Census</a>
+                                </li>
+                            </ul>
+                        </li>
+                            @*<li>
+                                <a href="#">Holy Order</a>
+                            </li>
+                            <li>
+                                <a href="/Donar/ViewDonar">Donation</a>
+                            </li>
+                            <li>
+                                <a href="#">Mass Booking</a>
+                            </li>
+                            <li>
+                                <a href="#">Statistics</a>
+                            </li>*@
+
+                            <li>
+                                <a class="menu_item" href="javascript:void(0)">Report <span class="fa-solid fa-angle-right"></span></a>
+                                <ul class="submenu" style="display: none;">
+                                    <li>
+                                        <a href="/Report/ViewDonationReports">Donar Report</a>
+                                    </li>
+                                    <li>
+                                        <a href="/Report/ViewMassBookingReports">Mass Booking Report</a>
+                                    </li>
+                                    <li>
+                                        <a href="/Report/ViewMarriageReports">Marriage Report</a>
+                                    </li>
+                                    <li>
+                                        <a href="/Report/ViewBaptismReports">Baptism Report</a>
+                                    </li>
+                                    <li>
+                                        <a href="/Report/ViewSubscriptionReports">Subscription Report</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @*<li>
+                                <a href="#">Billing</a>
+                            </li>
+                            <li>
+                                <a href="#">Master</a>
+                            </li>
+                            <li>
+                                <a href="#">Setting</a>
+                            </li>*@
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="rightsidebar">
+            <div class="dashboard_header">
+                <p style="color:white;">Dashboard</p>
+                <ul>
+
+                    <li>
+                        <a href="#">
+                            <span class="fa-regular fa-user"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="fa-regular fa-bell"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/PSP/Logout">
+                            <span class="fa-regular fa-sign-out"></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="dashboard_body">
+                <div class="container-fuild">
+                    @RenderBody()
+
+                </div>
+            </div>
+
+
+
+
+            <div class="dashboard_footer">Copyright © 2024 ecclesia church. All rights reserved</div>
+        </div>
+    </div>
+
+    @*<script type="text/javascript" src="/assets/js/jquery-3.6.0.js"></script>
+        <script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+
+        <script type="text/javascript" src="~/js/scripts.js"></script>*@
+
+    @*<script src="/Content/DropDownSelect2/dist/js/select2.min.js"></script>*@
+    <script type="text/javascript" src="~/js/scripts.js"></script>
+    <script type="text/javascript" src="/assets/js/custom.js"></script>
+
+    @*<script src="~/assets/js/jquery.min.js"></script>*@
+</body>
+
+</html>

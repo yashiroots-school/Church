@@ -1,0 +1,439 @@
+﻿@model PSP.Models.Chruch.Subscription.BillDetailsViweModel
+@{
+    ViewBag.Title = "ViewDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var paymentModes = ViewBag.PaymentModes as SelectList;
+}
+
+
+<style>
+    .row_bac {
+        margin-bottom: 20px;
+    }
+
+    .icon_search_alt {
+        font-size: 16px;
+    }
+
+    .custom-button {
+        background-color: #1f68b5;
+        color: white;
+    }
+
+        .custom-button .fa {
+            margin-right: 8px; /* Space between icon and text */
+        }
+</style>
+
+
+
+<section class="wrapper">
+
+    <div class=""></div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <!-- row started -->
+        <div class="col-sm-12">
+            <div class="col-sm-2" style="display:none">
+                <div class="input-group">
+                    <select class="form-control" id="ddChruchName">
+                        <option value="1">St.JOHN THE EVANLIST CHURCH</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <div class="d-flex justify-content-end row">
+                    <div class="col-12">
+                        <a href="/PSP/Dashboard" class="btn btn-secondary">Back</a>
+                        <button type="submit" onclick="window.location.href='/PSPBaptism/AddBaptism'" class="btn" style="background-color: #1f68b5; color: white;">Create</button>
+                        <button type="submit" class="btn">
+                            <img src="~/image/pdf.png" alt="PDF Icon" />
+                        </button>
+                        <button type="submit" class="btn">
+                            <img src="~/image/excel.png" alt="PDF Icon" />
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- 1st row closed -->
+        <div class="row row_bac">
+            <div class="col-sm-12 table-responsive">
+                <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                    <thead style="color:floralwhite">
+                        <tr style="background-color: #1f68b5;">
+                            <th style="color:#1f68b5; display:none;">ID</th>
+                            <th>S.No</th>
+                            <th><input type="text" class="form-control" placeholder="Search Baptism Number" id="txtBaptismNumber"></th>
+                            <th><input type="text" class="form-control" placeholder="Search Name" id="txtName"></th>
+                            <th><input type="date" class="form-control datepicker" placeholder="Search Date of Baptism" id="txtDateOfBaptism"></th>
+                            <th>Sex</th>
+                            <th>Certificate</th>
+                            <th>Edit / Delete</th>
+                        </tr>
+
+                    </thead>
+                    <tbody id="tbtbody" style="background-color: #c6dbef;"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row row_bac">
+            <div class="col-sm-12 text-center">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center" id="pages"></ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- page end-->
+    </div>
+
+    <div id="SubscriptionModal1" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title center">Baptism Certificate Bill</h4>
+                    <button type="button" class="close right" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                </div>
+                <div class="modal-body">
+
+                    @using (Html.BeginForm("PayCertificateBill", "PSPBaptism", FormMethod.Post, new { id = "feeForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-sm-12">
+
+                                <div class="form-group">
+                                    <label for="famNumber">Register Number </label>
+                                    @*@Html.HiddenFor(m => m.StringIdForOtherTypeBil, new { @class = "form-control", @id = "StringIdForOtherTypeBil", @readonly = "readonly" })*@
+                                    @Html.TextBoxFor(m => m.StringIdForOtherTypeBil, new { @class = "form-control", @id = "StringIdForOtherTypeBil", @readonly = "readonly" })
+                                    @Html.TextBoxFor(m => m.ChurchName, new { @class = "form-control", @id = "ChurchName", @style = "display:none;" })
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Year", new { @class = "control-label" })
+                                    @if (ViewBag.ViewYear != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.Year,
+                                      new SelectList(ViewBag.ViewYear as List<PSP.Models.Chruch.Billing.ViewYearModel>, "Id", "BillingYear"),
+                                      new { @class = "form-control", @id = "YearDropdown" })
+                                    }
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Bill", new { @class = "control-label" })
+                                    @if (ViewBag.BillHeadings != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.BillHeading,
+                                      new SelectList(ViewBag.BillHeadings as List<PSP.Models.BillHeadings>, "Id", "BillHeading1"),
+
+                                      new { @class = "form-control", @id = "BillHeadingDropdown" })
+                                    }
+                                </div>
+                                <div class="form-group">
+                                    <label for="payAmount">Amount</label>
+                                    @Html.TextBoxFor(m => m.ToPayAmount, new { @class = "form-control decimalInput", @id = "ToPayAmount", @readonly = "readonly" })
+                                </div>
+
+                                <div class="form-group d-none">
+                                    <label for="dueAmount">Due Amount</label>
+                                    @Html.TextBoxFor(m => m.DueAmount, new { @class = "form-control decimalInput", @id = "dueAmount", @readonly = "readonly" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="discountAmount">Discount</label>
+                                    @Html.TextBoxFor(m => m.Discount, new { @class = "form-control decimalInput", @id = "discountAmount" })
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="totalAmount">Total Amount</label>
+                                    @Html.TextBoxFor(m => m.TotalAmount, new { @class = "form-control decimalInput", @id = "totalAmount", @readonly = "readonly" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="currentlyPaid">Pay Amount</label>
+                                    @Html.TextBoxFor(m => m.PaidAmount, new { @class = "form-control decimalInput", @id = "PayAmount", @readonly = "readonly" })
+
+                                </div>
+                                <div class="form-group">
+                                    <label for="currentlyPaid">Payment Mode</label>
+                                    @if (ViewBag.PaymentMode != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.PaymentMode,
+                                           new SelectList(ViewBag.PaymentMode as List<PSP.Models.Masters>, "Id", "Name"),
+                                           "Select Payment Mode",
+                                           new { @class = "form-control", @id = "PaymentModeDropDown", @required = "required" })
+                                    }
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button id="btnSubmit" class="btn btn-success">Save</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+<script type="text/javascript" src="~/js/BaptismJS.js"></script>
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<script src="~/assets/js/jquery.min.js"></script>
+
+<script src="~/assets/js/bootstrap.min.js"></script>
+
+<script>
+    function GetBillAmountbyBillHeading() {
+        var Year = $('#YearDropdown').val();
+        var selectedValuesString = $('#BillHeadingDropdown').val();
+        $.ajax({
+            url: '/PSPSubscription/GetBillCalculationByBillHedings',
+            type: 'POST',
+            data: { Headings: selectedValuesString, Year: Year },
+            success: function (response) {
+                console.log(response)
+                $("#ToPayAmount").val(response.TotalBillAmount);
+                $("#PayAmount").val(response.TotalBillAmount);
+                $("#totalAmount").val(response.TotalBillAmount);
+            },
+            error: function (xhr, status, error) {
+                console.warn("No data available or 'message' is not an array.");
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        var debounceTimeout;
+
+        // ✅ Load first page initially
+        loadAllBaptismRecords(1);
+
+        // ✅ Event listener for pagination
+        $(document).on('click', '.pagination a', function (e) {
+            e.preventDefault();
+            var pageNumber = $(this).attr('data-page');
+            loadAllBaptismRecords(pageNumber);
+        });
+
+        // ✅ Debounce for text search
+        function debounce(func, delay, pageNumber) {
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(function () {
+                func(pageNumber); // Always pass page number to the function
+            }, delay);
+        }
+
+        // ✅ Trigger search for Baptism Number & Name
+        $('#txtBaptismNumber, #txtName').on('keyup', function () {
+            debounce(loadAllBaptismRecords, 300, 1); // Reset to first page
+        });
+
+        // ✅ Trigger search for Date (id fix kiya)
+        $('#txtDateOfBaptism').on('change', function () {
+            loadAllBaptismRecords(1);  // Reset to first page on date change
+        });
+
+        GetBillAmountbyBillHeading();
+    });
+
+    // ✅ Date format converter
+    function parseJsonDate(jsonDate) {
+        if (!jsonDate) return '';
+        var timestamp = parseInt(jsonDate.replace('/Date(', '').replace(')/', ''), 10);
+        var date = new Date(timestamp);
+        var year = date.getFullYear();
+        var month = ('0' + (date.getMonth() + 1)).slice(-2);
+        var day = ('0' + date.getDate()).slice(-2);
+        return `${year}-${month}-${day}`;
+    }
+
+    // ✅ Load Baptism records with filters
+    //function loadAllBaptismRecords(pageNumber) {
+    //    var pageSize = 10; // Records per page
+    //    var chruchName = $("#ddChruchName").val();
+    //    var baptismNumber = $("#txtBaptismNumber").val();
+    //    var name = $("#txtName").val();
+    //    var dateOfBaptism = $("#txtDateOfBaptism").val();
+
+    //    var payload = {
+    //        chruchName: chruchName,
+    //        baptismNumber: baptismNumber,
+    //        name: name,
+    //        dateOfBaptism: dateOfBaptism,
+    //        pageNumber: pageNumber,
+    //        pageSize: pageSize
+    //    };
+
+    //    $.ajax({
+    //        type: 'POST',
+    //        url: '/PSPBaptism/GetBaptismRecordsByChurch',
+    //        data: JSON.stringify(payload),
+    //        contentType: 'application/json; charset=utf-8',
+    //        dataType: 'json',
+    //        cache: false,
+    //        success: function (result) {
+    //            if (result && Array.isArray(result.message) && result.message.length > 0) {
+    //                $("#tbtbody").empty();
+    //                var index = 1 + ((pageNumber - 1) * pageSize);
+    //                var tbodyHTML = "";
+
+    //                for (var i = 0; i < result.message.length; ++i) {
+    //                    var item = result.message[i];
+    //                    var dateOfBaptism = parseJsonDate(item.DateofBaptism);
+    //                    var tblHTML = "<tr>" +
+    //                        "<td style='display:none'>" + (item.ID || '') + "</td>" +
+    //                        "<td>" + index + "</td>" +
+    //                        "<td>" + (item.RegBaptismNo || '') + "</td>" +
+    //                        "<td>" + (item.FirstName || '') + " " + (item.LastName || '') + "</td>" +
+    //                        "<td>" + dateOfBaptism + "</td>" +
+    //                        "<td>" + (item.Sex || '') + "</td>" +
+    //                        "<td>" +
+    //                        "<i class='fa fa-id-badge' data-toggle='modal' data-target='#SubscriptionModal1' style='color: #1f68b5;' onclick='PayCertificateBill(\"" + encodeURIComponent(item.RegBaptismNo || '') + "\");'></i>" +
+    //                        "<a href='javascript:;' data-reg-baptism-no='" + (item.RegBaptismNo || '') + "' onclick='OnPreCertBaptismItem(this)' style='color:#1f68b5;'><i class='fa fa-eye'></i></a>" +
+    //                        "</td>" +
+    //                        "<td>" +
+    //                        "<a href='javascript:;' onclick='OnEditBaptismItem(this)' data-reg-baptism-no='" + (item.RegBaptismNo || '') + "'><i class='fa fa-edit' style='color: #1f68b5;'></i></a> / " +
+    //                        "<a href='javascript:;' onclick='OnDeleteBaptismItem(\"" + (item.RegBaptismNo || '') + "\")'><i class='fa fa-trash' style='color: #1f68b5;'></i></a>" +
+    //                        "</td>" +
+    //                        "</tr>";
+
+    //                    tbodyHTML += tblHTML;
+    //                    index++;
+    //                }
+
+    //                $("#tbtbody").html(tbodyHTML);
+
+    //                // ✅ Pagination update
+    //                if (result.totalPages) {
+    //                    updatePagination(pageNumber, result.totalPages);
+    //                }
+    //            } else {
+    //                $("#tbtbody").html("<tr><td colspan='8' class='text-center'>No records found</td></tr>");
+    //                $("#pages").empty();
+    //            }
+    //        },
+    //        error: function (xhr, ajaxOptions, thrownError) {
+    //            alert("Error: " + thrownError);
+    //        }
+    //    });
+    //}
+    function loadAllBaptismRecords(pageNumber) {
+        var pageSize = 10; // Records per page
+        var chruchName = $("#ddChruchName").val();
+        var baptismNumber = $("#txtBaptismNumber").val();
+        var name = $("#txtName").val();
+        var dateOfBaptism = $("#txtDateOfBaptism").val();
+
+        var payload = {
+            chruchName: chruchName,
+            baptismNumber: baptismNumber,
+            name: name,
+            dateOfBaptism: dateOfBaptism,
+            pageNumber: pageNumber,
+            pageSize: pageSize
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/PSPBaptism/GetBaptismRecordsByChurch',
+            data: JSON.stringify(payload),
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            cache: false,
+            success: function (result) {
+                console.log(result)
+
+                 if (result && Array.isArray(result.message) && result.message.length > 0) {
+                    $("#tbtbody").empty();
+                    var index = 1 + ((pageNumber - 1) * pageSize);
+                    var tbodyHTML = "";
+
+                    for (var i = 0; i < result.message.length; ++i) {
+                        var item = result.message[i];
+                        var dateOfBaptism = parseJsonDate(item.DateofBaptism);
+                        var tblHTML = "<tr>" +
+                            "<td style='display:none'>" + (item.ID || '') + "</td>" +
+                            "<td>" + index + "</td>" +
+                            "<td>" + (item.RegBaptismNo || '') + "</td>" +
+                            "<td>" + (item.FirstName || '') + " " + (item.LastName || '') + "</td>" +
+                            "<td>" + dateOfBaptism + "</td>" +
+                            "<td>" + (item.Sex || '') + "</td>" +
+                            "<td>" +
+                            "<i class='fa fa-id-badge' data-toggle='modal' data-target='#SubscriptionModal1' style='color: #1f68b5;' onclick='PayCertificateBill(\"" + encodeURIComponent(item.RegBaptismNo || '') + "\");'></i>" +
+                            "<a href='javascript:;' data-reg-baptism-no='" + (item.RegBaptismNo || '') + "' onclick='OnPreCertBaptismItem(this)' style='color:#1f68b5;'><i class='fa fa-eye'></i></a>" +
+                            "</td>" +
+                            "<td>" +
+                            "<a href='javascript:;' onclick='OnEditBaptismItem(this)' data-reg-baptism-no='" + (item.RegBaptismNo || '') + "'><i class='fa fa-edit' style='color: #1f68b5;'></i></a> / " +
+                            "<a href='javascript:;' onclick='OnDeleteBaptismItem(\"" + (item.RegBaptismNo || '') + "\")'><i class='fa fa-trash' style='color: #1f68b5;'></i></a>" +
+                            "</td>" +
+                            "</tr>";
+
+                        tbodyHTML += tblHTML;
+                        index++;
+                    }
+
+                    $("#tbtbody").html(tbodyHTML);
+                    GetTablePagging();
+                    // Generate Pagination
+
+                } else {
+                    console.warn("No data available or 'message' is not an array.");
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                debugger;
+                console.log("AJAX error:", thrownError);
+                alert("Error: " + thrownError);
+            }
+        });
+    }
+    // ✅ Pagination rendering
+    function updatePagination(currentPage, totalPages) {
+        var paginationHTML = '';
+
+        // Previous button
+        if (currentPage > 1) {
+            paginationHTML += '<li class="page-item"><a class="page-link" href="#" data-page="' + (currentPage - 1) + '">Previous</a></li>';
+        } else {
+            paginationHTML += '<li class="page-item disabled"><span class="page-link">Previous</span></li>';
+        }
+
+        // Page numbers
+        for (var i = 1; i <= totalPages; i++) {
+            if (i === currentPage) {
+                paginationHTML += '<li class="page-item active"><span class="page-link">' + i + '</span></li>';
+            } else {
+                paginationHTML += '<li class="page-item"><a class="page-link" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+        }
+
+        // Next button
+        if (currentPage < totalPages) {
+            paginationHTML += '<li class="page-item"><a class="page-link" href="#" data-page="' + (currentPage + 1) + '">Next</a></li>';
+        } else {
+            paginationHTML += '<li class="page-item disabled"><span class="page-link">Next</span></li>';
+        }
+
+        $("#pages").html(paginationHTML);
+    }
+
+    $('#BillHeadingDropdown').on('change', function () {
+        GetBillAmountbyBillHeading();
+    });
+
+    function showFeeDetails(familyNumber) {
+        $('.Select2').select2();
+        $("#feeDetailsModal").modal('show');
+    }
+</script>
+
+

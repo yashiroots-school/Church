@@ -1,0 +1,149 @@
+﻿@model PSP.Models.Chruch.DashBoard.Zone
+@using PSP.Models.Chruch.DashBoard
+@using PSP.BusinessLogic.Chruch
+@{
+    ViewBag.Title = "CreateZone";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+
+
+<section class="wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <div class="form-header">
+                    </div>
+                    <!-- Start of form with POST method -->
+                    <form action="/PSP/CreateZone" method="POST">
+                        <!-- Set your action URL where you want to post the form data -->
+                        <a href="/PSP/ViewZones" class="btn btn-secondary">Back</a>
+                        <button type="submit" class="btn btn-primary" style="background-color: #2068b4;">Submit</button>
+                        <h3 class="form-heading" style="padding-top: 12px">
+                         Community  Zones and Leaders
+                        </h3>
+                        <div class="form-group">
+                            <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                            @Html.HiddenFor(x => x.id)
+                            @Html.HiddenFor(x=>x.ChurchName, new { @class = "form-control", @Value = "St.JOHN THE EVANLIST CHURCH",@Id= "ChruchName" })
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="zone">
+                                            Zone Code
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @if (Model != null && Model.id == 0)
+                                        {
+                                            @Html.TextBoxFor(z => z.ZoneCode, new { @class = "form-control" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(z => z.ZoneCode, new { @class = "form-control", @readonly = "readonly" })
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Zone Patron Saint
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(z => z.ZonePatronSaint, new { @Class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Zone Area
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(x => x.ZoneArea, new { @Class = "form-control" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="zone">
+                                            Zone Leader  Name
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="Name" name="name">*@
+                                        @Html.TextBoxFor(x => x.ZonalLeader, new { @Class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Zone Leader  Contact No.
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(x => x.ZoneLeaderContactNo, new { @Class = "form-control contactNo" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Feast Day
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(x => x.FeastDay, new { @Class = "form-control" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    $("#ZoneCode").on('change', function () {
+        var Zone = $('#ZoneCode').val();
+        var ChurchName = $("#ddChruchName").val();
+        $.ajax({
+            url: '/PSP/CheckDublicateZoneCode',
+            type: 'GET', 
+            data: { Code: Zone },
+            success: function (response) {
+                debugger
+                console.log(response.filteredZones[0]);
+                if (response != "0") {
+                    if (response.filteredZones[0] != "0") {
+                        alert("Zone Code " + Zone + " already exsist");
+                        $('#ZoneCode').val('');
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", error);
+            }
+        });
+    });
+</script>
+
+
+

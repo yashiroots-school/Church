@@ -1,0 +1,1905 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Baptism">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChurchName" Type="nvarchar(max)" />
+    <Property Name="No" Type="nvarchar(max)" />
+    <Property Name="DOBaptism" Type="date" />
+    <Property Name="DOB" Type="date" />
+    <Property Name="Age" Type="nvarchar(max)" />
+    <Property Name="PlaceOfBirth" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="MotherTongue" Type="nvarchar(max)" />
+    <Property Name="Sex" Type="nvarchar(max)" />
+    <Property Name="FatherName" Type="nvarchar(max)" />
+    <Property Name="Sakrament" Type="nvarchar(max)" />
+    <Property Name="MotherName" Type="nvarchar(max)" />
+    <Property Name="MotherSurName" Type="nvarchar(max)" />
+    <Property Name="Nationality" Type="nvarchar(max)" />
+    <Property Name="Domicile" Type="nvarchar(max)" />
+    <Property Name="Occupation" Type="nvarchar(max)" />
+    <Property Name="GodFather" Type="nvarchar(max)" />
+    <Property Name="GodMother" Type="nvarchar(max)" />
+    <Property Name="PlaceofBaptism" Type="nvarchar(max)" />
+    <Property Name="Minister" Type="nvarchar(max)" />
+    <Property Name="Remark" Type="nvarchar(max)" />
+    <Property Name="BaptimalName" Type="nvarchar(max)" />
+    <Property Name="GodMotherParish" Type="nvarchar(max)" />
+    <Property Name="GodFatherParish" Type="nvarchar(max)" />
+    <Property Name="NameOfParishPrisest" Type="nvarchar(max)" />
+    <Property Name="SignOfPrisest" Type="nvarchar(max)" />
+    <Property Name="FamilyNumber" Type="nvarchar(max)" />
+    <Property Name="ZoneName" Type="nvarchar" MaxLength="255" />
+    <Property Name="ZoneCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="ZonePatron" Type="nvarchar" MaxLength="255" />
+    <Property Name="Remark2" Type="nvarchar" MaxLength="255" />
+    <Property Name="MOD" Type="date" />
+    <Property Name="PlaceMarriage" Type="nvarchar" MaxLength="255" />
+    <Property Name="ConfirmPlace" Type="nvarchar(max)" />
+    <Property Name="ConfirmDate" Type="date" />
+  </EntityType>
+  <EntityType Name="BaptismRecords">
+    <Key>
+      <PropertyRef Name="RegBaptismNo" />
+    </Key>
+    <Property Name="RegBaptismNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="PlaceofBaptism" Type="nvarchar" MaxLength="255" />
+    <Property Name="DateofBaptism" Type="date" />
+    <Property Name="BaptismCountry" Type="nvarchar" MaxLength="100" />
+    <Property Name="Minister" Type="nvarchar" MaxLength="255" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="100" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+    <Property Name="DOB" Type="date" />
+    <Property Name="Age" Type="int" />
+    <Property Name="PlaceOfBirth" Type="nvarchar" MaxLength="255" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="50" />
+    <Property Name="FatherName" Type="nvarchar" MaxLength="255" />
+    <Property Name="MotherName" Type="nvarchar" MaxLength="255" />
+    <Property Name="FReligion" Type="nvarchar" MaxLength="100" />
+    <Property Name="MReligion" Type="nvarchar" MaxLength="100" />
+    <Property Name="FDomicile" Type="nvarchar" MaxLength="100" />
+    <Property Name="MDomicile" Type="nvarchar" MaxLength="100" />
+    <Property Name="FOccupation" Type="nvarchar" MaxLength="100" />
+    <Property Name="MOccupation" Type="nvarchar" MaxLength="100" />
+    <Property Name="GodParent1" Type="nvarchar" MaxLength="255" />
+    <Property Name="GodParent2" Type="nvarchar" MaxLength="255" />
+    <Property Name="GodParentplace1" Type="nvarchar" MaxLength="255" />
+    <Property Name="GodParentplace2" Type="nvarchar" MaxLength="255" />
+    <Property Name="Notes" Type="nvarchar(max)" />
+    <Property Name="ConfirmationDate" Type="date" />
+    <Property Name="ConfirmationRegister" Type="nvarchar" MaxLength="255" />
+    <Property Name="ConfirmationPlace" Type="nvarchar" MaxLength="255" />
+    <Property Name="FhcDate" Type="date" />
+    <Property Name="FhcRegister" Type="nvarchar" MaxLength="255" />
+    <Property Name="FhcPlace" Type="nvarchar" MaxLength="255" />
+    <Property Name="MarriageDate" Type="date" />
+    <Property Name="MarriedInParish" Type="bit" />
+    <Property Name="MarriedRegister" Type="nvarchar" MaxLength="255" />
+    <Property Name="MarriagePlace" Type="nvarchar" MaxLength="255" />
+    <Property Name="Spouse" Type="nvarchar" MaxLength="255" />
+    <Property Name="DeathDate" Type="date" />
+    <Property Name="DeathRegister" Type="nvarchar" MaxLength="255" />
+    <Property Name="DeathPlace" Type="nvarchar" MaxLength="255" />
+    <Property Name="SocialOccupation" Type="nvarchar" MaxLength="255" />
+    <Property Name="Community" Type="nvarchar" MaxLength="255" />
+    <Property Name="Remark1" Type="nvarchar" MaxLength="255" />
+    <Property Name="Remark2" Type="nvarchar" MaxLength="255" />
+    <Property Name="ChruchName" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Betrothal">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DateOfBetrothal" Type="date" />
+    <Property Name="BGbaptismName" Type="nvarchar(max)" />
+    <Property Name="BGSurname" Type="nvarchar(max)" />
+    <Property Name="BGAddress" Type="nvarchar(max)" />
+    <Property Name="BGParish" Type="nvarchar(max)" />
+    <Property Name="BGSuiChurch" Type="nvarchar(max)" />
+    <Property Name="BGFather" Type="nvarchar(max)" />
+    <Property Name="BGMother" Type="nvarchar(max)" />
+    <Property Name="BGParishDio" Type="nvarchar(max)" />
+    <Property Name="BGDOBirth" Type="date" />
+    <Property Name="BGDOBaptism" Type="date" />
+    <Property Name="BGPlaceOfBaptism" Type="nvarchar(max)" />
+    <Property Name="BBaptismName" Type="nvarchar(max)" />
+    <Property Name="BSurname" Type="nvarchar(max)" />
+    <Property Name="BAddress" Type="nvarchar(max)" />
+    <Property Name="BParish" Type="nvarchar(max)" />
+    <Property Name="BSuriChruch" Type="nvarchar(max)" />
+    <Property Name="BFather" Type="nvarchar(max)" />
+    <Property Name="BMother" Type="nvarchar(max)" />
+    <Property Name="BParishDio" Type="nvarchar(max)" />
+    <Property Name="BDOBrith" Type="date" />
+    <Property Name="BDOBaptism" Type="date" />
+    <Property Name="BPlaceOfBaptism" Type="nvarchar(max)" />
+    <Property Name="SignOfBrideGroom" Type="nvarchar(max)" />
+    <Property Name="SignOfBride" Type="nvarchar(max)" />
+    <Property Name="Minister" Type="nvarchar(max)" />
+    <Property Name="W1Name" Type="nvarchar(max)" />
+    <Property Name="W1Parish" Type="nvarchar(max)" />
+    <Property Name="W1Sign" Type="nvarchar(max)" />
+    <Property Name="W2Name" Type="nvarchar(max)" />
+    <Property Name="W2Parish" Type="nvarchar(max)" />
+    <Property Name="W2Sign" Type="nvarchar(max)" />
+    <Property Name="DOBanns" Type="date" />
+    <Property Name="DOMarriage" Type="date" />
+    <Property Name="PlaceOfMarriage" Type="nvarchar(max)" />
+    <Property Name="PermissionObtined" Type="nvarchar(max)" />
+    <Property Name="NameAndSignOfPriest" Type="nvarchar(max)" />
+    <Property Name="Remarks" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Billing">
+    <Key>
+      <PropertyRef Name="BillingId" />
+    </Key>
+    <Property Name="BillingId" Type="int" Nullable="false" />
+    <Property Name="MemberId" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Heading" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Year" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BillingYear">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BillingYear" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Burial">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="Sex" Type="nvarchar(max)" />
+    <Property Name="Age" Type="nvarchar(max)" />
+    <Property Name="FatherName" Type="nvarchar(max)" />
+    <Property Name="MotherName" Type="nvarchar(max)" />
+    <Property Name="PartnerName" Type="nvarchar(max)" />
+    <Property Name="Residence" Type="nvarchar(max)" />
+    <Property Name="Community" Type="nvarchar(max)" />
+    <Property Name="DateOfDeath" Type="date" />
+    <Property Name="DateOfBurial" Type="date" />
+    <Property Name="Cemetery" Type="nvarchar(max)" />
+    <Property Name="Minister" Type="nvarchar(max)" />
+    <Property Name="Remarks" Type="nvarchar(max)" />
+    <Property Name="ParishPrist" Type="nvarchar(max)" />
+    <Property Name="No" Type="nvarchar(max)" />
+    <Property Name="PlaceOfBirth" Type="nvarchar(max)" />
+    <Property Name="PlaceOfBurial" Type="nvarchar(max)" />
+    <Property Name="Profession" Type="nvarchar(max)" />
+    <Property Name="FamilyNoInParishReg" Type="nvarchar(max)" />
+    <Property Name="ParishDioOfOrigin" Type="nvarchar(max)" />
+    <Property Name="Confession" Type="nvarchar(max)" />
+    <Property Name="HolyCommunion" Type="nvarchar(max)" />
+    <Property Name="AnointingOfSick" Type="nvarchar(max)" />
+    <Property Name="CauseOfDeath" Type="nvarchar(max)" />
+    <Property Name="DOB" Type="date" />
+    <Property Name="PlaceBurial" Type="nvarchar(max)" />
+    <Property Name="MotherTongue" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Community">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="CommunityName" Type="nvarchar(max)" />
+    <Property Name="MemberID" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="Surname" Type="nvarchar(max)" />
+    <Property Name="FromYear" Type="date" />
+    <Property Name="ToYear" Type="date" />
+    <Property Name="Phoneno" Type="nvarchar(max)" />
+    <Property Name="Mailid" Type="nvarchar(max)" />
+    <Property Name="Designation" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Confirmation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="Surname" Type="nvarchar(max)" />
+    <Property Name="FatherName" Type="nvarchar(max)" />
+    <Property Name="MotherName" Type="nvarchar(max)" />
+    <Property Name="DateofBaptism" Type="date" />
+    <Property Name="PlaceofBaptism" Type="nvarchar(max)" />
+    <Property Name="Residence" Type="nvarchar(max)" />
+    <Property Name="GodFather" Type="nvarchar(max)" />
+    <Property Name="GodMother" Type="nvarchar(max)" />
+    <Property Name="DateofConfirmation" Type="date" />
+    <Property Name="PlaceofConfirmation" Type="nvarchar(max)" />
+    <Property Name="MinisterofConfirmation" Type="nvarchar(max)" />
+    <Property Name="No" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Congregation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="CommunityName" Type="nvarchar(max)" />
+    <Property Name="PrefixName" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="PhoneNo" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="DetailsBilling">
+    <Key>
+      <PropertyRef Name="PayId" />
+    </Key>
+    <Property Name="PayId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FamilyNumber" Type="nvarchar" MaxLength="255" />
+    <Property Name="TotalAmount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ReceivedAmount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="DueAmount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="Year" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Family">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HOFID" Type="int" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="DateofBirth" Type="date" />
+    <Property Name="Country" Type="nvarchar(max)" />
+    <Property Name="Place" Type="nvarchar(max)" />
+    <Property Name="DateofBaptism" Type="date" />
+    <Property Name="PBChruchName" Type="nvarchar(max)" />
+    <Property Name="PBChruchPlace" Type="nvarchar(max)" />
+    <Property Name="Sex" Type="nvarchar(max)" />
+    <Property Name="GodFather" Type="nvarchar(max)" />
+    <Property Name="GodMother" Type="nvarchar(max)" />
+    <Property Name="DateofConfirmation" Type="date" />
+    <Property Name="PCChruchName" Type="nvarchar(max)" />
+    <Property Name="PCChruchPlace" Type="nvarchar(max)" />
+    <Property Name="PCChruchPristName" Type="nvarchar(max)" />
+    <Property Name="Dateoffirstcommunion" Type="date" />
+    <Property Name="PCOChruchName" Type="nvarchar(max)" />
+    <Property Name="PCOChruchPlace" Type="nvarchar(max)" />
+    <Property Name="Nameoftheschools" Type="nvarchar(max)" />
+    <Property Name="Placeoftheschools" Type="nvarchar(max)" />
+    <Property Name="Qualification" Type="nvarchar(max)" />
+    <Property Name="Occupation" Type="nvarchar(max)" />
+    <Property Name="DateofMarriage" Type="date" />
+    <Property Name="PMChruchName" Type="nvarchar(max)" />
+    <Property Name="PMChruchPlace" Type="nvarchar(max)" />
+    <Property Name="MassPreferance" Type="nvarchar(max)" />
+    <Property Name="ChurchActivities" Type="nvarchar(max)" />
+    <Property Name="DateofAnointment" Type="date" />
+    <Property Name="PlaceofAnointment" Type="nvarchar(max)" />
+    <Property Name="DateofDeath" Type="date" />
+    <Property Name="Cemetary" Type="nvarchar(max)" />
+    <Property Name="OtherDetails" Type="nvarchar(max)" />
+    <Property Name="FamilyMember" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FamilyMember">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HeadFamilyId" Type="int" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="10" />
+    <Property Name="Relationship" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsFamilyHead" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeHeading">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FeeHeading" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Fees">
+    <Key>
+      <PropertyRef Name="FeeId" />
+    </Key>
+    <Property Name="FeeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChurchName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="FeeHeading" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Year" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="FHC">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RegistrationNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Place" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="DateOfFHC" Type="datetime" />
+    <Property Name="Minister" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Parish" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Church" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Dob" Type="date" Nullable="false" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="Age" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="ParishBaptism" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="PlaceOfBirth" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="PlaceOfBaptism" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="DateOfBaptism" Type="date" Nullable="false" />
+    <Property Name="Father" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Mother" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Notes" Type="nvarchar(max)" />
+    <Property Name="ChurchName" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="FHCReport">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FHCId" Type="int" Nullable="false" />
+    <Property Name="IssueDate" Type="date" Nullable="false" />
+    <Property Name="Remark" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="HeadFamilyDeatil">
+    <Key>
+      <PropertyRef Name="HeadFamilyId" />
+    </Key>
+    <Property Name="HeadFamilyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RegistrationNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="HeadName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="PhoneNumber" Type="nvarchar" MaxLength="20" />
+    <Property Name="PersonalEmail" Type="nvarchar" MaxLength="100" />
+    <Property Name="DateOfRegistration" Type="datetime" Nullable="false" />
+    <Property Name="HeadNativeParish" Type="nvarchar" MaxLength="100" />
+    <Property Name="PreviousParish" Type="nvarchar" MaxLength="100" />
+    <Property Name="Ethnicity" Type="nvarchar" MaxLength="50" />
+    <Property Name="Residence" Type="nvarchar" MaxLength="50" />
+    <Property Name="LanguageCommunity" Type="nvarchar" MaxLength="50" />
+    <Property Name="Zone" Type="nvarchar" MaxLength="50" />
+    <Property Name="ZoneCode" Type="nvarchar" MaxLength="20" />
+    <Property Name="ZonePatron" Type="nvarchar" MaxLength="100" />
+    <Property Name="DoorNo" Type="nvarchar" MaxLength="20" />
+    <Property Name="Street" Type="nvarchar" MaxLength="100" />
+    <Property Name="State" Type="nvarchar" MaxLength="50" />
+    <Property Name="PinCode" Type="nvarchar" MaxLength="10" />
+    <Property Name="ZoneBcc" Type="nvarchar" MaxLength="50" />
+    <Property Name="PermanentDoorNo" Type="nvarchar" MaxLength="20" />
+    <Property Name="PermanentStreet" Type="nvarchar" MaxLength="100" />
+    <Property Name="PermanentState" Type="nvarchar" MaxLength="50" />
+    <Property Name="PermanentPin" Type="nvarchar" MaxLength="10" />
+    <Property Name="PermanentZoneBcc" Type="nvarchar" MaxLength="50" />
+    <Property Name="Notes" Type="nvarchar(max)" />
+    <Property Name="ChurchName" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="HeadOfFamily">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="Surname" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="Ethnicity" Type="nvarchar(max)" />
+    <Property Name="OfficePhoneNo" Type="nvarchar(max)" />
+    <Property Name="PersonalPhoneNo" Type="nvarchar(max)" />
+    <Property Name="DoorNo" Type="nvarchar(max)" />
+    <Property Name="StreetNo" Type="nvarchar(max)" />
+    <Property Name="State" Type="nvarchar(max)" />
+    <Property Name="Zone" Type="nvarchar(max)" />
+    <Property Name="OfficeEmail" Type="nvarchar(max)" />
+    <Property Name="PersonalEmail" Type="nvarchar(max)" />
+    <Property Name="DocAttached" Type="nvarchar(max)" />
+    <Property Name="AddtionalInfo" Type="nvarchar(max)" />
+    <Property Name="ExtraordinaryPersons" Type="nvarchar(max)" />
+    <Property Name="Residence" Type="nvarchar(max)" />
+    <Property Name="FormerParishBook" Type="nvarchar(max)" />
+    <Property Name="YearofjoiningOLSHParish" Type="date" />
+    <Property Name="Status" Type="nvarchar(max)" />
+    <Property Name="OtherDetails" Type="nvarchar(max)" />
+    <Property Name="FamilyNumber" Type="nvarchar(max)" />
+    <Property Name="ZoneName" Type="nvarchar(max)" />
+    <Property Name="ZoneCode" Type="nvarchar(max)" />
+    <Property Name="ZonePatron" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="HolyCommunion">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="SurName" Type="nvarchar(max)" />
+    <Property Name="DateoffirstCommunion" Type="date" />
+    <Property Name="PlaceoffirstCommunion" Type="nvarchar(max)" />
+    <Property Name="NameSurnameoffather" Type="nvarchar(max)" />
+    <Property Name="NameSurnamofMother" Type="nvarchar(max)" />
+    <Property Name="Residence" Type="nvarchar(max)" />
+    <Property Name="Minister" Type="nvarchar(max)" />
+    <Property Name="Remark" Type="nvarchar(max)" />
+    <Property Name="No" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Login">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Password" Type="nvarchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LoginCredential">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar(max)" />
+    <Property Name="Password" Type="nvarchar(max)" />
+    <Property Name="NameOfTheMember" Type="nvarchar(max)" />
+    <Property Name="Role" Type="nvarchar(max)" />
+    <Property Name="Status" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Marriage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="Marriageheldattheparishof" Type="nvarchar(max)" />
+    <Property Name="RegisterNo" Type="nvarchar(max)" />
+    <Property Name="Dateofmarriage" Type="date" />
+    <Property Name="Placeofmarriage" Type="nvarchar(max)" />
+    <Property Name="BridegroomName" Type="nvarchar(max)" />
+    <Property Name="Surname" Type="nvarchar(max)" />
+    <Property Name="BrideName" Type="nvarchar(max)" />
+    <Property Name="BrideSurName" Type="nvarchar(max)" />
+    <Property Name="BridegroomFatherSurName" Type="nvarchar(max)" />
+    <Property Name="BridegroomFatherName" Type="nvarchar(max)" />
+    <Property Name="BridegroomMotherSurName" Type="nvarchar(max)" />
+    <Property Name="BridegroomMotherName" Type="nvarchar(max)" />
+    <Property Name="BrideFatherSurName" Type="nvarchar(max)" />
+    <Property Name="BrideFatherName" Type="nvarchar(max)" />
+    <Property Name="BrideMotherSurName" Type="nvarchar(max)" />
+    <Property Name="BrideMotherName" Type="nvarchar(max)" />
+    <Property Name="BridegroomDOBAge" Type="nvarchar(max)" />
+    <Property Name="BridegDOBAge" Type="nvarchar(max)" />
+    <Property Name="BridegroomReligion" Type="nvarchar(max)" />
+    <Property Name="BrideReligion" Type="nvarchar(max)" />
+    <Property Name="BridegroomNationality" Type="nvarchar(max)" />
+    <Property Name="BrideNationality" Type="nvarchar(max)" />
+    <Property Name="BridegroomDomicile" Type="nvarchar(max)" />
+    <Property Name="BrideDomicile" Type="nvarchar(max)" />
+    <Property Name="BridegroomOccupation" Type="nvarchar(max)" />
+    <Property Name="BrideOccupation" Type="nvarchar(max)" />
+    <Property Name="WitnessName1" Type="nvarchar(max)" />
+    <Property Name="WitnessSurName1" Type="nvarchar(max)" />
+    <Property Name="WitnessDomicile1" Type="nvarchar(max)" />
+    <Property Name="WitnessName2" Type="nvarchar(max)" />
+    <Property Name="WitnessSurName2" Type="nvarchar(max)" />
+    <Property Name="WitnessDomicile2" Type="nvarchar(max)" />
+    <Property Name="Minister" Type="nvarchar(max)" />
+    <Property Name="Remarks" Type="nvarchar(max)" />
+    <Property Name="BridegroomFamilyNumber" Type="nvarchar(max)" />
+    <Property Name="BrideFamilyNumber" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="MarriageRecords">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RegistrationNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="PlaceOfMarriage" Type="nvarchar" MaxLength="100" />
+    <Property Name="DateOfMarriage" Type="date" />
+    <Property Name="MinisterOfMarriage" Type="nvarchar" MaxLength="100" />
+    <Property Name="ChurchOfMarriage" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsReligionConversion" Type="nvarchar" MaxLength="3" />
+    <Property Name="BridegroomBaptismParish" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideBaptismParish" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomParish" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideParish" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomSurname" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideSurname" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomDOB" Type="date" />
+    <Property Name="BrideDOB" Type="date" />
+    <Property Name="BridegroomAge" Type="int" />
+    <Property Name="BrideAge" Type="int" />
+    <Property Name="BridegroomPOB" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridePOB" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomStatus" Type="nvarchar" MaxLength="50" />
+    <Property Name="BrideStatus" Type="nvarchar" MaxLength="50" />
+    <Property Name="BridegroomDofBaptism" Type="date" />
+    <Property Name="BrideDofBaptism" Type="date" />
+    <Property Name="BridegroomCofBaptism" Type="nvarchar" MaxLength="255" />
+    <Property Name="BrideCofBaptism" Type="nvarchar" MaxLength="255" />
+    <Property Name="BridegroomDofConfirmation" Type="date" />
+    <Property Name="BrideCofConfirmation" Type="date" />
+    <Property Name="BridegroomPofConfirmation" Type="nvarchar" MaxLength="255" />
+    <Property Name="BridePofConfirmation" Type="nvarchar" MaxLength="255" />
+    <Property Name="BridegroomOccupation" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideOccupation" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomReAddress" Type="nvarchar" MaxLength="200" />
+    <Property Name="BrideReAddress" Type="nvarchar" MaxLength="200" />
+    <Property Name="BridegroomCountry" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideCountry" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomFName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideFName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomMName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideMName" Type="nvarchar" MaxLength="100" />
+    <Property Name="AttendedCourse" Type="nvarchar" MaxLength="3" />
+    <Property Name="BridegroomWName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideWName" Type="nvarchar" MaxLength="100" />
+    <Property Name="BridegroomDomicile" Type="nvarchar" MaxLength="100" />
+    <Property Name="BrideDomicile" Type="nvarchar" MaxLength="100" />
+    <Property Name="BannLicence" Type="nvarchar" MaxLength="50" />
+    <Property Name="Impediments" Type="nvarchar" MaxLength="200" />
+    <Property Name="Notes" Type="nvarchar(max)" />
+    <Property Name="ChurchName" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="MarriageReport">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MarriageRecordId" Type="int" />
+    <Property Name="IssueDate" Type="date" />
+    <Property Name="Remark" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="Parish">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChurchName" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Address" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Contact" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="EmailId" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Logo" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="CopyRight" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Status" Type="nvarchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Permissions">
+    <Key>
+      <PropertyRef Name="PermissionId" />
+    </Key>
+    <Property Name="PermissionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PermissionName" Type="varchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="RolePermission">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Role" Type="nvarchar(max)" />
+    <Property Name="NameOfTheUser" Type="nvarchar(max)" />
+    <Property Name="AvailableModules" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="RolePermissions">
+    <Key>
+      <PropertyRef Name="RolePermissionId" />
+    </Key>
+    <Property Name="RolePermissionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RoleId" Type="int" />
+    <Property Name="PermissionId" Type="int" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="RoleID" />
+    </Key>
+    <Property Name="RoleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RolesName" Type="varchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="Setting">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserRole" Type="nvarchar(max)" />
+    <Property Name="Status" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Village">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+    <Property Name="VillageName" Type="nvarchar(max)" />
+    <Property Name="MotherName" Type="nvarchar(max)" />
+    <Property Name="Idno" Type="nvarchar(max)" />
+    <Property Name="Sex" Type="nvarchar(max)" />
+    <Property Name="CatGroup" Type="nvarchar(max)" />
+    <Property Name="NoofMaleChildren" Type="nvarchar(max)" />
+    <Property Name="Headoffamilyname" Type="nvarchar(max)" />
+    <Property Name="NoofFemaleChildren" Type="nvarchar(max)" />
+    <Property Name="FatherName" Type="nvarchar(max)" />
+    <Property Name="OtherMembers" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="VillageChapels">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="VillageName" Type="nvarchar(max)" />
+    <Property Name="ChapelName" Type="nvarchar(max)" />
+    <Property Name="Year" Type="nvarchar(max)" />
+    <Property Name="Capacity" Type="nvarchar(max)" />
+    <Property Name="Historyofthechapel" Type="nvarchar(max)" />
+    <Property Name="FilePath" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Vocation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NameoftheDiocese" Type="nvarchar(max)" />
+    <Property Name="NameoftheCongregation" Type="nvarchar(max)" />
+    <Property Name="Name" Type="nvarchar(max)" />
+    <Property Name="Novice" Type="nvarchar(max)" />
+    <Property Name="PrefixName" Type="nvarchar(max)" />
+    <Property Name="ChruchName" Type="nvarchar(max)" />
+  </EntityType>
+  <Association Name="FK__FamilyMem__HeadF__4E53A1AA">
+    <End Role="HeadFamilyDeatil" Type="Self.HeadFamilyDeatil" Multiplicity="0..1" />
+    <End Role="FamilyMember" Type="Self.FamilyMember" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HeadFamilyDeatil">
+        <PropertyRef Name="HeadFamilyId" />
+      </Principal>
+      <Dependent Role="FamilyMember">
+        <PropertyRef Name="HeadFamilyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FHCReport__FHCId__4F47C5E3">
+    <End Role="FHC" Type="Self.FHC" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="FHCReport" Type="Self.FHCReport" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FHC">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="FHCReport">
+        <PropertyRef Name="FHCId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RolePermi__Permi__5D95E53A">
+    <End Role="Permissions" Type="Self.Permissions" Multiplicity="0..1" />
+    <End Role="RolePermissions" Type="Self.RolePermissions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Permissions">
+        <PropertyRef Name="PermissionId" />
+      </Principal>
+      <Dependent Role="RolePermissions">
+        <PropertyRef Name="PermissionId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RolePermi__RoleI__5CA1C101">
+    <End Role="Roles" Type="Self.Roles" Multiplicity="0..1" />
+    <End Role="RolePermissions" Type="Self.RolePermissions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="RoleID" />
+      </Principal>
+      <Dependent Role="RolePermissions">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Family_HeadOfFamily">
+    <End Role="HeadOfFamily" Type="Self.HeadOfFamily" Multiplicity="1" />
+    <End Role="Family" Type="Self.Family" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HeadOfFamily">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Family">
+        <PropertyRef Name="HOFID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MarriageRecord">
+    <End Role="MarriageRecords" Type="Self.MarriageRecords" Multiplicity="0..1" />
+    <End Role="MarriageReport" Type="Self.MarriageReport" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MarriageRecords">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="MarriageReport">
+        <PropertyRef Name="MarriageRecordId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="CheckFeeHeadingExists" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Year" Type="nvarchar" Mode="In" />
+    <Parameter Name="FeeHeading" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="DeleteBaptismByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteBaptismByRegBaptismNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegBaptismNo" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="DeleteBetrothalByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteBurialByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteCommunityByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteConfirmationByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteCongregationByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteCredentialById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteFamilyByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteHeadOfFamilyByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteHolyCommunionByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteHolyCommunionByRegNumber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="DeleteMarriageByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteMarriageByRegNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNo" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="DeleteParishById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeletePermissionByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteVillageByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteVillageChapelsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="DeleteVocationByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetAllBaptismRecords" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetAllFamilyRecords" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetBaptismDetailsByIDNew" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegBaptismNo" Type="varchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetBaptismDetailsByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FamilyNumber" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetBaptismDetailsByNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetBaptismRecordByRegBaptismNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegBaptismNo" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetBetrothalDetailsByBBaptismName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="BBaptismName" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetBetrothalDetailsByBGBaptismName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="BGbaptismName" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetBetrothalDetailsById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetBillingYears" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+    <Parameter Name="BillingYear" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetBillReportView" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FamilyNumber" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetBurialDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetBurialDetailsByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetBurialDetailsByNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetCertificateDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetCommunityByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetCommunityDetailsByDesignation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Designation" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetConfirmationDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetConfirmationDetailsByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetCongregationByCommunity" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetCongregationById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetCongregationByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetCredentialDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetCredentialDetailsByMember" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="NameOfTheMember" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetCredentialDetailsByStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetFamilyDetailsByChurch" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetFamilyDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetFamilyDetailsByRegNumber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetFamilyNumbersByChurchName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetFeeDetailsByFamilyNumber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FamilyNumber" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetFeeHeadingDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FeeHeadingId" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetFHCDataByRegistrationNumber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetHeadOfFamilyByEthnicity" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Ethnicity" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetHOFDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetHOFDetailsByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetHolyCommunionDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetHolyDetailsById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetMarriageDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetMarriageDetailsByBrideGroomName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="BrideGroomName" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetMarriageDetailsByBrideName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="BrideName" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetMarriageDetailsById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetMarriageDetailsByRegNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNo" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetParishDetailsByAddress" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Address" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetParishDetailsByContact" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Contact" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetParishDetailsByEmailId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="EmailId" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetParishDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetPermissionByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetPermissionByModules" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="AvailableModules" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetPSPVillageByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetPSPVillageByIDNO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="IdNo" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetPSPVillageByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetTopFeeHeadings" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+    <Parameter Name="FeeHeading" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="GetVillageByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GetVillageByVillageChapels" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetVillageByVillageName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetVillageByVillageYear" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetVocationByCongregation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Congregation" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetVocationByDiocese" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Diocese" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetVocationByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="GetVocationDetailsById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="GeyHolyDetailsByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertBaptismDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="BaptismDetailsXML" Type="xml" Mode="In" />
+    <Parameter Name="ChruchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="InsertBetrothalDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="DateOfBetrothal" Type="date" Mode="In" />
+    <Parameter Name="BGbaptismName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGSurname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGAddress" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGParish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGSuiChurch" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGParishDio" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGDOBirth" Type="date" Mode="In" />
+    <Parameter Name="BGDOBaptism" Type="date" Mode="In" />
+    <Parameter Name="BGPlaceOfBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BBaptismName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BSurname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BAddress" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BParish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BSuriChruch" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BParishDio" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BDOBrith" Type="date" Mode="In" />
+    <Parameter Name="BDOBaptism" Type="date" Mode="In" />
+    <Parameter Name="BPlaceOfBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="SignOfBrideGroom" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="SignOfBride" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W1Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W1Parish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W1Sign" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W2Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W2Parish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W2Sign" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DOBanns" Type="date" Mode="In" />
+    <Parameter Name="DOMarriage" Type="date" Mode="In" />
+    <Parameter Name="PlaceOfMarriage" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PermissionObtined" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameAndSignOfPriest" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remarks" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertBurialDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Age" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PartnerName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Community" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateOfDeath" Type="date" Mode="In" />
+    <Parameter Name="DateOfBurial" Type="date" Mode="In" />
+    <Parameter Name="Cemetery" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remarks" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ParishPrist" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateOfDeathStr" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateOfBurialStr" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceOfBurial" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Profession" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FamilyNoInParishReg" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ParishDioOfOrigin" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Confession" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="HolyCommunion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="AnointingOfSick" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CauseOfDeath" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceBurial" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherTongue" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DOB" Type="date" Mode="In" />
+    <Parameter Name="id" Type="int" Mode="InOut" />
+  </Function>
+  <Function Name="InsertCommunityDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CommunityName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MemberID" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FromYear" Type="date" Mode="In" />
+    <Parameter Name="ToYear" Type="date" Mode="In" />
+    <Parameter Name="Phoneno" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Mailid" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Designation" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertConfirmationDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofBaptism" Type="date" Mode="In" />
+    <Parameter Name="PlaceofBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofConfirmation" Type="date" Mode="In" />
+    <Parameter Name="PlaceofConfirmation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MinisterofConfirmation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertCongregationDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CommunityName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PrefixName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PhoneNo" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertCredentialDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameOfTheMember" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Role" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertDetailsBilling" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FamilyNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="TotalAmount" Type="decimal" Mode="In" />
+    <Parameter Name="ReceivedAmount" Type="decimal" Mode="In" />
+    <Parameter Name="DueAmount" Type="decimal" Mode="In" />
+    <Parameter Name="Year" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="InsertFamilyDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="HOFID" Type="int" Mode="In" />
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofBirth" Type="date" Mode="In" />
+    <Parameter Name="Country" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Place" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PBChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PBChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofConfirmation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCChruchPristName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Dateoffirstcommunion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCOChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCOChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Nameoftheschools" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Placeoftheschools" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Qualification" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Occupation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofMarriage" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PMChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PMChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MassPreferance" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChurchActivities" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofAnointment" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceofAnointment" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofDeath" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Cemetary" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OtherDetails" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FamilyMember" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertFeeDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FeeHeading" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="Amount" Type="decimal" Mode="In" />
+    <Parameter Name="Year" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="InsertFHCData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="Place" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfFHC" Type="date" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar" Mode="In" />
+    <Parameter Name="Parish" Type="nvarchar" Mode="In" />
+    <Parameter Name="Church" Type="nvarchar" Mode="In" />
+    <Parameter Name="FirstName" Type="nvarchar" Mode="In" />
+    <Parameter Name="LastName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Dob" Type="date" Mode="In" />
+    <Parameter Name="Gender" Type="nvarchar" Mode="In" />
+    <Parameter Name="Age" Type="nvarchar" Mode="In" />
+    <Parameter Name="ParishBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfBaptism" Type="date" Mode="In" />
+    <Parameter Name="Father" Type="nvarchar" Mode="In" />
+    <Parameter Name="Mother" Type="nvarchar" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertHeadFamilyDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="HeadName" Type="nvarchar" Mode="In" />
+    <Parameter Name="PhoneNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="PersonalEmail" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfRegistration" Type="datetime" Mode="In" />
+    <Parameter Name="HeadNativeParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="PreviousParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="Ethnicity" Type="nvarchar" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar" Mode="In" />
+    <Parameter Name="LanguageCommunity" Type="nvarchar" Mode="In" />
+    <Parameter Name="Zone" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZoneCode" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZonePatron" Type="nvarchar" Mode="In" />
+    <Parameter Name="DoorNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="Street" Type="nvarchar" Mode="In" />
+    <Parameter Name="State" Type="nvarchar" Mode="In" />
+    <Parameter Name="PinCode" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZoneBcc" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentDoorNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentStreet" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentState" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentPin" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentZoneBcc" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="InsertHeadOfFamilyDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Ethnicity" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OfficePhoneNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PersonalPhoneNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DoorNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="StreetNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="State" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Zone" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OfficeEmail" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PersonalEmail" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DocAttached" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="AddtionalInfo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ExtraordinaryPersons" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FormerParishBook" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="YearofjoiningOLSHParish" Type="date" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OtherDetails" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ZoneName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ZoneCode" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ZonePatron" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="id" Type="int" Mode="InOut" />
+    <Parameter Name="FamilyNumber" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="InsertHolyCommunionDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="SurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateoffirstCommunion" Type="date" Mode="In" />
+    <Parameter Name="PlaceoffirstCommunion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameSurnameoffather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameSurnamofMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remark" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertMarriageDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Marriageheldattheparishof" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="RegisterNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Dateofmarriage" Type="date" Mode="In" />
+    <Parameter Name="Placeofmarriage" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomFatherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomFatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomMotherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomMotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideFatherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideFatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideMotherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideMotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomDOBAge" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegDOBAge" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomReligion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideReligion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomNationality" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideNationality" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomDomicile" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideDomicile" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomOccupation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideOccupation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessName1" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessSurName1" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessDomicile1" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessName2" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessSurName2" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessDomicile2" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remarks" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideFamilyNumber" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomFamilyNumber" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertMarriageFormDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfMarriage" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfMarriage" Type="datetime" Mode="In" />
+    <Parameter Name="MinisterOfMarriage" Type="nvarchar" Mode="In" />
+    <Parameter Name="ChurchOfMarriage" Type="nvarchar" Mode="In" />
+    <Parameter Name="IsReligionConversion" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomBaptismParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideBaptismParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomSurname" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideSurname" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDOB" Type="datetime" Mode="In" />
+    <Parameter Name="BrideDOB" Type="datetime" Mode="In" />
+    <Parameter Name="BridegroomAge" Type="int" Mode="In" />
+    <Parameter Name="BrideAge" Type="int" Mode="In" />
+    <Parameter Name="BridegroomPOB" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridePOB" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomStatus" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideStatus" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDofBaptism" Type="datetime" Mode="In" />
+    <Parameter Name="BrideDofBaptism" Type="datetime" Mode="In" />
+    <Parameter Name="BridegroomCofBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideCofBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDofConfirmation" Type="datetime" Mode="In" />
+    <Parameter Name="BrideCofConfirmation" Type="datetime" Mode="In" />
+    <Parameter Name="BridegroomPofConfirmation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridePofConfirmation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomReAddress" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideReAddress" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomCountry" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideCountry" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomFName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideFName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomMName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideMName" Type="nvarchar" Mode="In" />
+    <Parameter Name="AttendedCourse" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomWName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideWName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDomicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideDomicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="BannLicence" Type="nvarchar" Mode="In" />
+    <Parameter Name="Impediments" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="InsertParishDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChurchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Address" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Contact" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="EmailId" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Logo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CopyRight" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertPSPVillageDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="VillageName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Idno" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CatGroup" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NoofMaleChildren" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Headoffamilyname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NoofFemaleChildren" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OtherMembers" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertVillageChapels" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="VillageName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChapelName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Year" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Capacity" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Historyofthechapel" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="InsertVocationDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameoftheDiocese" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameoftheCongregation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Novice" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PrefixName" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="ReplaceAll" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="nvarchar(max)">
+    <Parameter Name="text" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="SettingAdd" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserRole" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="Settingdelete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="Settingid" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="Settingupdate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="UserRole" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="SettingUserRole" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserRole" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateBaptismByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+    <Parameter Name="No" Type="nvarchar" Mode="In" />
+    <Parameter Name="DOBaptism" Type="date" Mode="In" />
+    <Parameter Name="DOB" Type="date" Mode="In" />
+    <Parameter Name="Age" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="MotherTongue" Type="nvarchar" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Sakrament" Type="nvarchar" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar" Mode="In" />
+    <Parameter Name="MotherSurName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Nationality" Type="nvarchar" Mode="In" />
+    <Parameter Name="Domicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="Occupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodFather" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodMother" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceofBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar" Mode="In" />
+    <Parameter Name="Remark" Type="nvarchar" Mode="In" />
+    <Parameter Name="BaptimalName" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodMotherParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodFatherParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="FamilyNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZoneName" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZoneCode" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZonePatron" Type="nvarchar" Mode="In" />
+    <Parameter Name="Remark1" Type="nvarchar" Mode="In" />
+    <Parameter Name="MOD" Type="date" Mode="In" />
+    <Parameter Name="PlaceMarriage" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="UpdateBaptismRecordByRegBaptismNo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegBaptismNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceofBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateofBaptism" Type="date" Mode="In" />
+    <Parameter Name="BaptismCountry" Type="nvarchar" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar" Mode="In" />
+    <Parameter Name="FirstName" Type="nvarchar" Mode="In" />
+    <Parameter Name="LastName" Type="nvarchar" Mode="In" />
+    <Parameter Name="DOB" Type="date" Mode="In" />
+    <Parameter Name="Age" Type="int" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar" Mode="In" />
+    <Parameter Name="Gender" Type="nvarchar" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar" Mode="In" />
+    <Parameter Name="FReligion" Type="nvarchar" Mode="In" />
+    <Parameter Name="MReligion" Type="nvarchar" Mode="In" />
+    <Parameter Name="FDomicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="MDomicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="FOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="MOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodParent1" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodParent2" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodParentplace1" Type="nvarchar" Mode="In" />
+    <Parameter Name="GodParentplace2" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar" Mode="In" />
+    <Parameter Name="ConfirmationDate" Type="date" Mode="In" />
+    <Parameter Name="ConfirmationRegister" Type="nvarchar" Mode="In" />
+    <Parameter Name="ConfirmationPlace" Type="nvarchar" Mode="In" />
+    <Parameter Name="FhcDate" Type="date" Mode="In" />
+    <Parameter Name="FhcRegister" Type="nvarchar" Mode="In" />
+    <Parameter Name="FhcPlace" Type="nvarchar" Mode="In" />
+    <Parameter Name="MarriageDate" Type="date" Mode="In" />
+    <Parameter Name="MarriedInParish" Type="bit" Mode="In" />
+    <Parameter Name="MarriedRegister" Type="nvarchar" Mode="In" />
+    <Parameter Name="MarriagePlace" Type="nvarchar" Mode="In" />
+    <Parameter Name="Spouse" Type="nvarchar" Mode="In" />
+    <Parameter Name="DeathDate" Type="date" Mode="In" />
+    <Parameter Name="DeathRegister" Type="nvarchar" Mode="In" />
+    <Parameter Name="DeathPlace" Type="nvarchar" Mode="In" />
+    <Parameter Name="SocialOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="Community" Type="nvarchar" Mode="In" />
+    <Parameter Name="Remark1" Type="nvarchar" Mode="In" />
+    <Parameter Name="Remark2" Type="nvarchar" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="UpdateBetrothalById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="DateOfBetrothal" Type="date" Mode="In" />
+    <Parameter Name="BGbaptismName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGSurname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGAddress" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGParish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGSuiChurch" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGParishDio" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BGDOBirth" Type="date" Mode="In" />
+    <Parameter Name="BGDOBaptism" Type="date" Mode="In" />
+    <Parameter Name="BGPlaceOfBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BBaptismName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BSurname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BAddress" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BParish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BSuriChruch" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BParishDio" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BDOBrith" Type="date" Mode="In" />
+    <Parameter Name="BDOBaptism" Type="date" Mode="In" />
+    <Parameter Name="BPlaceOfBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="SignOfBrideGroom" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="SignOfBride" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W1Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W1Parish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W1Sign" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W2Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W2Parish" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="W2Sign" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DOBanns" Type="date" Mode="In" />
+    <Parameter Name="DOMarriage" Type="date" Mode="In" />
+    <Parameter Name="PlaceOfMarriage" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PermissionObtined" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameAndSignOfPriest" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remarks" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateBurialById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+    <Parameter Name="Age" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Cemetery" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Community" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateOfBurial" Type="date" Mode="In" />
+    <Parameter Name="DateOfDeath" Type="date" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ParishPrist" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PartnerName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remarks" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceOfBurial" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Profession" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FamilyNoInParishReg" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ParishDioOfOrigin" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Confession" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="HolyCommunion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="AnointingOfSick" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CauseOfDeath" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdateCommunityByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CommunityName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MemberID" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FromYear" Type="date" Mode="In" />
+    <Parameter Name="ToYear" Type="date" Mode="In" />
+    <Parameter Name="Phoneno" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Mailid" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Designation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateConfirmationDetailsById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofBaptism" Type="date" Mode="In" />
+    <Parameter Name="PlaceofBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofConfirmation" Type="date" Mode="In" />
+    <Parameter Name="PlaceofConfirmation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MinisterofConfirmation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateCongregationById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CommunityName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PrefixName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PhoneNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateCredentialDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="UserName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameOfTheMember" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Role" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdateFamilyDetailsById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="HOFID" Type="int" Mode="In" />
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofBirth" Type="date" Mode="In" />
+    <Parameter Name="Country" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Place" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofBaptism" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PBChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PBChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodFather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="GodMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofConfirmation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCChruchPristName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Dateoffirstcommunion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCOChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PCOChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Nameoftheschools" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Placeoftheschools" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Qualification" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Occupation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofMarriage" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PMChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PMChruchPlace" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MassPreferance" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChurchActivities" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofAnointment" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PlaceofAnointment" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateofDeath" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Cemetary" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OtherDetails" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FamilyMember" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdateFHCAndReports" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Id" Type="int" Mode="In" />
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="Place" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfFHC" Type="date" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar" Mode="In" />
+    <Parameter Name="CountryOfFHC" Type="nvarchar" Mode="In" />
+    <Parameter Name="Church" Type="nvarchar" Mode="In" />
+    <Parameter Name="FirstName" Type="nvarchar" Mode="In" />
+    <Parameter Name="LastName" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfBirth" Type="date" Mode="In" />
+    <Parameter Name="Gender" Type="nvarchar" Mode="In" />
+    <Parameter Name="Age" Type="int" Mode="In" />
+    <Parameter Name="ParishOfBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfBaptism" Type="date" Mode="In" />
+    <Parameter Name="Father" Type="nvarchar" Mode="In" />
+    <Parameter Name="Mother" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdateFHCData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="Place" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfFHC" Type="date" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar" Mode="In" />
+    <Parameter Name="Parish" Type="nvarchar" Mode="In" />
+    <Parameter Name="Church" Type="nvarchar" Mode="In" />
+    <Parameter Name="FirstName" Type="nvarchar" Mode="In" />
+    <Parameter Name="LastName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Dob" Type="date" Mode="In" />
+    <Parameter Name="Gender" Type="nvarchar" Mode="In" />
+    <Parameter Name="Age" Type="nvarchar" Mode="In" />
+    <Parameter Name="ParishBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBirth" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfBaptism" Type="date" Mode="In" />
+    <Parameter Name="Father" Type="nvarchar" Mode="In" />
+    <Parameter Name="Mother" Type="nvarchar" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdateHeadFamily" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="HeadName" Type="nvarchar" Mode="In" />
+    <Parameter Name="PhoneNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="PersonalEmail" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfRegistration" Type="datetime" Mode="In" />
+    <Parameter Name="HeadNativeParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="PreviousParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="Ethnicity" Type="nvarchar" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar" Mode="In" />
+    <Parameter Name="LanguageCommunity" Type="nvarchar" Mode="In" />
+    <Parameter Name="Zone" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZoneCode" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZonePatron" Type="nvarchar" Mode="In" />
+    <Parameter Name="DoorNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="Street" Type="nvarchar" Mode="In" />
+    <Parameter Name="State" Type="nvarchar" Mode="In" />
+    <Parameter Name="PinCode" Type="nvarchar" Mode="In" />
+    <Parameter Name="ZoneBcc" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentDoorNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentStreet" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentState" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentPin" Type="nvarchar" Mode="In" />
+    <Parameter Name="PermanentZoneBcc" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="UpdateHOFamilyDetailsByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Ethnicity" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OfficePhoneNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PersonalPhoneNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DoorNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="StreetNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="State" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Zone" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OfficeEmail" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PersonalEmail" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DocAttached" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="AddtionalInfo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ExtraordinaryPersons" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FormerParishBook" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="YearofjoiningOLSHParish" Type="date" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OtherDetails" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateHolyById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="SurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="DateoffirstCommunion" Type="date" Mode="In" />
+    <Parameter Name="PlaceoffirstCommunion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameSurnameoffather" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameSurnamofMother" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Residence" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remark" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="No" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateMarriageById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Marriageheldattheparishof" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="RegisterNo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Dateofmarriage" Type="date" Mode="In" />
+    <Parameter Name="Placeofmarriage" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Surname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomFatherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomFatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomMotherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomMotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideFatherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideFatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideMotherSurName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideMotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomDOBAge" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegDOBAge" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomReligion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideReligion" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomNationality" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideNationality" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomDomicile" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideDomicile" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BridegroomOccupation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="BrideOccupation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessName1" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessSurName1" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessDomicile1" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessName2" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessSurName2" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="WitnessDomicile2" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Minister" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Remarks" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateMarriageDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RegistrationNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="PlaceOfMarriage" Type="nvarchar" Mode="In" />
+    <Parameter Name="DateOfMarriage" Type="datetime" Mode="In" />
+    <Parameter Name="MinisterOfMarriage" Type="nvarchar" Mode="In" />
+    <Parameter Name="ChurchOfMarriage" Type="nvarchar" Mode="In" />
+    <Parameter Name="IsReligionConversion" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomBaptismParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideBaptismParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideParish" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomSurname" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideSurname" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDOB" Type="datetime" Mode="In" />
+    <Parameter Name="BrideDOB" Type="datetime" Mode="In" />
+    <Parameter Name="BridegroomAge" Type="int" Mode="In" />
+    <Parameter Name="BrideAge" Type="int" Mode="In" />
+    <Parameter Name="BridegroomPOB" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridePOB" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomStatus" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideStatus" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDofBaptism" Type="datetime" Mode="In" />
+    <Parameter Name="BrideDofBaptism" Type="datetime" Mode="In" />
+    <Parameter Name="BridegroomCofBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideCofBaptism" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDofConfirmation" Type="datetime" Mode="In" />
+    <Parameter Name="BrideCofConfirmation" Type="datetime" Mode="In" />
+    <Parameter Name="BridegroomPofConfirmation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridePofConfirmation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideOccupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomReAddress" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideReAddress" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomCountry" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideCountry" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomFName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideFName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomMName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideMName" Type="nvarchar" Mode="In" />
+    <Parameter Name="AttendedCourse" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomWName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideWName" Type="nvarchar" Mode="In" />
+    <Parameter Name="BridegroomDomicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="BrideDomicile" Type="nvarchar" Mode="In" />
+    <Parameter Name="BannLicence" Type="nvarchar" Mode="In" />
+    <Parameter Name="Impediments" Type="nvarchar" Mode="In" />
+    <Parameter Name="Notes" Type="nvarchar" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="UpdateParishDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="ChurchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Address" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Contact" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="EmailId" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Logo" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CopyRight" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdatePermission" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Role" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameOfTheUser" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="AvailableModules" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <Function Name="UpdatePSPVillageByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="VillageName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="MotherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Idno" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Sex" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CatGroup" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NoofMaleChildren" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Headoffamilyname" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NoofFemaleChildren" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="FatherName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="OtherMembers" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateVillageChapels" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="VillageName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="ChapelName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Year" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Capacity" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Historyofthechapel" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="UpdateVocationByID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ChruchName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameoftheDiocese" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="NameoftheCongregation" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Novice" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="PrefixName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="ValidateUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserName" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar(max)" Mode="In" />
+  </Function>
+  <EntityContainer Name="DbModelStoreContainer">
+    <EntitySet Name="Baptism" EntityType="Self.Baptism" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BaptismRecords" EntityType="Self.BaptismRecords" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Betrothal" EntityType="Self.Betrothal" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Billing" EntityType="Self.Billing" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BillingYear" EntityType="Self.BillingYear" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Burial" EntityType="Self.Burial" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Community" EntityType="Self.Community" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Confirmation" EntityType="Self.Confirmation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Congregation" EntityType="Self.Congregation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DetailsBilling" EntityType="Self.DetailsBilling" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Family" EntityType="Self.Family" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FamilyMember" EntityType="Self.FamilyMember" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeHeading" EntityType="Self.FeeHeading" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Fees" EntityType="Self.Fees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FHC" EntityType="Self.FHC" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FHCReport" EntityType="Self.FHCReport" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="HeadFamilyDeatil" EntityType="Self.HeadFamilyDeatil" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="HeadOfFamily" EntityType="Self.HeadOfFamily" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="HolyCommunion" EntityType="Self.HolyCommunion" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Login" EntityType="Self.Login" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LoginCredential" EntityType="Self.LoginCredential" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Marriage" EntityType="Self.Marriage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MarriageRecords" EntityType="Self.MarriageRecords" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MarriageReport" EntityType="Self.MarriageReport" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Parish" EntityType="Self.Parish" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Permissions" EntityType="Self.Permissions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RolePermission" EntityType="Self.RolePermission" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RolePermissions" EntityType="Self.RolePermissions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Setting" EntityType="Self.Setting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Village" EntityType="Self.Village" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="VillageChapels" EntityType="Self.VillageChapels" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Vocation" EntityType="Self.Vocation" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__FamilyMem__HeadF__4E53A1AA" Association="Self.FK__FamilyMem__HeadF__4E53A1AA">
+      <End Role="HeadFamilyDeatil" EntitySet="HeadFamilyDeatil" />
+      <End Role="FamilyMember" EntitySet="FamilyMember" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FHCReport__FHCId__4F47C5E3" Association="Self.FK__FHCReport__FHCId__4F47C5E3">
+      <End Role="FHC" EntitySet="FHC" />
+      <End Role="FHCReport" EntitySet="FHCReport" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RolePermi__Permi__5D95E53A" Association="Self.FK__RolePermi__Permi__5D95E53A">
+      <End Role="Permissions" EntitySet="Permissions" />
+      <End Role="RolePermissions" EntitySet="RolePermissions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RolePermi__RoleI__5CA1C101" Association="Self.FK__RolePermi__RoleI__5CA1C101">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="RolePermissions" EntitySet="RolePermissions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Family_HeadOfFamily" Association="Self.FK_Family_HeadOfFamily">
+      <End Role="HeadOfFamily" EntitySet="HeadOfFamily" />
+      <End Role="Family" EntitySet="Family" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MarriageRecord" Association="Self.FK_MarriageRecord">
+      <End Role="MarriageRecords" EntitySet="MarriageRecords" />
+      <End Role="MarriageReport" EntitySet="MarriageReport" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

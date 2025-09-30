@@ -1,0 +1,579 @@
+@model PSP.Models.Chruch.DashBoard.DonationMaster
+@using PSP.Models.Chruch.DashBoard
+@using PSP.BusinessLogic.Chruch
+@{
+    ViewBag.Title = "ViewMassBooking";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .text-danger {
+        color: red;
+    }
+
+    .error {
+        color: red;
+        font-size: small;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+
+    .table-container {
+        margin-bottom: 30px;
+    }
+
+    .form-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .form-heading {
+        margin-bottom: 20px;
+    }
+
+    .form-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .form-header .btn {
+            margin-right: 10px;
+        }
+
+    .table-container {
+        border: none;
+    }
+
+    .table {
+        border-collapse: collapse;
+    }
+
+        .table td, .table th {
+            border: none;
+        }
+
+    .form-control {
+        border: 1px solid #ced4da;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.2rem;
+    }
+
+        .form-group label {
+            margin-right: 0.2rem;
+            min-width: 100px; /* Adjust as needed */
+            font-size: small;
+        }
+
+        .form-group input {
+            flex: 1;
+        }
+
+    .fixed-width {
+        width: 150px; /* Adjust width as needed */
+    }
+
+    .centered-label {
+        display: flex;
+        align-items: center; /* Vertical center */
+        justify-content: center; /* Horizontal center */
+        height: 100%; /* Full height of the parent element */
+    }
+
+    .border-left-only {
+        border-left: 1px solid #ced4da; /* Adjust border width and color as needed */
+        padding-left: 10px; /* Optional: Adds space between the border and the content */
+    }
+
+    .checkbox-inline {
+        margin-right: 15px; /* Space between checkboxes */
+    }
+
+    .navbar-custom {
+        display: flex;
+        background-color: #f8f9fa;
+        padding: 2px;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 2px; /* Space between navbar and content */
+    }
+
+    .nav-item {
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+        .nav-item:hover {
+            background-color: #e2e6ea;
+        }
+
+    .hidden {
+        display: none;
+    }
+
+    .visible {
+        display: block;
+    }
+
+    .form-container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+</style>
+<script src="~/js/jquery.min.js"></script>
+<link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+
+
+
+<section class="wrapper">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <div class="form-header">
+                        @*<a href="/Donar/Viewdonar" class="btn btn-secondary">Back</a>
+                            <button class="btn btn-primary" onclick="ViewMassBooking()" type="submit">Submit</button>*@
+                    </div>
+                    <div>
+                        <form action="/Donar/RegistrationPage" method="POST">
+                            <!-- Set your action URL where you want to post the form data -->
+                            <a href="/Donar/ViewDonar" class="btn btn-secondary">Back</a>
+                            <button type="submit" class="btn btn-primary" style="background-color: #2068b4;">Submit</button>
+                            <h3 class="form-heading" style="padding-top: 12px">
+                                Donation
+                            </h3>
+
+                            <div class="container">
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                                        @Html.HiddenFor(x => x.DonationId)
+                                        @Html.HiddenFor(x => x.ChurchName, new { @class = "form-control", @Value = "St.JOHN THE EVANLIST CHURCH", @Id = "ChruchName" })
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Name</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @*<input id="txtFName" class="form-control" type="text" required />*@
+                                                @Html.TextBoxFor(z => z.DonarName, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Phone Number</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.TextBoxFor(x => x.DonarContact, new { @Class = "form-control contactNo" })
+                                                @*<input class="form-control" type="tel" placeholder="Personal" id="txtPNo" required>*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input2">Address</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.TextBoxFor(x => x.DonarAddress, new { @Class = "form-control" })
+                                                @*<input class="form-control" type="text" id="txtBridegroomReAddress" required>*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Select Country</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.DropDownListFor(model => model.DonarCountry, (IEnumerable<SelectListItem>)ViewBag.CountryList, new { @class = "custom-select", id = "Country" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="row">*@
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input2">Personal Email</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @*<input class="form-control" type="email" placeholder="Personal" id="txtPersonalEmail" required>*@
+                                                @Html.TextBoxFor(x => x.DonarEmail, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input2">Donar Pan No</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @*<input class="form-control" type="email" placeholder="Personal" id="txtPersonalEmail" required>*@
+                                                @Html.TextBoxFor(x => x.DonarPANCardNo, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Payment Mode</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @*<select class="form-control payment-dropdown" id="payment_mode" name="payment_made">
+                                                        <option value="yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>*@
+                                                @Html.DropDownListFor(model => model.PaymentMode,
+                                                new List<SelectListItem>
+                                                {
+                                                    new SelectListItem { Text = "Cash", Value = "Cash" },
+                                                    new SelectListItem { Text = "Cheque", Value = "Cheque" },
+                                                    new SelectListItem { Text = "Bank Transfer", Value = "Bank Transfer" },
+                                                    new SelectListItem { Text = "UPI", Value = "UPI" },
+                                                    new SelectListItem { Text = "Other", Value = "Other" }
+                                                },
+                                                new { @class = "form-control", id = "payment_mode" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Donar GST No</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.TextBoxFor(x => x.DonarGSTNo, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Donation Type</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.TextBoxFor(x => x.DonationType, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Description</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.TextBoxFor(x => x.Description, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @*<div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Donation Type</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.DonationType, new { @Class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Description</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.Description, new { @Class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>*@
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Amount</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                @Html.TextBoxFor(x => x.PaidAmount, new { @Class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div id="TransactionNo">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Cheque No</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.ChequeNo, new { @Class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Bank Name</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.BankName, new { @Class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">IFSC Code</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.IFSCCode, new { @Class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Transaction No</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.TransactionNo, new { @Class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Transaction Date</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.TransactionDate, new { @Class = "form-control" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            @Html.HiddenFor(x => x.CreatedBy)
+                            @Html.HiddenFor(x => x.UpdatedBy)
+                            @Html.HiddenFor(x => x.UpdatedDate)
+                            @Html.HiddenFor(x => x.UpdatedBy)
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script src="~/js/BaptismJS.js"></script>
+
+
+<script>
+    $(document).ready(function () {
+        GetDonationType();
+        GetTransactionDetails();
+        $('#payment_mode').on('change', function ()
+        {
+            GetDonationType();
+            GetTransactionDetails();
+        })
+
+    });
+    function restrictSelection(clickedCheckbox) {
+        // Get all checkboxes with the same name
+        const checkboxes = document.querySelectorAll('input[name="mass_offering"]');
+
+        // If the clicked checkbox is already checked, uncheck all others
+        checkboxes.forEach(checkbox => {
+            if (checkbox !== clickedCheckbox && checkbox.checked) {
+                checkbox.checked = false;
+            }
+        });
+
+        // Show or hide the special intention textbox based on the checkbox status
+        const specialIntentionCheckbox = document.getElementById('special_intention');
+        const specialIntentionTextbox = document.getElementById('specialIntentionTextbox');
+
+        // Show the textbox if "Special Intention" is checked, otherwise hide it
+        if (specialIntentionCheckbox.checked) {
+            specialIntentionTextbox.style.display = 'block';
+        } else {
+            specialIntentionTextbox.style.display = 'none';
+        }
+    }
+    function GetDonationType() {
+        debugger
+        if ($("#payment_mode").val() != "Other") {
+            $("#DonationType").val('Money')
+        }
+        else {
+            $("#DonationType").val('')
+        }
+    }
+    function GetTransactionDetails() {
+        debugger
+        var mode = $("#payment_mode").val();
+        if (mode !== "Cash" && mode !== "Other") {
+            $("#TransactionNo").show();
+           
+        } else {
+            $("#TransactionNo").hide(); 
+        }
+    }
+</script>
+
+
+<script>
+    function restrictPaymentSelection(clickedCheckbox) {
+        // Get all checkboxes with the same name
+        const checkboxes = document.querySelectorAll('input[name="payment_made"]');
+
+        // If the clicked checkbox is already checked, uncheck all others
+        checkboxes.forEach(checkbox => {
+            if (checkbox !== clickedCheckbox && checkbox.checked) {
+                checkbox.checked = false;
+            }
+        });
+    }
+</script>
+
+<style>
+    /* Increase the size of the checkboxes */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Optional: If you want to adjust the label size or spacing */
+    .form-check-label {
+        font-size: 18px; /* Larger text */
+        margin-left: 10px; /* Space between checkbox and label */
+    }
+
+    /* Optional: Styling for the textbox */
+    .form-group {
+        margin-top: 15px;
+    }
+
+    /* Increase the size of the checkboxes */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Optional: If you want to adjust the label size or spacing */
+    .form-check-label {
+        font-size: 18px; /* Larger text */
+        margin-left: 10px; /* Space between checkbox and label */
+    }
+    /*    dropdown*/
+    /* Increase the size of the dropdown */
+    .custom-select {
+        width: 100%; /* Make the dropdown take full width */
+        padding: 9px; /* Increase the padding inside the dropdown */
+        font-size: px; /* Increase the font size */
+        border: 1px solid #d3d3d3; /* Set a light border color */
+        border-radius: 4px; /* Optionally add rounded corners */
+        background-color: #f9f9f9; /* Optional: Change background color to make it lighter */
+    }
+
+        /* Optional: Focus state for the dropdown */
+        .custom-select:focus {
+            border-color: #a1a1a1; /* Slightly darker border when focused */
+            outline: none; /* Remove the default outline on focus */
+        }
+    /*    new*/
+    /* Optional: Adjust the checkbox size */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Optional: Space between each checkbox */
+    .d-inline-block {
+        margin-right: 20px; /* Adjust the spacing between checkboxes */
+    }
+    /* Optional: Adjust the checkbox size */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Align the checkboxes and labels next to each other */
+    .d-inline-flex {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Optional: Adjust space between checkbox and label */
+    .ms-2 {
+        margin-left: 8px;
+    }
+
+    /* Optional: Space between checkboxes */
+    .me-3 {
+        margin-right: 15px;
+    }
+
+    /* Default font color for the dropdown */
+    .payment-dropdown {
+        color: #666; /* Light gray color */
+    }
+
+        /* When the dropdown is focused (clicked), change the text color */
+        .payment-dropdown:focus {
+            color: #000; /* Black color when the dropdown is active */
+            border-color: #007bff; /* Optional: change the border color to indicate focus */
+        }
+
+        /* When hovering over the options in the dropdown, change their color */
+        .payment-dropdown option {
+            color: #000; /* Set option color to black by default */
+        }
+
+            .payment-dropdown option:hover {
+                color: #007bff; /* Blue color when hovering over an option */
+            }
+</style>
+
+
+
+

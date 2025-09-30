@@ -1,0 +1,200 @@
+@model PSP.Models.Chruch.DashBoard.LadiesOfCharity
+@using PSP.Models.Chruch.DashBoard
+@using PSP.BusinessLogic.Chruch
+@{
+    ViewBag.Title = "CreateLadiesOfCharity";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    DashBoardPages dashBoardPages = new DashBoardPages();
+    List<Zone> zone = new List<Zone>();
+    List<DropDownMaster> Designation = new List<DropDownMaster>();
+    List<DropDownMaster> Category = new List<DropDownMaster>();
+    zone = dashBoardPages.GetZoneDetails("1", null);
+    Designation = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Designation");
+    Category = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Category");
+}
+<h2>Ladies Of Charity</h2>
+
+<section class="wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <form action="/PSP/AddLadiesOfCharity" method="POST">
+                        <div class="form-header">
+                            <a href="/PSP/ShowLadiesOfCharity" class="btn btn-secondary">Back</a>
+                            <button type="submit" class="btn btn-primary" style="background-color: #2068b4;">Submit</button>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                            @Html.HiddenFor(x => x.Id)
+                            @Html.HiddenFor(x => x.ChruchName, new { @class = "form-control", @Value = "St.JOHN THE EVANLIST CHURCH" })
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="name">
+                                            Name
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="nameInput">*@
+                                        @Html.TextBoxFor(x => x.PersonName, new { @Class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="zone">
+                                            Zone
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.DropDownListFor(model => model.Zone, new SelectList(zone, "Id", "ZoneCode"), "Select Zone", new { @class = "form-control Select2" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="designation">
+                                            Designation
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.DropDownListFor(model => model.Designation, new SelectList(Designation, "ID", "ValueName"), "Select Designation", new { @class = "form-control Select2" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Contact
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="contactInput">*@
+                                        @Html.TextBoxFor(x => x.Contact, new { @Class = "form-control contactNo" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Category
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="contactInput">*@
+                                        @Html.DropDownListFor(model => model.Category, new SelectList(Category, "ID", "ValueName"), "Select Category", new { @class = "form-control Select2", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="CollgeRow" style="display:none;">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label id="CollegeName">
+                                            College
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="Office">*@
+                                        @Html.TextBoxFor(x => x.OfficeName, new { @Class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label id="DesignationName">
+                                            Studying
+                                        </label>
+
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(x => x.WorkingName, new { @Class = "form-control"})
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    $(document).ready(function () {
+        function updateFieldsBasedOnCategory() {
+            var selectedCategory = $("#Category option:selected").text();
+
+            if (selectedCategory === "Student") {
+                $("#OfficeName").prop("required", true);
+                $("#WorkingName").prop("required", true);
+                $("#CollegeName").text("College");
+                $("#DesignationName").text("Studying");
+                $('#CollgeRow').show();
+            }
+            else if (selectedCategory === "Working") {
+                $("#OfficeName").prop("required", true);
+                $("#WorkingName").prop("required", true);
+                $("#CollegeName").text("Company");
+                $("#DesignationName").text("Designation");
+                $('#CollgeRow').show();
+            }
+            else {
+                $('#CollgeRow').hide();
+                $("#OfficeName").removeAttr("required");
+                $("#WorkingName").removeAttr("required");
+            }
+        }
+
+        // Run this function when category changes
+        $("#Category").change(updateFieldsBasedOnCategory);
+
+        // Run this function on page load (for update mode)
+        updateFieldsBasedOnCategory();
+    });
+</script>
+@*<script>
+    function AddNewLadiesOfCharity() {
+        const formData = {
+            churchName: '1',
+            PersonName: document.getElementById('nameInput').value,
+            Zone: document.getElementById('zoneSelect').value,
+            Designation: document.getElementById('desigSelect').value,
+            Contact: document.getElementById('contactInput').value,
+            ChruchName: document.getElementById('ddChruchName') ? document.getElementById('ddChruchName').value : ''
+        };
+
+        console.log(formData);
+
+        $.ajax({
+            url: 'AddLadiesOfCharity',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function (response) {
+                console.log(response);
+                alert(response.message);
+                if (response.message == "Successfully added LadiesOfCharity") {
+                    //location.reload();
+                    window.location.href = "/PSP/ShowLadiesOfCharity";
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error sending data:', error);
+            }
+        });
+    }
+</script>*@

@@ -1,0 +1,156 @@
+﻿
+@{
+    ViewBag.Title = "ViewCertificates";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+@*<link rel="stylesheet" href="print.css" media="print">*@
+
+<link rel="stylesheet" type="text/css" href="~/css/print.css">
+<script src="~/js/ConfirmationCertificates .js"></script>
+
+<section class="wrapper">
+
+    <!-- page start-->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:5px !important;" id="printArea" class="tblPrint">
+                <tr>
+                    <td style="padding: 10px;">
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0" class="main_table">
+                            <tr>
+                                <td>
+                                    <!-- Header Section Start -->
+                                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                        <tr>
+                                            <td width="100%" class="mobscale" align="left" valign="top" style="padding-top: 150px;">
+                                                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                                    <tr>
+                                                        <td align="center" valign="top" style="font-size:25px; color:black; font-family:Arial, Helvetica, sans-serif; text-align:center;font-family: 'Times New Roman', Times, serif;">Certificate Of Confirmation</td>
+                                                    </tr>
+                                                    <tr>
+                                                        @*<td align="center" valign="top" style="font-size:20px; color:black; font-family:Arial, Helvetica, sans-serif; text-align:center;font-family: 'Times New Roman', Times, serif;"> Extract from the Register of Marriage Kept at above mentioned church</td>*@
+                                                    </tr>
+                                                    <tr>
+                                                        <td height="20"></td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <!--Header Section End-->
+                                    <!--Name Section Start-->
+                                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0px">
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Name :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtName"></td>
+                                        </tr>
+                                        <tr style="display: none;">
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Surname :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtSurName"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Father's Name :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtFName"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Mother's Name :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtMName"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Date Of Baptism: </td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtDOB"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Place Of Baptism :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtPOB"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Residence :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtResidence"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">God Father :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtGodFather"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">God Mother :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtGODMother"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;"> Date Of Confirmation :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtDOC"></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Place Of Confirmation :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; display:none; font-family: 'Times New Roman', Times, serif;" id="xtPOC"></td>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;"> St John the Evangelist Church Bangalore</td>
+                                        </tr>
+                                        <tr>
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;">Minister Of Confirmation :</td>
+                                            @*<td width="1%" class="txtcls2" align="left">:</td>*@
+                                            <td width="30%" class="txtcls1" align="left" style="padding: 10px 20px 5px 20px; font-size: 16px; text-align: left; font-family: 'Times New Roman', Times, serif;" id="txtMOC"></td>
+                                        </tr>
+
+                                    </table>
+                                    <!--Name Section End-->
+
+                                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0px">
+                                        <tr>
+                                            <td width="50%" align="left" class="txtcls2">Place : </td>
+                                            <td width="25%" class="txtcls2" align="center"> </td>
+                                            <td width="25%"> </td>
+                                        </tr>
+                                    </table>
+                                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0px">
+                                        <tr>
+                                            <td width="33%" align="left" class="txtcls2">Date :  </td>
+                                            <td width="34%" align="center" class="txtcls2" style="text-align:center;">PARISH SEAL :  </td>
+                                            <td width="33%" class="txtcls2" style="text-align:right;"> Parish Priest Signature</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-sm-offset-5">
+            <button class="btn btn-warning" style="margin:10px;" onclick="OnPrint()">Print</button>
+        </div>
+    </div>
+    <!-- page end-->
+</section>
+
+
+<script>
+
+    function OnPrint() {
+
+        var printContents = document.getElementById('printArea').outerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = '<html><head><title>Print</title></head><body>' + printContents + '</body></html>';
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+    }
+
+</script>

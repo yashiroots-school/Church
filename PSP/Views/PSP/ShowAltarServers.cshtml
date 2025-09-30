@@ -1,0 +1,178 @@
+﻿
+@{
+    ViewBag.Title = "ShowAltarServers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Altar Servers</h2>
+
+
+
+
+<section class="wrapper">
+    <div class="row row_bac">
+        <div class="col-sm-12">
+            <div class="col-sm-4">
+                <div class="d-flex justify-content-end row">
+                    <div class="col-12">
+                        <a href="/PSP/Dashboard" class="btn btn-secondary">Back</a>
+                        <button type="button" onclick="window.location.href='/PSP/CreateAltarServers'"
+                                class="btn btn-primary">
+                            Create
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row row_bac">
+        <div class="col-sm-12">
+            <div class="col-sm-2" style="display:none">
+                <div class="form-group">
+                    <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                    <select class="form-control" id="ddChruchName" style="display:none;">
+                        <option value="1">St.JOHN THE EVANLIST CHURCH</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <div class="col-sm-12 table-responsive">
+        <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%">
+            <thead style="color: floralwhite">
+                <tr style="background-color: #1f68b5;">
+                    <th style="display:none">ID</th>
+                    <th>S.No</th>
+                    <th><input type="text" class="form-control" placeholder="Search Zone Name" id="txtZoneName"></th>
+                    <th><input type="text" class="form-control" placeholder="SearchPerson Name" id="txtName"></th>
+                    <th><input type="text" class="form-control" placeholder="Search designation" id="txtDesignation"></th>
+                    <th><input type="text" class="form-control" placeholder="Search Phone No" id="txtPhoneNo"></th>
+                    @*<th>Edit</th>*@
+                </tr>
+            </thead>
+            <tbody id="tbtbody" style="background-color: #c6dbef;"></tbody>
+        </table>
+    </div>
+
+        <div class="row row_bac">
+            <div id="pages" class="col-sm-12 text-center">
+                <ul class="pagination"></ul>
+            </div>
+        </div>
+</section>
+
+
+<script>
+    $(document).ready(function () {
+
+        var debounceTimeout;
+        loadAllFamilyRecords(1);
+        $(document).on('click', '.pagination a', function (e) {
+            e.preventDefault();
+            var pageNumber = $(this).attr('data-page');
+            loadAllFamilyRecords(pageNumber);
+        });
+        // Debounce function for search inputs
+        function debounce(func, delay, pageNumber) {
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(function () {
+                func(pageNumber);
+            }, delay);
+        }
+        // Trigger debounced AJAX call when typing in RegNo or Name
+        $('#txtZoneName, #txtName, #txtDesignation,#txtPhoneNo').on('keyup', function () {
+            debounce(loadAllFamilyRecords, 100, 1);
+        });
+
+    });
+    function loadAllFamilyRecords() {
+        // var pageSize = 10; // Records per page
+        var ChruchName = $("#ddChruchName").val();
+        var Name = $("#txtName").val();
+        var Designation = $("#txtDesignation").val();
+        var contact = $("#txtcontact").val();
+        var ZoneName = $('#txtZoneName').val();
+        var payload = {
+            churchName: ChruchName,
+            Zone: ZoneName,
+            Name: Name,
+            Designation: Designation,
+            contact: contact,
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: 'GetAllAltarServerRecordsBy',
+            data: JSON.stringify(payload),
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            cache: false,
+            success: function (result) {
+                console.log(result)
+
+                if (result && Array.isArray(result.message) && result.message.length > 0) {
+                    $("#tbtbody").empty();
+                    var index = 1;
+                    var tbodyHTML = "";
+
+                    for (var i = 0; i < result.message.length; ++i) {
+                        var item = result.message[i];
+                        console.log(item)
+                        var tblHTML = "<tr>" +
+                            "<td>" + index + "</td>" +
+                            "<td>" + item.ZoneName + "</td>" +
+                            "<td>" + item.Name + "</td>" +
+                            "<td>" + item.DesignationName + "</td>" +
+                            "<td>" + item.Contact + "</td>" +
+                            "<td>" +
+                            "<a href='javascript:;' onclick='OnEditAlterServerItem(\"" + encodeURIComponent(item.Id || '') + "\")'  <i class='fa fa-edit' style='color: #1f68b5;'></i></a>" + "|   " + "<i class='fa fa-trash'  style='color: red;' onclick='OnDeleteAlterServer(\"" + encodeURIComponent(item.Id || '') + "\");'></i>"
+                        "</td>" +
+                            "</tr>";
+
+                        tbodyHTML += tblHTML;
+                        index++;
+                    }
+
+                    $("#tbtbody").html(tbodyHTML);
+                    GetTablePagging();
+                    // Generate Pagination
+
+                } else {
+                    console.warn("No data available or 'message' is not an array.");
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                debugger;
+                console.log("AJAX error:", thrownError);
+                alert("Error: " + thrownError);
+            }
+        });
+    }
+    function OnEditAlterServerItem(Id) {
+        var A = $("#ddChruchName").val();
+        if (Id) {
+            var url = '/PSP/CreateAltarServers?Id=' + encodeURIComponent(Id) + "&churchName=" + A;
+            window.location.href = url;
+        } else {
+            alert('Id  is missing.');
+        }
+    }
+     function OnDeleteAlterServer(Id) {
+     if (!confirm('Are you sure you want to delete this Record?')) return;
+
+     $.ajax({
+         url: '@Url.Action("DeleteAltarServer", "PSP")',
+         type: 'POST',
+         data: { id: Id },
+         success: function (response) {
+             console.log(response)
+             alert(response.message || "Record deleted successfully.");
+             location.reload(); // Refresh the page or update the UI dynamically
+         },
+         error: function () {
+             alert("Failed to delete the zone.");
+         }
+     });
+ }
+</script>

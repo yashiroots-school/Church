@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewBag.Title = "FullViewVillage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/js/FullViewVillage.js"></script>
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>View  Of Catholic Villages in the parish</li>
+            </ol>
+        </div>
+        <div class="col-sm-7 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPVillage/ViewVillage">View Catholic Villages in the parish</a></button>
+            <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="~/PSPVillage/AddVillage">Add Catholic Villages in the parish</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name of the Village</td>
+                        <td id="ddVillageName"></td>
+                        <td class="for_header">Id no</td>
+                        <td id="txtIDNo"></td>
+                        <td class="for_header">Catholic / Non Catholic</td>
+                        <td id="txtCat"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Head of family name</td>
+                        <td id="txtHOF"></td>
+                        <td class="for_header">Father's name</td>
+                        <td id="txtFname"></td>
+                        <td class="for_header">Mother's Name</td>
+                        <td id="txtMName"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Male  / Female</td>
+                        <td id="txtSex"></td>
+                        <td class="for_header">No of Male Children</td>
+                        <td id="txtNoMaleChild">fxfg</td>
+                        <td class="for_header">No of Female Children</td>
+                        <td id="txtNoFemaleChild">10/5/1980 </td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Other Members </td>
+                        <td colspan="5" id="txtOtherMember"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- page end-->
+</section>
+

@@ -1,0 +1,195 @@
+﻿
+@{
+    ViewBag.Title = "FullViewMarriage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/js/FullViewMarriage .js"></script>
+
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Full View Of Marriage Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-5 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPMarriage/ViewMarriage">View Marriage Details</a></button>
+            <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="~/PSPMarriage/AddMarriage">Add Marriage Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Marriage held at the Parish of</td>
+                        <td id="txtMarriageParish"></td>
+                        <td class="for_header">Register No</td>
+                        <td id="txtRegNo"></td>
+                        <td class="for_header">Date of Marriage</td>
+                        <td id="txtDOM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Marriage</td>
+                        <td id="txtPOM"></td>
+                        <td class="for_header">Bridegroom's Name</td>
+                        <td id="txtBGN"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtBGSurName"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Bride's Name</td>
+                        <td colspan="2" id="txtBN"></td>
+                        <td class="for_header">Surname</td>
+                        <td colspan="2" id="txtBSurName"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Bridegroom's Parents Names & Surnames
+                    <tr>
+                        <td class="for_header">Father's Name</td>
+                        <td id="txtBDFSN"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtBDFSN"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mother's Name</td>
+                        <td id="txtBGMN"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtBGMSN"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Bride's Parents Names & Surnames
+                    <tr>
+                        <td class="for_header">Father's Name</td>
+                        <td id="txtBFN"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtBFSN"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mother's Name</td>
+                        <td id="txtBMN"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtBMSN"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Date of Birth / Age
+                    <tr>
+                        <td class="for_header">Bridegroom  Date of Birth / Age</td>
+                        <td id="txtBGA"></td>
+                        <td class="for_header" >Bride  Date of Birth / Age</td>
+                        <td id="txtBA"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Religion
+                    <tr>
+                        <td class="for_header">Bridegroom Religion</td>
+                        <td id="txtBGR"></td>
+                        <td class="for_header">Bride Religion</td>
+                        <td id="txtBR"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Nationality
+                    <tr>
+                        <td class="for_header">Bridegroom Nationality</td>
+                        <td id="txtBGNationality"></td>
+                        <td class="for_header">Bride Nationality</td>
+                        <td id="txtBNationality"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Domicile
+                    <tr>
+                        <td class="for_header">Bridegroom Domicile</td>
+                        <td id="txtBGDo"></td>
+                        <td class="for_header">Bride Domicile</td>
+                        <td id="txtBDo"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Occupation
+                    <tr>
+                        <td class="for_header">Bridegroom Occupation</td>
+                        <td id="txtBGO"></td>
+                        <td class="for_header">Bride Occupation</td>
+                        <td id="txtBO"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Witnesses
+                    <tr>
+                        <td class="for_header">Witness 1 Name</td>
+                        <td id="txtWitnessname1"></td>
+                        <td class="for_header">Witness 1 Surname</td>
+                        <td id="txtWitnesssr1"></td>
+                        <td class="for_header">Domicile</td>
+                        <td id="txtWitnessDo1"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Witness 2 Name</td>
+                        <td id="txtWitnessname2"></td>
+                        <td class="for_header">Witness 2 Surname</td>
+                        <td id="txtWitnesssr2"></td>
+                        <td class="for_header">Domicile</td>
+                        <td id="txtWitnessDo2"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Minister</td>
+                        <td id="txtMinister"></td>
+                        <td class="for_header">Remarks</td>
+                        <td id="txtRemarks"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered">
+                <tbody>
+                    Signatures
+                    <tr>
+                        <td class="for_header">Signature of Bridegroom</td>
+                        <td> </td>
+                        <td class="for_header">Signature of Bride</td>
+                        <td> </td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Signature of witness 1</td>
+                        <td> </td>
+                        <td class="for_header">Signature of witness 2</td>
+                        <td> </td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Signature of the Minister</td>
+                        <td> </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- page end-->
+</section>
+

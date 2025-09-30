@@ -1,0 +1,86 @@
+﻿
+@{
+    ViewBag.Title = "ShowCatechismClass";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Employeement & Marriage Bureau</h2>
+
+
+<style>
+    .row_bac {
+        margin-bottom: 20px;
+    }
+
+    .icon_search_alt {
+        font-size: 16px;
+    }
+
+    .custom-button {
+        background-color: #1f68b5;
+        color: white;
+    }
+
+        .custom-button .fa {
+            margin-right: 8px;
+        }
+</style>
+
+<section class="wrapper">
+    <div class="row row_bac">
+        <div class="col-sm-12">
+            <div class="col-sm-4">
+                <div class="d-flex justify-content-end row">
+                    <div class="col-12">
+                        <a href="/PSP/Dashboard" class="btn btn-secondary">Back</a>
+                        <button type="button" onclick="window.location.href='/PSP/CreateEmployment'"
+                                class="btn custom-button">
+                            Create Employeement
+                        </button>
+                        <button type="button" onclick="window.location.href='/PSP/CreateMatrimonialBureau'"
+                                class="btn custom-button">
+                            Create Marriage
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table id="parishPriestsTable" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                <thead style="color: floralwhite">
+                    <tr style="background-color: #1f68b5;">
+                        <th>Name</th>
+                        <th>Teacher</th>
+                        <th>Zone</th>
+                        <th>Contact</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="priestBody" style="background-color: #c6dbef;">
+                    <tr>
+                        <td>Amanda Smith</td>
+                        <td>John Doe</td>
+                        <td>Zone 1</td>
+                        <td>amandasmith@example.com</td>
+                        <td>
+                            <button>Edit</button>
+                            <button>Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row row_bac">
+        <div id="pages" class="col-sm-12 text-center">
+            <ul class="pagination"></ul>
+        </div>
+    </div>
+</section>
+
+<script src="~/assets/js/jquery.min.js"></script>
+<script src="~/assets/js/bootstrap.min.js"></script>
+

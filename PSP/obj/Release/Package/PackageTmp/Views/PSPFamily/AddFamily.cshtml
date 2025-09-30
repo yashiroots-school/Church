@@ -1,0 +1,513 @@
+﻿@using PSP.Models.Chruch.DashBoard
+@using PSP.BusinessLogic.Chruch
+@{
+    ViewBag.Title = "AddFamily";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    DashBoardPages dashBoardPages = new DashBoardPages();
+    List<Zone> zone = new List<Zone>();
+    List<DropDownMaster> members = new List<DropDownMaster>();
+    List<DropDownMaster> officeBearer = new List<DropDownMaster>();
+    zone = dashBoardPages.GetZoneDetails("1", null);
+    officeBearer = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Office Bearer");
+    members = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Membership");
+
+}
+
+
+<section class="wrapper">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <div class="form-header">
+                        <a href="/PSPFamily/ViewFamily" class="btn btn-secondary">Back</a>
+                        <button class="btn btn-primary" @*id="btnSubmit"*@ onclick="AddNewHeadFamily()" type="submit">Submit</button>
+                    </div>
+                    <div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                                    <select class="form-control" id="ddChruchName" style="display:none;">
+                                        <option value="1">St.JOHN THE EVANLIST CHURCH</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Registration No<samp class="text-danger">*</samp></label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="number" id="txtRegistrationNumber" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Head Name</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtname" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Phone Number</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="tel" placeholder="Personal" id="txtPNo" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Personal Email</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="email" placeholder="Personal" id="txtPersonalEmail" required>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="date1">
+                                                Date of Registration
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtDateofRegistration" class="form-control datepicker" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Date Of Leavinng
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtDateofLeaving" class="form-control datepicker" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    @*<div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Previous Parish
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select id="txtPreviousParish" class="form-control Select2">
+                                                <option value="">Select Parish</option>
+                                                <option value="Parish 1">Parish 1</option>
+                                                <option value="Parish 2">Parish 2</option>
+                                                <option value="Parish 3">Parish 3</option>
+                                            </select>
+                                        </div>
+                                    </div>*@
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Zonal Code
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            @Html.DropDownList("Zone",new SelectList(zone, "Id", "ZoneCode"), "Select Zone",new { @class = "form-control Select2",@id= "Zone" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Residence
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select class="form-control m-bot15 Select2" id="ddResidence">
+                                                <option value="">Select Residence</option>
+                                                <option value="Own House">Own House</option>
+                                                <option value="Rented">Rented</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Language Community
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select id="ddLanguageCommunity" class="form-control Select2">
+                                                <option value="">Select Language </option>
+                                                <option value="Tamil"> Tamil</option>
+                                                <option value="English"> English</option>
+                                                <option value="Malayalam"> Malayalam</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div>
+                                    <h3 class="form-heading" style="color:blue; padding-top: 12px">Zone/Area</h3>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Zonal Code</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtCode" placeholder="Zone Code" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Zone Description</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtZoneDescription" placeholder="Zone Description" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Zone Patron </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtPatron" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Zone Feast </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtfeast" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Zonal Leader </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtZoneLeader" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Contact No </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtLeaderContact" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="display:none;">
+                                <div>
+                                    <h3 class="form-heading" style="color:blue; padding-top: 12px">Address?</h3>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Door No</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Door No" id="txtDNo">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Area/Street</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" placeholder="Street Name" id="txtStreet">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">State</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Enter State" id="txtState">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Pin Code</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Enter State" id="txtPinCode">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Zone/Bcc</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Enter Zone/Bcc" id="txtZoneBcc">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="display:none;">
+                                <div>
+                                    <h3 class="form-heading" style="color:blue; padding-top: 12px">Permanent Address</h3>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Door No</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Door No" id="txtPermanentDNo">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Area/Street</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" placeholder="Street Name" id="txtPermanentStreet">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">State</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Enter State" id="txtPermanentState">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Pin Code</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Enter State" id="txtPermanentPin">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Zone/Bcc</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control " type="text" placeholder="Enter Zone/Bcc" id="txtPermanentZoneBcc">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="navbar-custom">
+                                <div class="nav-item" onclick="showSection('textarea-section')">Note</div>
+                                <div class="nav-item" onclick="showSection('file-upload-section')">Family Member</div>
+                            </div>
+
+                            <!-- Sections -->
+                            <div id="textarea-section" class="hidden">
+                                <textarea id="txtNotes" class="form-control" rows="4" placeholder="Enter your text here..."></textarea>
+                            </div>
+                            <div id="file-upload-section" class="hidden">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h3 class="form-heading" style="color:blue; padding-top: 2px">Family Member</h3>
+                                        <div class="table-container">
+                                            <table class="table table-bordered" id="familyTable">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th>Gender</th>
+                                                        <th>Relationship</th>
+                                                        <th>Family Head?</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <button class="btn btn-primary btn-add-row" onclick="addRow()">Add</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="~/js/Family/HeadOfFamily.js"></script>
+<script>
+
+    function addRow() {
+        const tableBody = document.querySelector('#familyTable tbody');
+
+        // Create a new row
+        const newRow = document.createElement('tr');
+
+        // Create cells for the new row
+        const nameCell = document.createElement('td');
+        const genderCell = document.createElement('td');
+        const relationshipCell = document.createElement('td');
+        const familyHeadCell = document.createElement('td');
+        const actionCell = document.createElement('td');
+        nameCell.innerHTML = '<input type="text" class="form-control" placeholder="Name">';
+        genderCell.innerHTML = '<input type="text" class="form-control" placeholder="Gender">';
+        relationshipCell.innerHTML = '<input type="text" class="form-control" placeholder="Relationship">';
+        familyHeadCell.innerHTML = '<input type="checkbox" class="form-check-input">';
+        // Create Remove button
+        const removeButton = document.createElement('button');
+        removeButton.className = 'fa fa-times text-danger';
+        //removeButton.innerHTML = 'Remove';
+        removeButton.onclick = function () {
+            removeRow(newRow);
+        };
+
+        // Append Remove button to action cell
+        actionCell.appendChild(removeButton);
+
+        // Append cells to the new row
+        newRow.appendChild(nameCell);
+        newRow.appendChild(genderCell);
+        newRow.appendChild(relationshipCell);
+        newRow.appendChild(familyHeadCell);
+        newRow.appendChild(actionCell);
+        // Append the new row to the table body
+        tableBody.appendChild(newRow);
+    }
+    function removeRow(row) {
+        row.remove();
+    }
+    function toggleMarriedRegister() {
+        const checkbox = document.getElementById('married-in-parish');
+        const marriedRegisterContainer = document.getElementById('married-register-container');
+
+        if (checkbox.checked) {
+            marriedRegisterContainer.style.display = 'block';
+        } else {
+            marriedRegisterContainer.style.display = 'none';
+        }
+    }
+
+    function showSection(sectionId) {
+        // Get all sections
+        const sections = document.querySelectorAll('#textarea-section, #file-upload-section, #social-info-section, #baptism-log-section');
+
+        // Hide all sections
+        sections.forEach(section => {
+            section.classList.add('hidden');
+            section.classList.remove('visible');
+        });
+
+        // Show the selected section
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) {
+            selectedSection.classList.remove('hidden');
+            selectedSection.classList.add('visible');
+        }
+    }
+
+    function getFamilyMembers() {
+        const familyMembers = [];
+        const table = document.getElementById('familyTable');
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {
+            const cells = rows[i].getElementsByTagName('td');
+            const nameInput = cells[0].querySelector('input');
+            const genderInput = cells[1].querySelector('input');
+            const relationshipInput = cells[2].querySelector('input');
+            const familyHeadCheckbox = cells[3].querySelector('input');
+
+            familyMembers.push({
+                name: nameInput ? nameInput.value : '',
+                gender: genderInput ? genderInput.value : '',
+                relationship: relationshipInput ? relationshipInput.value : '',
+                isFamilyHead: familyHeadCheckbox ? familyHeadCheckbox.checked : false
+            });
+        }
+
+        return familyMembers;
+    }
+    $("#Zone").on('change', function(){
+        var Id = $("#Zone").val();
+        var ChurchName = $("#ddChruchName").val();
+        console.log(Id, ChurchName);
+        $.ajax({
+            url: '/PSPFamily/GetZoneDetails', // Replace with your actual controller and action
+            type: 'GET', // Use 'POST' if needed
+            data: { churchName: ChurchName, Id: Id }, // Send selected value to the server
+            success: function (response) {
+                console.log("Success:", response);
+                if (response && response.zones && response.zones.length > 0)
+                {
+                    var Zone = response.zones[0];
+                    console.log(Zone)
+                    $("#txtCode").val(Zone.ZoneCode);
+                    $("#Description").val('');
+                    $("#txtPatron").val(Zone.ZonePatronSaint);
+                    $("#txtfeast").val(Zone.FeastDay);
+                    $("#txtZoneLeader").val(Zone.ZonalLeader);
+                    $("#txtLeaderContact").val(Zone.ZoneLeaderContactNo);
+                }
+                // Handle the response here (e.g., update another dropdown or display data)
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", error);
+            }
+        });
+    });
+</script>
+
+
+
+

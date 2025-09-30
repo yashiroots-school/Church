@@ -1,0 +1,241 @@
+﻿@model PSP.Models.Chruch.DashBoard.KolpingSociety
+@using PSP.Models.Chruch.DashBoard
+@using PSP.BusinessLogic.Chruch
+@{
+    ViewBag.Title = "CreateKolpingSociety";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    DashBoardPages dashBoardPages = new DashBoardPages();
+    List<Zone> zone = new List<Zone>();
+    List<DropDownMaster> Designation = new List<DropDownMaster>();
+    List<DropDownMaster> Group = new List<DropDownMaster>();
+    List<DropDownMaster> Category = new List<DropDownMaster>();
+    zone = dashBoardPages.GetZoneDetails("1", null);
+    Designation = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Designation");
+    Group = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Group");
+    Category = dashBoardPages.GetDropDowm("1", ViewBag.Title, "Category");
+}
+
+<h2>KOLPING SOCIETY</h2>
+
+
+<section class="wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+
+
+                    <form action="/PSP/AddKolpingSociety" method="POST">
+                        <a href="/PSP/ShowKolpingSociety" class="btn btn-primary">Back</a>
+                        <button type="submit" class="btn btn-primary" style="background-color: #2068b4;">Submit</button>
+                        <div class="form-group">
+                            <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                            @Html.HiddenFor(x => x.Id)
+                            @Html.HiddenFor(x => x.ChruchName, new { @class = "form-control", @Value = "St.JOHN THE EVANLIST CHURCH" })
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="name">
+                                            Group
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<select id="PresidiumSelect" class="form-control">
+                                                <option value="">Select Group</option>
+                                                <option value="St John's Kolping">St John's Kolping</option>
+                                                <option value="St Cecilia Kolping">St Cecilia Kolping</option>
+                                                <option value="St Joseph Kolping">St Joseph Kolping</option>
+                                            </select>*@
+                                        @Html.DropDownListFor(model => model.Group, new SelectList(Group, "ID", "ValueName"), "Select Group", new { @class = "form-control Select2", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="designation">
+                                            Name
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="name">*@
+                                        @Html.TextBoxFor(x => x.PersonName, new { @Class = "form-control", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="designation">
+                                            Designation
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<select id="desigSelect" class="form-control">
+                                                <option value="">Select Designation</option>
+
+                                                <option value="President">President</option>
+                                                <option value="VicePresident">Vice President</option>
+                                                <option value="Secretary">Secretary</option>
+                                                <option value="Trasurer">Trasurer</option>
+                                                <option value="Members">Members</option>
+                                            </select>*@
+                                        @Html.DropDownListFor(model => model.Designation, new SelectList(Designation, "ID", "ValueName"), "Select Designation", new { @class = "form-control Select2", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="contact">
+                                            Contact No.
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="contactInput">*@
+                                        @Html.TextBoxFor(x => x.ContactNo, new { @Class = "form-control contactNo", @required = "required" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="zone">
+                                            Zone
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.DropDownListFor(model => model.Zone, new SelectList(zone, "Id", "ZoneCode"), "Select Zone", new { @class = "form-control Select2" })
+                                        @*<select id="zoneSelect" class="form-control">
+                                                <option value="">Select Zone</option>
+                                                <option value="Zone1">Zone 1</option>
+                                                <option value="Zone2">Zone 2</option>
+                                            </select>*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label for="Category">
+                                            Category
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.DropDownListFor(model => model.Category, new SelectList(Category, "ID", "ValueName"), "Select Category", new { @class = "form-control Select2", @required = "required" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="CollgeRow" style="display:none;">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label id="CollegeName">
+                                            College
+                                        </label>
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @*<input class="form-control" type="text" id="Office">*@
+                                        @Html.TextBoxFor(x => x.OfficeName, new { @Class = "form-control"})
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group row">
+                                    <div class="col-md-5 fixed-width centered-label">
+                                        <label id="DesignationName">
+                                            Studying
+                                        </label>
+
+                                    </div>
+                                    <div class="col-md-7 border-left-only">
+                                        @Html.TextBoxFor(x => x.WorkingName, new { @Class = "form-control"})
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<script>
+   
+    $(document).ready(function () {
+        function updateFieldsBasedOnCategory() {
+            var selectedCategory = $("#Category option:selected").text();
+
+            if (selectedCategory === "Student") {
+                $("#OfficeName").prop("required", true);
+                $("#WorkingName").prop("required", true);
+                $("#CollegeName").text("College");
+                $("#DesignationName").text("Studying");
+                $('#CollgeRow').show();
+            }
+            else if (selectedCategory === "Working") {
+                $("#OfficeName").prop("required", true);
+                $("#WorkingName").prop("required", true);
+                $("#CollegeName").text("Company");
+                $("#DesignationName").text("Designation");
+                $('#CollgeRow').show();
+            }
+            else {
+                $('#CollgeRow').hide();
+                $("#OfficeName").removeAttr("required");
+                $("#WorkingName").removeAttr("required");
+            }
+        }
+
+        // Run this function when category changes
+        $("#Category").change(updateFieldsBasedOnCategory);
+
+        // Run this function on page load (for update mode)
+        updateFieldsBasedOnCategory();
+    });
+
+
+
+</script>
+
+@*<script>
+        function AddNewKolpingSociety() {
+            const formData = {
+                churchName: '1',
+                GroupName: document.getElementById('PresidiumSelect').value,
+                Designation: document.getElementById('desigSelect').value,
+                Zone: document.getElementById('zoneSelect').value,
+                PersonName: document.getElementById('name').value,
+                ContactNo: document.getElementById('contactInput').value,
+                ChruchName: document.getElementById('ddChruchName') ? document.getElementById('ddChruchName').value : ''
+            };
+
+            console.log(formData);
+
+            $.ajax({
+                url: 'AddKolpingSociety',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(formData),
+                success: function (response) {
+                    console.log(response);
+                    alert(response.message);
+                    if (response.message == "Successfully added KolpingSociety") {
+                        //location.reload();
+                        window.location.href = "/PSP/ShowKolpingSociety";
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error sending data:', error);
+                }
+            });
+        }
+    </script>*@

@@ -1,0 +1,499 @@
+@model PSP.Models.MassBooking
+@{
+    ViewBag.Title = "ViewMassBooking";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .text-danger {
+        color: red;
+    }
+
+    .error {
+        color: red;
+        font-size: small;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+
+    .table-container {
+        margin-bottom: 30px;
+    }
+
+    .form-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .form-heading {
+        margin-bottom: 20px;
+    }
+
+    .form-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .form-header .btn {
+            margin-right: 10px;
+        }
+
+    .table-container {
+        border: none;
+    }
+
+    .table {
+        border-collapse: collapse;
+    }
+
+        .table td, .table th {
+            border: none;
+        }
+
+    .form-control {
+        border: 1px solid #ced4da;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.2rem;
+    }
+
+        .form-group label {
+            margin-right: 0.2rem;
+            min-width: 100px; /* Adjust as needed */
+            font-size: small;
+        }
+
+        .form-group input {
+            flex: 1;
+        }
+
+    .fixed-width {
+        width: 150px; /* Adjust width as needed */
+    }
+
+    .centered-label {
+        display: flex;
+        align-items: center; /* Vertical center */
+        justify-content: center; /* Horizontal center */
+        height: 100%; /* Full height of the parent element */
+    }
+
+    .border-left-only {
+        border-left: 1px solid #ced4da; /* Adjust border width and color as needed */
+        padding-left: 10px; /* Optional: Adds space between the border and the content */
+    }
+
+    .checkbox-inline {
+        margin-right: 15px; /* Space between checkboxes */
+    }
+
+    .navbar-custom {
+        display: flex;
+        background-color: #f8f9fa;
+        padding: 2px;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 2px; /* Space between navbar and content */
+    }
+
+    .nav-item {
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+        .nav-item:hover {
+            background-color: #e2e6ea;
+        }
+
+    .hidden {
+        display: none;
+    }
+
+    .visible {
+        display: block;
+    }
+
+    .form-container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+</style>
+@*<script src="~/js/jquery.min.js"></script>
+    <link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+    <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>*@
+
+
+
+<section class="wrapper">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    
+                    <div>
+                        <div class="container">
+                            @using (Html.BeginForm("AddMassBooking", "MassBooking", FormMethod.Post, new { id = "Massform" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <div class="form-header">
+                                    <a href="/MassBooking/ViewMassBooking" class="btn btn-secondary">Back</a>
+                                    @*<button class="btn btn-primary"  type="submit">Submit</button>*@
+                                    <button id="btnSubmit" class="btn btn-primary">Save</button>
+                                </div>
+
+                                <div class="row">
+                                    <div class="form-group" style="display:none;">
+                                        <label class="control-label" sxtyle="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                                        <select class="form-control select2" id="ddChruchName">
+                                            <option>St.JOHN THE EVANGELIST CHURCH</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <h4 class="form-heading" style="color:blue; padding-top: 12px"> MassBooking</h4>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Name</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @*<input id="txtFName" class="form-control" type="text" required />*@
+                                                    @Html.TextBoxFor(x => x.MassBookingName, new { @class = "form-control", @required = "required" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <h5 class="form-heading" style="color:blue; padding-top: 2px">Confirmation date & Time</h5>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Date</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @Html.TextBoxFor(x => x.MassBookingDate, new { @class = "form-control date", @type = "Date", @required = "required" })
+                                                    @*<input id="txtconfirmationDate" class="form-control" type="date" />*@
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Timing</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @if (ViewBag.MassTiming != null)
+                                                    {
+                                                        @Html.DropDownListFor(m => m.MassBookingTime,
+                                           new SelectList(ViewBag.MassTiming as List<PSP.Models.Masters>, "Id", "Name"),
+                                           "Select Time",
+                                           new { @class = "form-control", @id = "MassTimingDropDown" })
+                                                    }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-group row">
+                                                <div class="col-md-5 fixed-width centered-label">
+                                                    <label for="input1">Year</label>
+                                                </div>
+                                                <div class="col-md-7 border-left-only">
+                                                    @if (ViewBag.ViewYear != null)
+                                                    {
+                                                        @Html.DropDownListFor(m => m.Year,
+                                           new SelectList(ViewBag.ViewYear as List<PSP.Models.Chruch.Billing.ViewYearModel>, "Id", "BillingYear"),
+                                           "Select Year",
+                                           new { @class = "form-control", @id = "YearDropdown" })
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row text-center">
+                                        <h5 class="form-heading" style="color:blue; padding-top: 12px">Mass Offering</h5>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Mass Booking Offering</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <!-- Yes Checkbox -->
+                                                @if (ViewBag.MassBooking != null)
+                                                {
+                                                    @Html.DropDownListFor(m => m.MassBookingOffer,
+                                       new SelectList(ViewBag.MassBooking as List<PSP.Models.BillHeadings>, "Id", "BillHeading1"),
+                                       "Select Mass Offer",
+                                       new { @class = "form-control", @id = "MassOfferDropDown" })
+                                                }
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div id="BillHeading">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-group">
+                                                    <div class="col-md-5 fixed-width centered-label">
+                                                        <label for="input1">Bill Amount</label>
+                                                    </div>
+                                                    <div class="col-md-7 border-left-only">
+
+                                                        @Html.TextBoxFor(x => x.PaymentAmount, new { @class = "form-control decimal", @readonly = "readonly" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3" id="specialIntentionTextbox">
+                                                <div class="form-group">
+                                                    <div class="col-md-5 fixed-width centered-label">
+                                                        <label for="input1">Intension</label>
+                                                    </div>
+                                                    <div class="col-md-7 border-left-only">
+                                                        @Html.TextBoxFor(m => m.Intension, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="text-center">
+                                        <h5 class="form-heading" style="color:blue; padding-top: 12px">Payment Mode</h5>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Payment Mode</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <!-- Yes Checkbox -->
+                                                @if (ViewBag.PaymentMode != null)
+                                                {
+                                                    @Html.DropDownListFor(m => m.PaymentMode,
+                                       new SelectList(ViewBag.PaymentMode as List<PSP.Models.Masters>, "Id", "Name"),
+                                       "Select Payment Mode",
+                                       new { @class = "form-control", @id = "PaymentModeDropDown", @required = "required" })
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="bankDetails">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-group ">
+                                                    <div class="col-md-5 fixed-width centered-label">
+                                                        <label for="input1">Bank Name</label>
+                                                    </div>
+                                                    <div class="col-md-7 border-left-only">
+                                                        @*<input id="txtconfirmationDate" class="form-control" type="text" />*@
+                                                        @Html.TextBoxFor(x => x.BankName, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-group">
+                                                    <div class="col-md-5 fixed-width centered-label">
+                                                        <label for="input1">Cheque No</label>
+                                                    </div>
+                                                    <div class="col-md-7 border-left-only">
+                                                        @Html.TextBoxFor(x => x.ChequeNo, new { @class = "form-control decimal" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+</section>
+
+
+<script src="~/assets/js/jquery.min.js"></script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>*@
+@*<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>*@
+<script src="~/assets/js/bootstrap.min.js"></script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#specialIntentionTextbox').hide();
+        $('#bankDetails').hide();
+    });
+    $('#MassOfferDropDown').on('change', function () {
+        var massoffer = $('#MassOfferDropDown').val();
+        if (massoffer == 6) {
+            $('#specialIntentionTextbox').show();
+        }
+        else {
+            $('#specialIntentionTextbox').hide();
+        }
+
+    });
+
+    $('#PaymentModeDropDown').on('change', function () {
+        var massoffer = $('#PaymentModeDropDown').val();
+        if (massoffer == 8) {
+            $('#bankDetails').show();
+        }
+        else {
+            $('#bankDetails').hide();
+        }
+
+    });
+
+    function GetBillAmountbyBillHeading(selectedValuesString) {
+        var Year = $('#YearDropdown').val();
+        $.ajax({
+            url: '/PSPSubscription/GetBillCalculationByBillHedings',
+            type: 'POST',
+            data: { Headings: selectedValuesString, Year: Year },
+            success: function (response) {
+                console.log(response)
+                $("#PaymentAmount").val(response.TotalBillAmount);
+
+                //CalculateTotalAmount();
+            },
+            error: function (xhr, status, error) {
+                console.warn("No data available or 'message' is not an array.");
+               // CalculateTotalAmount();
+            }
+
+        });
+    }
+    $('#MassOfferDropDown').on('change', function () {
+        var selectedValues = $(this).val();
+        GetBillAmountbyBillHeading(selectedValues);
+
+    });
+    $('.decimalInput').on('keydown', function (e) {
+        var key = e.key;
+        // Allow only numbers (0-9) and a single decimal point
+        if (
+            (key >= '0' && key <= '9') ||   // Allow numbers 0-9
+            key === '.' ||                  // Allow the decimal point
+            key === 'Backspace' ||          // Allow Backspace for deletion
+            key === "Delete"
+        ) {
+            // Check if the decimal point already exists
+            if (key === '.' && $(this).val().indexOf('.') !== -1) {
+                e.preventDefault(); // Prevent entering another decimal point
+            }
+        } else {
+            e.preventDefault(); // Prevent any other keys from being typed
+        }
+    });
+
+
+
+</script>
+
+
+<style>
+    /* Increase the size of the checkboxes */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Optional: If you want to adjust the label size or spacing */
+    .form-check-label {
+        font-size: 18px; /* Larger text */
+        margin-left: 10px; /* Space between checkbox and label */
+    }
+
+    /* Optional: Styling for the textbox */
+    .form-group {
+        margin-top: 15px;
+    }
+
+    /* Increase the size of the checkboxes */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Optional: If you want to adjust the label size or spacing */
+    .form-check-label {
+        font-size: 18px; /* Larger text */
+        margin-left: 10px; /* Space between checkbox and label */
+    }
+    /*    dropdown*/
+    /* Increase the size of the dropdown */
+    .custom-select {
+        width: 100%; /* Make the dropdown take full width */
+        padding: 9px; /* Increase the padding inside the dropdown */
+        font-size: px; /* Increase the font size */
+        border: 1px solid #d3d3d3; /* Set a light border color */
+        border-radius: 4px; /* Optionally add rounded corners */
+        background-color: #f9f9f9; /* Optional: Change background color to make it lighter */
+    }
+
+        /* Optional: Focus state for the dropdown */
+        .custom-select:focus {
+            border-color: #a1a1a1; /* Slightly darker border when focused */
+            outline: none; /* Remove the default outline on focus */
+        }
+    /*    new*/
+    /* Optional: Adjust the checkbox size */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Optional: Space between each checkbox */
+    .d-inline-block {
+        margin-right: 20px; /* Adjust the spacing between checkboxes */
+    }
+    /* Optional: Adjust the checkbox size */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Align the checkboxes and labels next to each other */
+    .d-inline-flex {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Optional: Adjust space between checkbox and label */
+    .ms-2 {
+        margin-left: 8px;
+    }
+
+    /* Optional: Space between checkboxes */
+    .me-3 {
+        margin-right: 15px;
+    }
+</style>
+
+

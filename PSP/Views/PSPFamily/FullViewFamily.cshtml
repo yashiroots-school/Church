@@ -1,0 +1,376 @@
+﻿
+@{
+    ViewBag.Title = "FullViewFamily";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/js/Family/FullViewFamily.js"></script>
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Full View Of Family Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-5 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPFamily/ViewFamily">View Family Details</a></button>
+            <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="~/PSPFamily/AddFamily">Add Family Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <h4 class="fm_cl">Head of the family details</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Card No</td>
+                        <td id="txtID"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtSurname"></td>
+                        <td class="for_header">Name</td>
+                        <td id="txtname"></td>
+
+                    </tr>
+                    <tr>
+                        <td class="for_header">Ethnicity</td>
+                        <td id="ddEthnicity"></td>
+                        <td class="for_header">Enter Phone No</td>
+                        <td id="txtONo"></td>
+                        <td class="for_header">Address</td>
+                        <td id="txtDNo"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Enter Email ID</td>
+                        <td id="txtOMail"></td>
+                        <td class="for_header">Doc.Attached </td>
+                        <td>Yes</td>
+                        <td class="for_header">Additional Information </td>
+                        <td>Two Wheeler</td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Health Speciality</td>
+                        <td>bed ridden</td>
+                        <td class="for_header">Residence</td>
+                        <td id="ddResidence"></td>
+                        <td class="for_header">Former Parish Book </td>
+                        <td>yes</td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Year of joining St.JOHN THE EVANLIST CHURCH Parish</td>
+                        <td id="txtYOJ"></td>
+                        <td class="for_header">Status</td>
+                        <td id="ddStatus"></td>
+                        <td class="for_header">Other Details</td>
+                        <td id="txtOD"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-sm-12 table-responsive">
+            <h4 class="fm_cl">Father's Details</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name</td>
+                        <td id="txtNameF"></td>
+                        <td class="for_header">Date of Birth</td>
+                        <td id="txtDOBF"></td>
+                        <td class="for_header">Place of Birth</td>
+                        <td id="ddPOBCF"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Date of Baptism</td>
+                        <td id="txtDOBaF"></td>
+                        <td class="for_header">Place of Baptism</td>
+                        <td id="txtPOBCPF"></td>
+                        <td class="for_header">Sex</td>
+                        <td id="txtSexF"></td>
+                    </tr>
+                    <tr>
+
+                        <td class="for_header">God Father </td>
+                        <td id="txtGodFatherF"></td>
+                        <td class="for_header">God Mother </td>
+                        <td id="txtGodMotherF"></td>
+                        <td class="for_header">Date of Confirmation</td>
+                        <td  id="txtDOCF"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Confirmation</td>
+                        <td id="txtPOCCPF"></td>
+                        <td class="for_header">Date of first Communion </td>
+                        <td id="txtDOFCF"></td>
+                        <td class="for_header">Place of Communion</td>
+                        <td id="txtPCCPF"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Name of the Schools</td>
+                        <td id="txtNOSF"></td>
+                        <td class="for_header">Place of the Schools </td>
+                        <td id="txtPOSF"></td>
+                        <td class="for_header">Qualification </td>
+                        <td id="ddQualificationF"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Occupation</td>
+                        <td id="ddOccupationF"></td>
+                        <td class="for_header">Date of Marriage</td>
+                        <td id="txtDOMF"></td>
+                        <td class="for_header">Place of Marriage </td>
+                        <td id="txtPOMCPF"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mass Preference</td>
+                        <td id="ddMassPreF"></td>
+                        <td class="for_header">Church Activities </td>
+                        <td id="ddChruchActF"></td>
+                        <td class="for_header">Date of Anointment </td>
+                        <td id="txtDOAF"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Anointment</td>
+                        <td id="txtPOAF"></td>
+                        <td class="for_header">Date of Death</td>
+                        <td id="txtDODF"></td>
+                        <td class="for_header">Cemetary</td>
+                        <td id="txtCementaryF"></td>
+                    </tr>
+                    <tr>
+                       <td class="for_header">Other Details</td>
+                        <td id="txtODF"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-sm-12 table-responsive">
+            <h4 class="fm_cl">Mother's Details</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name</td>
+                        <td id="txtNameM"></td>
+                        <td class="for_header">Date of Birth</td>
+                        <td id="txtDOBM"></td>
+                        <td class="for_header">Place of Birth</td>
+                        <td id="ddPOBCM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Date of Baptism</td>
+                        <td id="txtDOBaM"></td>
+                        <td class="for_header">Place of Baptism</td>
+                        <td id="txtPOBCPM"></td>
+                        <td class="for_header">Sex</td>
+                        <td id="txtSexM"></td>
+                    </tr>
+                    <tr>
+
+                        <td class="for_header">God Father </td>
+                        <td id="txtGodFatherM"></td>
+                        <td class="for_header">God Mother </td>
+                        <td id="txtGodMotherM"></td>
+                        <td class="for_header">Date of Confirmation</td>
+                        <td id="txtDOCM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Confirmation</td>
+                        <td id="txtPOCCPM"></td>
+                        <td class="for_header">Date of first Communion </td>
+                        <td id="txtDOFCM"></td>
+                        <td class="for_header">Place of Communion</td>
+                        <td id="txtPCCPM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Name of the Schools</td>
+                        <td id="txtNOSM"></td>
+                        <td class="for_header">Place of the Schools </td>
+                        <td id="txtPOSM"></td>
+                        <td class="for_header">Qualification </td>
+                        <td id="ddQualificationM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Occupation</td>
+                        <td id="ddOccupationM"></td>
+                        <td class="for_header">Date of Marriage</td>
+                        <td id="txtDOMM"></td>
+                        <td class="for_header">Place of Marriage </td>
+                        <td id="txtPOMCPM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mass Preference</td>
+                        <td id="ddMassPreM"></td>
+                        <td class="for_header">Church Activities </td>
+                        <td id="ddChruchActM"></td>
+                        <td class="for_header">Date of Anointment </td>
+                        <td id="txtDOAM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Anointment</td>
+                        <td id="txtPOAM"></td>
+                        <td class="for_header">Date of Death</td>
+                        <td id="txtDODM"></td>
+                        <td class="for_header">Cemetary</td>
+                        <td id="txtCementaryM"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Other Details</td>
+                        <td id="txtODM"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-sm-12 table-responsive">
+            <h4 class="fm_cl">Children Details</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name</td>
+                        <td id="txtNameC"></td>
+                        <td class="for_header">Date of Birth</td>
+                        <td id="txtDOBC"></td>
+                        <td class="for_header">Place of Birth</td>
+                        <td id="ddPOBCC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Date of Baptism</td>
+                        <td id="txtDOBaC"></td>
+                        <td class="for_header">Place of Baptism</td>
+                        <td id="txtPOBCPC"></td>
+                        <td class="for_header">Sex</td>
+                        <td id="txtSexC"></td>
+                    </tr>
+                    <tr>
+
+                        <td class="for_header">God Father </td>
+                        <td id="txtGodFatherC"></td>
+                        <td class="for_header">God Mother </td>
+                        <td id="txtGodMotherC"></td>
+                        <td class="for_header">Date of Confirmation</td>
+                        <td id="txtDOCC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Confirmation</td>
+                        <td id="txtPOCCPC"></td>
+                        <td class="for_header">Date of first Communion </td>
+                        <td id="txtDOFCC"></td>
+                        <td class="for_header">Place of Communion</td>
+                        <td id="txtPCCPC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Name of the Schools</td>
+                        <td id="txtNOSC"></td>
+                        <td class="for_header">Place of the Schools </td>
+                        <td id="txtPOSC"></td>
+                        <td class="for_header">Qualification </td>
+                        <td id="ddQualificationC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Occupation</td>
+                        <td id="ddOccupationC"></td>
+                        <td class="for_header">Date of Marriage</td>
+                        <td id="txtDOMC"></td>
+                        <td class="for_header">Place of Marriage </td>
+                        <td id="txtPOMCPC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mass Preference</td>
+                        <td id="ddMassPreC"></td>
+                        <td class="for_header">Church Activities </td>
+                        <td id="ddChruchActC"></td>
+                        <td class="for_header">Date of Anointment </td>
+                        <td id="txtDOAC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Anointment</td>
+                        <td id="txtPOAC"></td>
+                        <td class="for_header">Date of Death</td>
+                        <td id="txtDODC"></td>
+                        <td class="for_header">Cemetary</td>
+                        <td id="txtCementaryC"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Other Details</td>
+                        <td id="txtODC"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-sm-12 table-responsive">
+            <h4 class="fm_cl">Relatives Details</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name</td>
+                        <td id="txtNameR"></td>
+                        <td class="for_header">Date of Birth</td>
+                        <td id="txtDOBR"></td>
+                        <td class="for_header">Place of Birth</td>
+                        <td id="ddPOBCR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Date of Baptism</td>
+                        <td id="txtDOBaR"></td>
+                        <td class="for_header">Place of Baptism</td>
+                        <td id="txtPOBCPR"></td>
+                        <td class="for_header">Sex</td>
+                        <td id="txtSexR"></td>
+                    </tr>
+                    <tr>
+
+                        <td class="for_header">God Father </td>
+                        <td id="txtGodFatherR"></td>
+                        <td class="for_header">God Mother </td>
+                        <td id="txtGodMotherR"></td>
+                        <td class="for_header">Date of Confirmation</td>
+                        <td id="txtDOCR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Confirmation</td>
+                        <td id="txtPOCCPR"></td>
+                        <td class="for_header">Date of first Communion </td>
+                        <td id="txtDOFCR"></td>
+                        <td class="for_header">Place of Communion</td>
+                        <td id="txtPCCPR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Name of the Schools</td>
+                        <td id="txtNOSR"></td>
+                        <td class="for_header">Place of the Schools </td>
+                        <td id="txtPOSR"></td>
+                        <td class="for_header">Qualification </td>
+                        <td id="ddQualificationR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Occupation</td>
+                        <td id="ddOccupationR"></td>
+                        <td class="for_header">Date of Marriage</td>
+                        <td id="txtDOMR"></td>
+                        <td class="for_header">Place of Marriage </td>
+                        <td id="txtPOMCPR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mass Preference</td>
+                        <td id="ddMassPreR"></td>
+                        <td class="for_header">Church Activities </td>
+                        <td id="ddChruchActR"></td>
+                        <td class="for_header">Date of Anointment </td>
+                        <td id="txtDOAR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Place of Anointment</td>
+                        <td id="txtPOAR"></td>
+                        <td class="for_header">Date of Death</td>
+                        <td id="txtDODR"></td>
+                        <td class="for_header">Cemetary</td>
+                        <td id="txtCementaryR"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Other Details</td>
+                        <td id="txtODC"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- page end-->
+</section>
+

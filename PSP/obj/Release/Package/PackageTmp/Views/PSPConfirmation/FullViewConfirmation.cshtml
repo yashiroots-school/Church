@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewBag.Title = "FullViewConfirmation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/js/ConfirmationCertificates .js"></script>
+
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Full View Of Confirmation Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-5 pull-right">
+            <button class="btn btn-warning pull-right"><a href="confirmation_view_details.html">View Confirmation Details</a></button>
+            <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="confirmation_add_new.html">Add Confirmation Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name</td>
+                        <td id="txtName"></td>
+                        <td class="for_header">Surname</td>
+                        <td id="txtSurName"></td>
+                        <td class="for_header">Father's Name</td>
+                        <td id="txtFName"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Mother's Name</td>
+                        <td id="txtMName"></td>
+                        <td class="for_header">Date of Baptism</td>
+                        <td id="txtDOB"></td>
+                        <td class="for_header">Place of Baptism</td>
+                        <td id="txtPOB"></td>
+                    </tr>
+                    <tr>
+
+                        <td class="for_header">Residence</td>
+                        <td id="txtResidence"></td>
+                        <td class="for_header">God Father</td>
+                        <td id="txtGodFather"></td>
+                        <td class="for_header">God Mother</td>
+                        <td id="txtGODMother"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Date of Confirmation</td>
+                        <td id="txtDOC"></td>
+                        <td class="for_header">Place of Confirmation</td>
+                        <td id="txtPOC"></td>
+                        <td class="for_header">Minister of Confirmation</td>
+                        <td id="txtMOC"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- page end-->
+</section>

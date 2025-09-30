@@ -1,0 +1,62 @@
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Print Report Summary</title>
+    @*<link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />*@
+    <style>
+        th, td {
+            height: 30px;
+            text-align: left;
+            padding: 0px 5px 0px 5px;
+        }
+
+            td:first-child {
+                padding-right: 10px;
+            }
+
+            tr, td:first-child {
+                text-align: start;
+            }
+
+        body {
+            padding: 20px;
+        }
+
+        #PrintBox {
+            padding: 20px;
+            page-break-after: always;
+        }
+    </style>
+    <title>PrintBillReport</title>
+</head>
+<body>
+    <div class="container" style="height: 796px;width:556.8px; margin:5px 5px 5px 5px; padding:0px; font-size:medium;">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="invoice-logo" style="text-align:center;padding:10px;">
+                    <p style="font-size:larger;margin:0px;"><b>Evelist</b></p>
+                    <p style="margin:1px;"><b>Address</b></p>
+                    <p style="margin:1px;"><b>PH.NO 1234567890</b></p>
+                </div>
+            </div>
+        </div>
+        <h4 style="text-align:center;"><b>Bill Receipt</b></h4>
+        <hr style="height:4px;border-color:gray;margin:0px" />
+    </div>
+</body>
+</html>
+<script>
+    $(".cancel-button").on("click", function () {
+        alert("ok")
+    })
+</script>

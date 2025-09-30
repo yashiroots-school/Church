@@ -1,0 +1,857 @@
+﻿@model List<PSP.Models.Chruch.Baptism.AddBaptismfamilyNumberModel>
+
+@{
+    ViewBag.Title = "AddBaptism";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .text-danger {
+        color: red;
+    }
+
+    .error {
+        color: red;
+        font-size: small;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+
+    .table-container {
+        margin-bottom: 30px;
+    }
+
+    .form-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .form-heading {
+        margin-bottom: 20px;
+    }
+
+    .form-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .form-header .btn {
+            margin-right: 10px;
+        }
+
+    .table-container {
+        border: none;
+    }
+
+    .table {
+        border-collapse: collapse;
+    }
+
+        .table td, .table th {
+            border: none;
+        }
+
+    .form-control {
+        border: 1px solid #ced4da;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.2rem;
+    }
+
+        .form-group label {
+            margin-right: 0.2rem;
+            min-width: 100px; /* Adjust as needed */
+            font-size: small;
+        }
+
+        .form-group input {
+            flex: 1;
+        }
+
+    .fixed-width {
+        width: 150px; /* Adjust width as needed */
+    }
+
+    .centered-label {
+        display: flex;
+        align-items: center; /* Vertical center */
+        justify-content: center; /* Horizontal center */
+        height: 100%; /* Full height of the parent element */
+    }
+
+    .border-left-only {
+        border-left: 1px solid #ced4da; /* Adjust border width and color as needed */
+        padding-left: 10px; /* Optional: Adds space between the border and the content */
+    }
+
+    .checkbox-inline {
+        margin-right: 15px; /* Space between checkboxes */
+    }
+
+    .navbar-custom {
+        display: flex;
+        background-color: #f8f9fa;
+        padding: 2px;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 2px; /* Space between navbar and content */
+    }
+
+    .nav-item {
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+        .nav-item:hover {
+            background-color: #e2e6ea;
+        }
+
+    .hidden {
+        display: none;
+    }
+
+    .visible {
+        display: block;
+    }
+
+    .form-container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .is-invalid {
+        border-color: red;
+    }
+</style>
+<script src="~/js/jquery.min.js"></script>
+<link href="~/css/jquery-ui-1.10.4.min.css" rel="stylesheet" />
+<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+
+
+
+<section class="wrapper">
+   
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <div class="form-header">
+                        <a href="/PSPBaptism/ViewDetails" class="btn btn-secondary">Back</a>
+                        <button class="btn btn-primary" onclick="AddNewBaptism()" type="submit">Submit</button>
+                    </div>
+                    <div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                                    <select class="form-control" id="ddChruchName" style="display:none;">
+                                        <option>St.JOHN THE EVANLIST CHURCH</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Register Number<samp class="text-danger">*</samp></label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtRegBaptismNo" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Place of Baptism</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtPlaceBaptism" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="date1">Date of Baptism</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtDateBaptism" class="form-control" type="date" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="country">Mother Tongue</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select id="txtBaptismCountry" class="form-control">
+                                                <option value="">Select </option>
+                                                <option value="1">Tamil</option>
+                                                <option value="2">kannada</option>
+                                                <option value="3">Hindi Rajnut</option>
+                                                <option value="4">Malayalam</option>
+                                                <option value="5">Telugu</option>
+                                                <option value="6">English</option>
+                                                <option value="7">Marathi</option>
+                                                <option value="8">Mangalorian</option>
+                                                <option value="9">Goans</option>
+                                                <option value="10">Konkani</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Minister</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtMinister" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="form-heading" style="color:blue; padding-top: 12px"></h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">First Name</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtFName" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Last Name</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtLName" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="dob">Date of Birth</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtdob" class="form-control" type="date" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="col-md-6 mb-3">-->
+                                <!-- Added margin-bottom to create space -->
+                                <!--<div class="form-group row">
+        <div class="col-md-5 fixed-width centered-label">
+            <label for="input2">Age</label>-->
+                                <!-- Changed input id to avoid duplication -->
+                                <!--</div>
+                <div class="col-md-7 border-left-only">
+                    <input id="txtAge" class="form-control" type="number" required />
+                </div>
+            </div>
+        </div>-->
+
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Place of Birth</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtPlaceOfBirth" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label>Gender</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <div class="d-flex align-items-center">
+                                                <div class="form-check checkbox-inline">
+                                                    <input class="form-check-input" type="checkbox" id="male" name="gender" value="male">
+                                                    <label class="form-check-label" for="male">Male</label>
+                                                </div>
+                                                <div class="form-check checkbox-inline">
+                                                    <input class="form-check-input" type="checkbox" id="female" name="gender" value="female">
+                                                    <label class="form-check-label" for="female">Female</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <h4 class="form-heading" style="color:blue; padding-top: 12px">Parent's</h4>
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Father Name</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtFatherName" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Mother Name</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtMotherName" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Residence</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtOccupationF" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Residence</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtOccupationM" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <h4 class="form-heading" style="color:blue; padding-top: 12px">God Parent's</h4>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">God Parent 1</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtGodParent1" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Place 1</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtGodParentplace1" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">God Parent 2</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtGodParent2" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Place 2</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtGodParentplace2" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <h4 class="form-heading" style="color:blue; padding-top: 2px">Confirmation</h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Date</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtconfirmationDate" class="form-control" type="date" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="confirmation-register">Confirmation Register</label> <!-- Changed input id to avoid duplication -->
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select id="txtconfirmationRegister" class="form-control">
+                                                <option value="">Select Confirmation Register</option>
+                                                <option value="register1">Register 1</option>
+                                                <option value="register2">Register 2</option>
+                                                <option value="register3">Register 3</option>
+                                                <!-- Add more options as needed -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Place</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtconfirmationPlace" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <h4 class="form-heading" style="color:blue; padding-top: 12px">Marriage</h4>
+                            </div>
+                            <div class="row">
+                                
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="date-input">Date</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtmarriageDatet" class="form-control" type="date" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="date-input">Place</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtmarriagePlace" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @*<div class="col-md-6 mb-3">*@
+                                <!-- Added margin-bottom to create space -->
+                                @*<div class="form-group row">
+                <div class="col-md-5 fixed-width centered-label">
+                    <label for="married-in-parish">Married in parish</label>
+                </div>
+                <div class="col-md-7 border-left-only">
+                    <input id="married-in-parish" class="form-check-input" type="checkbox" onclick="toggleMarriedRegister()" />
+                </div>
+            </div>*@
+                                @*</div>*@
+                                <div class="col-md-6 mb-3" id="married-register-container">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="married-register">Married Register</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select id="married-register" class="form-control">
+                                                <option value="">Select Register</option>
+                                                <option value="register1">Register 1</option>
+                                                <option value="register2">Register 2</option>
+                                                <!-- Add more options as needed -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <!-- Added margin-bottom to create space -->
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="date-input">Spouse</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtspouse" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
+
+
+                        </div>
+
+
+                            <div class="navbar-custom">
+                                <div class="nav-item" onclick="showSection('textarea-section')">Note</div>
+                                <div class="nav-item" onclick="showSection('file-upload-section')">Other Register</div>
+                                <div class="nav-item" onclick="showSection('social-info-section')">Social Information</div>
+                                <div class="nav-item" onclick="showSection('baptism-log-section')">Baptism Log</div>
+                            </div>
+
+                            <!-- Sections -->
+                            <div id="textarea-section" class="hidden">
+                                <textarea id="txtNotes" class="form-control" rows="4" placeholder="Enter your text here..."></textarea>
+                            </div>
+                            <div id="file-upload-section" class="hidden">
+                                <!-- Input fields under Other Register -->
+                                <div class="text-center">
+                                    <h4 class="form-heading" style="color:blue; padding-top: 2px">Confirmation</h4>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Date</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtconfirmationDate" class="form-control" type="date" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="confirmation-register">Confirmation Register</label> <!-- Changed input id to avoid duplication -->
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <select id="txtconfirmationRegister" class="form-control">
+                                                    <option value="">Select Confirmation Register</option>
+                                                    <option value="register1">Register 1</option>
+                                                    <option value="register2">Register 2</option>
+                                                    <option value="register3">Register 3</option>
+                                                    <!-- Add more options as needed -->
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Place</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtconfirmationPlace" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <h4 class="form-heading" style="color:blue; padding-top: 2px">First Holy Communion</h4>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="date-input">Date</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtfhcDate" class="form-control" type="date" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="fhc-register">FHC Register</label> <!-- Changed input id to avoid duplication -->
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <select id="txtfhcRegister" class="form-control">
+                                                    <option value="">Select FHC Register</option>
+                                                    <option value="register1">Register 1</option>
+                                                    <option value="register2">Register 2</option>
+                                                    <option value="register3">Register 3</option>
+                                                    <!-- Add more options as needed -->
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Place</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtfhcPlace" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <h4 class="form-heading" style="color:blue; padding-top: 12px">Marriage</h4>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="date-input">Date</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtmarriageDatet" class="form-control" type="date" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="married-in-parish">Married in parish</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="married-in-parish" class="form-check-input" type="checkbox" onclick="toggleMarriedRegister()" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3" id="married-register-container" style="display: none;">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="married-register">Married Register</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <select id="married-register" class="form-control">
+                                                    <option value="">Select Register</option>
+                                                    <option value="register1">Register 1</option>
+                                                    <option value="register2">Register 2</option>
+                                                    <!-- Add more options as needed -->
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="date-input">Place</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtmarriagePlace" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="date-input">Spouse</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtspouse" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="text-center">
+                                    <h4 class="form-heading" style="color:blue; padding-top: 12px">Death</h4>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Date</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtdeathDate" class="form-control" type="date" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input2">Death Register</label> <!-- Changed input id to avoid duplication -->
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtdeathRegister" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="date-input">Place</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtdeathPlace" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div id="social-info-section" class="hidden">
+                                <div class="text-center">
+                                    <h4 class="form-heading" style="color:blue; padding-top: 2px">Confirmation</h4>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Occupation</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtSocialOccupation" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="confirmation-register">Community</label> <!-- Changed input id to avoid duplication -->
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <select id="txtCommunity" class="form-control">
+                                                    <option value="">Select Community</option>
+                                                    <option value="register1">MBC</option>
+                                                    <option value="register2">BC</option>
+                                                    <option value="register3">OBC</option>
+                                                    <option value="register3">SC</option>
+                                                    <!-- Add more options as needed -->
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="baptism-log-section" class="hidden">
+                                <div class="text-center">
+                                    <h4 class="form-heading" style="color:blue; padding-top: 2px"> Baptism log</h4>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input1">Remark 1</label>
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtRemark1" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <!-- Added margin-bottom to create space -->
+                                        <div class="form-group row">
+                                            <div class="col-md-5 fixed-width centered-label">
+                                                <label for="input2">Remark 2</label> <!-- Changed input id to avoid duplication -->
+                                            </div>
+                                            <div class="col-md-7 border-left-only">
+                                                <input id="txtRemark2" class="form-control" type="text" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      
+</section>
+<script src="~/js/BaptismJS.js"></script>
+
+
+<script>
+        //function toggleMarriedRegister() {
+        //    const checkbox = document.getElementById('married-in-parish');
+        //    const marriedRegisterContainer = document.getElementById('married-register-container');
+
+        //    if (checkbox.checked) {
+        //        marriedRegisterContainer.style.display = 'block';
+        //    } else {
+        //        marriedRegisterContainer.style.display = 'none';
+        //    }
+        //}
+
+        function showSection(sectionId) {
+            // Get all sections
+            const sections = document.querySelectorAll('#textarea-section, #file-upload-section, #social-info-section, #baptism-log-section');
+
+            // Hide all sections
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('visible');
+            });
+
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            debugger
+            if (selectedSection) {
+                selectedSection.classList.remove('hidden');
+                selectedSection.classList.add('visible');
+            }
+        }
+    </script>
+
+
+

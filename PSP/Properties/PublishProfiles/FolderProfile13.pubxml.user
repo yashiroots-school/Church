@@ -1,0 +1,1156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Users\IROOTS RAMYA\Desktop\2</_PublishTargetUrl>
+    <History>True|2024-09-05T18:34:11.9204551Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>08/12/2024 16:45:26</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>08/12/2024 16:45:26</publishTime>
+    </File>
+    <File Include="bin/Content/bootstrap.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="bin/Content/bootstrap.min.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="bin/Content/Site.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="bin/css/bootstrap-theme.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="bin/css/bootstrap.min.css">
+      <publishTime>09/05/2024 09:18:41</publishTime>
+    </File>
+    <File Include="bin/css/elegant-icons-style.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/css/font-awesome.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/css/font-awesome.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/css/jquery-ui-1.10.4.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/css/line-icons.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/css/style-responsive.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/css/style.css">
+      <publishTime>08/23/2024 12:08:32</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>08/12/2024 16:45:28</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>08/12/2024 16:45:28</publishTime>
+    </File>
+    <File Include="bin/ErrorLog/ErrorLog.txt">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.1.0/css/font-awesome.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.1.0/fonts/fontawesome-webfont.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.1.0/fonts/fontawesome-webfont.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.1.0/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.1.0/fonts/fontawesome-webfont.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.2.0/css/font-awesome.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.2.0/fonts/fontawesome-webfont.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.2.0/fonts/fontawesome-webfont.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.2.0/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/font-awesome/4.2.0/fonts/fontawesome-webfont.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/ElegantIcons.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/ElegantIcons.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/ElegantIcons.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/ElegantIcons.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/fontawesome-webfont.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/fontawesome-webfont.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/fontawesome-webfont.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/FontAwesome.otf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/glyphicons-halflings-regular.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/glyphicons-halflings-regular.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/fonts/glyphicons-halflings-regular.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/arrow-up.png">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/bg-1.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/border.png">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/certificate1.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/church.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/community.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/customSelect-arrow.gif">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/icons/line-icon-c.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/icons/line-icon-hover.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/icons/line-icon.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/icons/search-line-icon.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/icons/social.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/icons/weather-hover.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/icons/weather.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/left-arrow.png">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="bin/img/logo.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/logo1.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/logo2 - Copy.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/logo2.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/register.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/reports.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/right-arrow.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/search-icon.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/villages_chapel.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/img/vocation.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/BaptismCertificates.js">
+      <publishTime>09/06/2024 00:00:03</publishTime>
+    </File>
+    <File Include="bin/js/BaptismJS.js">
+      <publishTime>09/05/2024 16:00:57</publishTime>
+    </File>
+    <File Include="bin/js/bootstrap-datetimepicker.fr.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/bootstrap-datetimepicker.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/bootstrap.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/bootstrap.min.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/BurialCertificates.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/BurialJS.js">
+      <publishTime>08/24/2024 09:54:32</publishTime>
+    </File>
+    <File Include="bin/js/Community.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/Confirmation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/ConfirmationCertificates .js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/CongregationJS.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/EditBaptism.js">
+      <publishTime>09/04/2024 14:54:37</publishTime>
+    </File>
+    <File Include="bin/js/EditBurial.js">
+      <publishTime>08/24/2024 10:14:54</publishTime>
+    </File>
+    <File Include="bin/js/EditCommunity.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/EditConfirmation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/EditCongregation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/EditHolyCommunion.js">
+      <publishTime>09/05/2024 15:03:53</publishTime>
+    </File>
+    <File Include="bin/js/EditMarriage.js">
+      <publishTime>09/04/2024 21:56:17</publishTime>
+    </File>
+    <File Include="bin/js/EditVillage.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/EditVocation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/Family/EditFamily.js">
+      <publishTime>09/02/2024 09:32:17</publishTime>
+    </File>
+    <File Include="bin/js/Family/FullViewFamily.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/Family/HeadOfFamily.js">
+      <publishTime>09/02/2024 09:30:26</publishTime>
+    </File>
+    <File Include="bin/js/FullViewBaptism.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/FullViewBurial.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/FullViewCommunity.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/FullViewMarriage .js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/FullViewVillage.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/HolyCommunion.js">
+      <publishTime>09/05/2024 21:51:46</publishTime>
+    </File>
+    <File Include="bin/js/html5shiv.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/jquery-1.8.3.min.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/jquery-ui-1.10.4.min.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="bin/js/jquery-ui-1.9.2.custom.min.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/jquery.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/jquery.nicescroll.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/jquery.scrollTo.min.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/lte-ie7.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/Marriage.js">
+      <publishTime>09/05/2024 19:40:34</publishTime>
+    </File>
+    <File Include="bin/js/MarriageCertificates.js">
+      <publishTime>09/05/2024 07:41:52</publishTime>
+    </File>
+    <File Include="bin/js/moment.min.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/scripts.js">
+      <publishTime>09/02/2024 15:07:48</publishTime>
+    </File>
+    <File Include="bin/js/ViewCertHolyCommunion.js">
+      <publishTime>09/05/2024 14:51:18</publishTime>
+    </File>
+    <File Include="bin/js/Village.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/VillageChappel.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/js/VocationJS.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
+      <publishTime>08/12/2024 16:45:30</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
+      <publishTime>08/12/2024 16:45:30</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
+      <publishTime>08/12/2024 16:45:30</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Google.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>08/12/2024 16:45:36</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>08/12/2024 16:45:38</publishTime>
+    </File>
+    <File Include="bin/PSP.dll">
+      <publishTime>09/06/2024 00:04:02</publishTime>
+    </File>
+    <File Include="bin/PSP.pdb">
+      <publishTime>09/06/2024 00:04:02</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>08/12/2024 16:45:34</publishTime>
+    </File>
+    <File Include="bin/Scripts/bootstrap.js">
+      <publishTime>08/12/2024 16:46:14</publishTime>
+    </File>
+    <File Include="bin/Scripts/bootstrap.min.js">
+      <publishTime>08/12/2024 16:46:14</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery-1.10.2.intellisense.js">
+      <publishTime>08/12/2024 16:46:14</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery-1.10.2.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery-1.10.2.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery-1.10.2.min.map">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/Jquery.Print.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery.validate-vsdoc.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery.validate.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery.validate.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/modernizr-2.6.2.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/respond.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/respond.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/Scripts/_references.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>08/12/2024 16:45:32</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>08/12/2024 16:45:38</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="css/bootstrap-theme.css">
+      <publishTime>08/12/2024 16:45:48</publishTime>
+    </File>
+    <File Include="css/bootstrap.min.css">
+      <publishTime>09/05/2024 09:18:41</publishTime>
+    </File>
+    <File Include="css/bootstrap.min1.css">
+      <publishTime>09/05/2024 09:27:27</publishTime>
+    </File>
+    <File Include="css/elegant-icons-style.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/font-awesome.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/font-awesome.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/jquery-ui-1.10.4.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/line-icons.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/print.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/style-responsive.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="css/style.css">
+      <publishTime>08/23/2024 12:08:32</publishTime>
+    </File>
+    <File Include="css/style1.css">
+      <publishTime>08/28/2024 17:29:19</publishTime>
+    </File>
+    <File Include="css/Style2.css">
+      <publishTime>09/04/2024 23:43:19</publishTime>
+    </File>
+    <File Include="ErrorLog/ErrorLog.txt">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>08/12/2024 16:45:38</publishTime>
+    </File>
+    <File Include="font-awesome/4.1.0/css/font-awesome.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.1.0/fonts/fontawesome-webfont.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.1.0/fonts/fontawesome-webfont.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.1.0/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.1.0/fonts/fontawesome-webfont.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.2.0/css/font-awesome.min.css">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.2.0/fonts/fontawesome-webfont.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.2.0/fonts/fontawesome-webfont.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.2.0/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="font-awesome/4.2.0/fonts/fontawesome-webfont.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/ElegantIcons.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/ElegantIcons.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/ElegantIcons.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/ElegantIcons.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>08/12/2024 16:45:38</publishTime>
+    </File>
+    <File Include="image/pp.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/arrow-up.png">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/bg-1.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/bg-2.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/border.png">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/certificate1.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/church.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/community.jpg">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/customSelect-arrow.gif">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/icons/line-icon-c.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/line-icon-hover.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/line-icon.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/pp.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/search-line-icon.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/social.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/weather-hover.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/icons/weather.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/left-arrow.png">
+      <publishTime>08/12/2024 16:45:50</publishTime>
+    </File>
+    <File Include="img/logo.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/logo1.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/logo2 - Copy.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/logo2.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/register.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/reports.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/right-arrow.png">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/search-icon.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/villages_chapel.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="img/vocation.jpg">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/AddSetting.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/BaptismCertificates.js">
+      <publishTime>09/06/2024 00:00:03</publishTime>
+    </File>
+    <File Include="js/BaptismJS.js">
+      <publishTime>09/05/2024 16:00:57</publishTime>
+    </File>
+    <File Include="js/Betrothal/AddBetrothal.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/Betrothal/EditBetrothal.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/Betrothal/FullViewBetrothal.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/bootstrap-datetimepicker.fr.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/bootstrap-datetimepicker.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/bootstrap.bundle.js">
+      <publishTime>08/28/2024 09:16:51</publishTime>
+    </File>
+    <File Include="js/bootstrap.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/bootstrap.min.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/BurialCertificates.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/BurialJS.js">
+      <publishTime>08/24/2024 09:54:32</publishTime>
+    </File>
+    <File Include="js/Community.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/Confirmation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/ConfirmationCertificates .js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/CongregationJS.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/EditBaptism.js">
+      <publishTime>09/04/2024 14:54:37</publishTime>
+    </File>
+    <File Include="js/EditBurial.js">
+      <publishTime>08/24/2024 10:14:54</publishTime>
+    </File>
+    <File Include="js/EditCommunity.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/EditConfirmation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/EditCongregation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/EditHolyCommunion.js">
+      <publishTime>09/05/2024 15:03:53</publishTime>
+    </File>
+    <File Include="js/EditMarriage.js">
+      <publishTime>09/04/2024 21:56:17</publishTime>
+    </File>
+    <File Include="js/EditSetting.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/EditVillage.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/EditVocation.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/Family/EditFamily.js">
+      <publishTime>09/02/2024 09:32:17</publishTime>
+    </File>
+    <File Include="js/Family/FullViewFamily.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/Family/HeadOfFamily.js">
+      <publishTime>09/02/2024 09:30:26</publishTime>
+    </File>
+    <File Include="js/FullViewBaptism.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/FullViewBurial.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/FullViewCommunity.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/FullViewMarriage .js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/FullViewVillage.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/HolyCommunion.js">
+      <publishTime>09/05/2024 21:51:46</publishTime>
+    </File>
+    <File Include="js/html5shiv.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/jquery-1.8.3.min.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/jquery-2.2.4.min.js">
+      <publishTime>09/05/2024 09:44:26</publishTime>
+    </File>
+    <File Include="js/jquery-ui-1.10.4.min.js">
+      <publishTime>08/12/2024 16:45:52</publishTime>
+    </File>
+    <File Include="js/jquery-ui-1.9.2.custom.min.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/jquery.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/jquery.nicescroll.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/jquery.scrollTo.min.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/Login.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/LoginCredential/AddCredentail.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/LoginCredential/EditCredential.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/lte-ie7.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/main.js">
+      <publishTime>08/28/2024 09:18:13</publishTime>
+    </File>
+    <File Include="js/Marriage.js">
+      <publishTime>09/05/2024 19:40:34</publishTime>
+    </File>
+    <File Include="js/MarriageCertificates.js">
+      <publishTime>09/05/2024 07:41:52</publishTime>
+    </File>
+    <File Include="js/moment.min.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/Parish/AddParish.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/Parish/EditParish.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/scripts.js">
+      <publishTime>09/02/2024 15:07:48</publishTime>
+    </File>
+    <File Include="js/Subscription/OnSearchFamilyNumber.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/ViewCertHolyCommunion.js">
+      <publishTime>09/05/2024 14:51:18</publishTime>
+    </File>
+    <File Include="js/Village.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/VillageChappel.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="js/VocationJS.js">
+      <publishTime>08/12/2024 16:45:54</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>08/12/2024 16:45:38</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>08/12/2024 16:46:14</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>08/12/2024 16:46:14</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery-2.2.4.min.js">
+      <publishTime>08/28/2024 09:23:15</publishTime>
+    </File>
+    <File Include="Scripts/Jquery.Print.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Scripts/_references.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Validation/BaptismValidation.js">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/LoginCredential/AddLoginCredential.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/LoginCredential/EditCredential.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSP/Dashboard.cshtml">
+      <publishTime>09/05/2024 21:07:51</publishTime>
+    </File>
+    <File Include="Views/PSP/Login.cshtml">
+      <publishTime>09/05/2024 21:03:13</publishTime>
+    </File>
+    <File Include="Views/PSPBaptism/AddBaptism.cshtml">
+      <publishTime>09/05/2024 16:02:19</publishTime>
+    </File>
+    <File Include="Views/PSPBaptism/EditBaptism.cshtml">
+      <publishTime>09/05/2024 15:39:25</publishTime>
+    </File>
+    <File Include="Views/PSPBaptism/FullViewBaptism.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPBaptism/ViewCertificates.cshtml">
+      <publishTime>09/05/2024 15:39:37</publishTime>
+    </File>
+    <File Include="Views/PSPBaptism/ViewDetails.cshtml">
+      <publishTime>09/05/2024 23:53:09</publishTime>
+    </File>
+    <File Include="Views/PSPBetrothal/AddBetrothal.cshtml">
+      <publishTime>08/23/2024 09:16:30</publishTime>
+    </File>
+    <File Include="Views/PSPBetrothal/EditBetrothal.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPBetrothal/FullViewBetrothal.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPBetrothal/ViewBetrothal.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPBurial/AddBurial.cshtml">
+      <publishTime>08/22/2024 14:39:18</publishTime>
+    </File>
+    <File Include="Views/PSPBurial/EditBurial.cshtml">
+      <publishTime>08/24/2024 10:09:48</publishTime>
+    </File>
+    <File Include="Views/PSPBurial/FullViewBurial.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPBurial/ViewCertificates.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPBurial/ViewDetails.cshtml">
+      <publishTime>08/23/2024 09:05:44</publishTime>
+    </File>
+    <File Include="Views/PSPCommunity/AddCommunity.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPCommunity/EditCommunity.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPCommunity/FullViewDetails.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPCommunity/ViewCommunity.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPConfirmation/AddConfirmation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPConfirmation/EditConfirmation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPConfirmation/FullViewConfirmation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPConfirmation/ViewCertConfirmation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPConfirmation/ViewConfirmation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPCongregation/AddCongregation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPCongregation/EditCongregation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPCongregation/ViewCongregation.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Views/PSPFamily/AddFamily.cshtml">
+      <publishTime>09/05/2024 21:27:02</publishTime>
+    </File>
+    <File Include="Views/PSPFamily/EditFamily.cshtml">
+      <publishTime>09/05/2024 21:29:56</publishTime>
+    </File>
+    <File Include="Views/PSPFamily/FullViewFamily.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPFamily/ViewFamily.cshtml">
+      <publishTime>09/05/2024 23:47:12</publishTime>
+    </File>
+    <File Include="Views/PSPHolyCommunion/AddHolyCommunion.cshtml">
+      <publishTime>09/05/2024 22:55:35</publishTime>
+    </File>
+    <File Include="Views/PSPHolyCommunion/EditHolyCommunion.cshtml">
+      <publishTime>09/05/2024 15:37:28</publishTime>
+    </File>
+    <File Include="Views/PSPHolyCommunion/FullViewHoly.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPHolyCommunion/ViewCertificates.cshtml">
+      <publishTime>09/05/2024 14:56:27</publishTime>
+    </File>
+    <File Include="Views/PSPHolyCommunion/ViewHolyCommunion.cshtml">
+      <publishTime>09/05/2024 22:41:58</publishTime>
+    </File>
+    <File Include="Views/PSPMarriage/AddMarriage.cshtml">
+      <publishTime>09/05/2024 23:26:49</publishTime>
+    </File>
+    <File Include="Views/PSPMarriage/EditMarriage.cshtml">
+      <publishTime>09/05/2024 15:51:01</publishTime>
+    </File>
+    <File Include="Views/PSPMarriage/FullViewMarriage.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPMarriage/ViewCertificates.cshtml">
+      <publishTime>09/05/2024 16:57:03</publishTime>
+    </File>
+    <File Include="Views/PSPMarriage/ViewMarriage.cshtml">
+      <publishTime>09/05/2024 20:02:44</publishTime>
+    </File>
+    <File Include="Views/PSPParish/AddParishDetails.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPParish/EditParish.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPSubscription/AddHeading.cshtml">
+      <publishTime>08/27/2024 11:44:40</publishTime>
+    </File>
+    <File Include="Views/PSPSubscription/PrintBillReportView.cshtml">
+      <publishTime>08/20/2024 20:40:22</publishTime>
+    </File>
+    <File Include="Views/PSPSubscription/ViewFeeHeading.cshtml">
+      <publishTime>09/05/2024 10:13:36</publishTime>
+    </File>
+    <File Include="Views/PSPVillage/AddVillage.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVillage/EditVillage.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVillage/FullViewVillage.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVillage/ViewVillage.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVillageChapel/AddNewVillageChapel.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVocation/AddVocation.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVocation/EditVocation.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVocation/FullViewVocation.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/PSPVocation/ViewVocation.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Setting/AddSetting.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Setting/EditSetting.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Setting/ViewSetting.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Shared/Lockout.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>09/05/2024 12:24:48</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout1.cshtml">
+      <publishTime>08/16/2024 12:21:18</publishTime>
+    </File>
+    <File Include="Views/Shared/_LoginPartial.cshtml">
+      <publishTime>08/12/2024 16:46:18</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>08/15/2024 23:02:36</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>08/12/2024 16:46:16</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>09/06/2024 00:04:07</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

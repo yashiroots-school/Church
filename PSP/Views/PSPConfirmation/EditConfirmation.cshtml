@@ -1,0 +1,215 @@
+﻿
+@{
+    ViewBag.Title = "EditConfirmation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/js/EditConfirmation.js"></script>
+<section class="wrapper">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-container">
+                    <div class="form-header">
+                        <a href="/PSPConfirmation/ViewConfirmation" class="btn btn-secondary">Back</a>
+                        <button class="btn btn-primary" @*id="btnSubmit"*@ onclick="OnUpdateConfirmation()" type="submit">Submit</button>
+                    </div>
+                    <div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label class="control-label" style="display:none">Name of Church: <samp class="text-danger">*</samp></label>
+                                    <select class="form-control" id="ddChruchName" style="display:none;">
+                                        <option value="1">St.JOHN THE EVANLIST CHURCH</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">No<samp class="text-danger">*</samp></label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="number" id="txtNo" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Name</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtName" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3" style="display:none;">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Surname</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="tel" placeholder="SurName" id="txtSurName" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Gender</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <select class="form-control" id="txtSex">
+                                                <option>Male</option>
+                                                <option>Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Father's Name</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="email" id="txtFName" required>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="date1">
+                                                Mother's Name
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtMName" class="form-control" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Date of Baptism
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input id="txtDOB" class="form-control datepicker" type="text" required />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    @*<div class="form-group row">
+                <div class="col-md-5 fixed-width">
+                    <label for="Parish">
+                        Previous Parish
+                    </label>
+                </div>
+                <div class="col-md-7 border-left-only">
+                    <select id="txtPreviousParish" class="form-control Select2">
+                        <option value="">Select Parish</option>
+                        <option value="Parish 1">Parish 1</option>
+                        <option value="Parish 2">Parish 2</option>
+                        <option value="Parish 3">Parish 3</option>
+                    </select>
+                </div>
+            </div>*@
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Place of Baptism:
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtPOB" required>
+                                            @*@Html.DropDownList("Zone", new SelectList(zone, "Id", "ZoneCode"), "Select Zone", new { @class = "form-control Select2", @id = "Zone" })*@
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                Residence
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtResidence">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width">
+                                            <label for="Parish">
+                                                God Father
+                                            </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtGodFather">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">God Mother</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtGODMother">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input2">Date of Confirmation:</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control datepicker" type="text" id="txtDOC" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label for="input1">Place of Confirmation: </label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtPOC">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group row">
+                                        <div class="col-md-5 fixed-width centered-label">
+                                            <label class="control-label">Minister of Confirmation:</label>
+                                        </div>
+                                        <div class="col-md-7 border-left-only">
+                                            <input class="form-control" type="text" id="txtMOC">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

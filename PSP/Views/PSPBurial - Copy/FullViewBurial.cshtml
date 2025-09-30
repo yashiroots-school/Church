@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewBag.Title = "FullViewBurial";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/js/FullViewBurial.js"></script>
+<section class="wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <ol class="breadcrumb">
+                <li><i class="fa fa-home"></i>Full View Of Burial Details</li>
+            </ol>
+        </div>
+        <div class="col-sm-5 pull-right">
+            <button class="btn btn-warning pull-right"><a href="~/PSPBurial/ViewDetails">View Burial Details</a></button>
+            <button class="btn btn-info pull-right" style="margin-right:5px;"><a href="~/PSPBurial/AddBurial">Add Burial Details</a></button>
+        </div>
+    </div>
+    <!-- page start-->
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td class="for_header">Name</td>
+                        <td id="txtName"></td>
+                        <td class="for_header">Sex</td>
+                        <td id="txtSex"></td>
+                        <td class="for_header">Age</td>
+                        <td id="txtAge"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Father's Name</td>
+                        <td id="txtFatherName"></td>
+                        <td class="for_header">Mother's Name</td>
+                        <td id="txtMotherName"></td>
+                        <td class="for_header">Partner's Name</td>
+                        <td id="txtPartnerName"></td>
+                    </tr>
+                    <tr>
+
+                        <td class="for_header">Residence</td>
+                        <td id="txtResidence"></td>
+                        <td class="for_header">Community</td>
+                        <td id="txtCommunity"></td>
+                        <td class="for_header">Place of Death</td>
+                        <td id="txtPOD"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Date of Death</td>
+                        <td id="txtDODeath"></td>
+                        <td class="for_header">Place of Burial</td>
+                        <td id="txtPOB"></td>
+                        <td class="for_header">Date of Burial</td>
+                        <td id="txtDOBurial"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Cemetery</td>
+                        <td id="txtCemetery"></td>
+                        <td class="for_header">Minister</td>
+                        <td id="txtMinister"></td>
+                        <td class="for_header">Remarks</td>
+                        <td id="txtRemarks"></td>
+                    </tr>
+                    <tr>
+                        <td class="for_header">Parish Priest</td>
+                        <td colspan="5" id="txtparishPrist"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- page end-->
+</section>
+

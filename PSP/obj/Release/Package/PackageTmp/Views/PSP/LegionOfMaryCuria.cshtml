@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewBag.Title = "LegionOfMaryCuria";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Legion of Mary Curia</h2>
+
+<section class="wrapper">
+    <div class="row row_bac">
+        <div class="col-sm-12">
+            <div class="col-sm-4">
+                <div class="d-flex justify-content-end row">
+                    <div class="col-12">
+                        <a href="/PSP/Dashboard" class="btn btn-secondary">Back</a>
+                        <button type="button" onclick="window.location.href='/PSP/CreateSocializationAssociations'" class="btn custom-button">
+                            Create
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="filter-group">
+        <label>Filter by Year:</label>
+        <input type="text" id="filterYear" onkeyup="filterData()">
+        <label>Filter by Designation:</label>
+        <input type="text" id="filterDesignation" onkeyup="filterData()">
+        <label>Export:</label>
+        <button type="submit" class="btn">
+            <img src="~/image/pdf.png" alt="PDF Icon" />
+        </button>
+        <button type="submit" class="btn">
+            <img src="~/image/excel.png" alt="Excel Icon" />
+        </button>
+    </div>
+    <br />
+    <div class="row row_bac">
+        <div class="col-sm-12 table-responsive">
+            <table id="maryCuriaTable" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                <thead style="color: floralwhite">
+                    <tr style="background-color: #1f68b5;">
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Zone</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="maryCuriaBody" style="background-color: #c6dbef;">
+                    <tr>
+                        <td>Jane Doe</td>
+                        <td>President</td>
+                        <td>Zone B</td>
+                        <td>2024</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td>
+                            <button>Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row row_bac">
+        <div id="pages" class="col-sm-12 text-center">
+            <ul class="pagination"></ul>
+        </div>
+    </div>
+</section>
+
+<script>
+    function filterData() {
+        let yearFilter = document.getElementById("filterYear").value;
+        let designationFilter = document.getElementById("filterDesignation").value;
+        console.log("Filtering by Year: " + yearFilter + " and Designation: " + designationFilter);
+    }
+</script>

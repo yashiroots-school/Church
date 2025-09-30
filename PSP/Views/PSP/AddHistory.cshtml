@@ -1,0 +1,141 @@
+﻿@{
+    ViewBag.Title = "AddHistory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>History Management</h2>
+<br />
+<div class="card p-4 mb-4 shadow-sm">
+    <form id="historyForm" enctype="multipart/form-data">
+        <input type="hidden" id="ID" value="0" />
+        <input type="hidden" id="OldImage" value="" />
+        <input type="hidden" id="OldDocument" value="" />
+
+        <div class="form-group mb-3">
+            <label for="Topic">Topic</label>
+            <input type="text" class="form-control" id="Topic" placeholder="Enter Topic" required />
+        </div>
+        <br />
+
+        <div class="form-group mb-3">
+            <label for="ImageFile">Upload Image</label>
+            <input type="file" class="form-control" id="ImageFile" accept="image/*" />
+            <small id="imageName" class="form-text text-muted"></small>
+        </div><br />
+
+        <div class="form-group mb-3">
+            <label for="DocumentFile">Upload Document</label>
+            <input type="file" class="form-control" id="DocumentFile" />
+            <small id="docName" class="form-text text-muted"></small>
+        </div><br />
+
+        <div class="form-group mb-3">
+            <label for="History">History</label>
+            <textarea class="form-control" id="History" rows="4" placeholder="Enter History details" required></textarea>
+        </div>
+        <br />
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-success btn-lg">Save History</button>
+        </div>
+    </form>
+</div>
+
+<table id="historyTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Topic</th>
+            <th>History</th>
+            <th>Image</th>
+            <th>Document</th>
+            <th>Created</th>
+            <th>Modified</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+<script>
+$(document).ready(function(){
+    var table = $('#historyTable').DataTable({
+        ajax:{
+            url:'@Url.Action("GetAllHistory")',
+            type:'POST',
+            dataSrc:'message'
+        },
+        columns: [
+            { data: 'ID' },
+            { data: 'Topic' },
+            { data: 'History' },
+            { data: 'Image', render: function (d) { return d ? `<img src="/img/${d}" width="50"/>` : ''; } },
+            { data: 'Document', render: function (d) { return d ? `<a href="/Upload/${d}" target="_blank">${d}</a>` : ''; } },
+            { data: 'CreatedDate' },
+            { data: 'ModifiedDate' },
+            {
+                data: 'ID', render: function (id) {
+                    return `<button class='btn btn-sm btn-primary btn-edit' data-id='${id}'>Edit</button>
+                <button class='btn btn-sm btn-danger btn-delete' data-id='${id}'>Delete</button>`;
+                }
+            }
+        ]
+
+    });
+
+    $('#historyForm').submit(function(e){
+        e.preventDefault();
+        var formData = new FormData();
+        formData.append("ID", $('#ID').val());
+        formData.append("Topic", $('#Topic').val());
+        formData.append("History", $('#History').val());
+        if($('#ImageFile')[0].files[0]) formData.append("ImageFile", $('#ImageFile')[0].files[0]);
+        formData.append("OldImage", $('#OldImage').val());
+        if($('#DocumentFile')[0].files[0]) formData.append("DocumentFile", $('#DocumentFile')[0].files[0]);
+        formData.append("OldDocument", $('#OldDocument').val());
+
+        $.ajax({
+            url:'@Url.Action("SaveHistory")',
+            type:'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success:function(res){
+                alert(res.message);
+                if(res.Success){
+                    table.ajax.reload();
+                    $('#historyForm')[0].reset();
+                    $('#ID, #OldImage, #OldDocument').val('');
+                    $('#imageName, #docName').text('');
+                }
+            }
+        });
+    });
+
+    $('#historyTable').on('click','.btn-edit',function(){
+        var id = $(this).data('id');
+        $.post('@Url.Action("GetHistoryByID")',{Id:id},function(res){
+            var d = res.message;
+            $('#ID').val(d.ID);
+            $('#Topic').val(d.Topic);
+            $('#History').val(d.History);
+            $('#OldImage').val(d.Image);
+            $('#OldDocument').val(d.Document);
+            $('#imageName').text(d.Image);
+            $('#docName').text(d.Document);
+        });
+    });
+
+    $('#historyTable').on('click','.btn-delete',function(){
+        if(!confirm('Are you sure?')) return;
+        var id = $(this).data('id');
+        $.post('@Url.Action("DeleteHistory")',{Id:id},function(res){
+            alert(res.message);
+            if(res.Success) table.ajax.reload();
+        });
+    });
+});
+</script>
